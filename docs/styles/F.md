@@ -1,6 +1,6 @@
 # F · 平面设计 · Graphic design
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [F01](#f01) · [F02](#f02) · [F03](#f03) · [F04](#f04) · [F05](#f05) · [F06](#f06) · [F07](#f07) · [F08](#f08) · [F09](#f09) · [F10](#f10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## F01
 
-**独立动画 · Independent Animation** · 15 姿势/秒 · poses per second
+**独立动画 · Independent Animation** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F01)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F01 · Study" src="../assets/tiles/F01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F01 · Same story" src="../assets/tiles/F01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference F01 --proof --out F01-proof.png
 
 ## F02
 
-**蓝调切片 · Blue Cutouts** · 15 姿势/秒 · poses per second
+**蓝调切片 · Blue Cutouts** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F02)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F02 · Study" src="../assets/tiles/F02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F02 · Same story" src="../assets/tiles/F02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference F02 --proof --out F02-proof.png
 
 ## F03
 
-**清爽阳光矢量 · Sunny Vector** · 15 姿势/秒 · poses per second
+**清爽阳光矢量 · Sunny Vector** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F03)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F03 · Study" src="../assets/tiles/F03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F03 · Same story" src="../assets/tiles/F03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference F03 --proof --out F03-proof.png
 
 ## F04
 
-**扁平几何 · Flat Geometry** · 15 姿势/秒 · poses per second
+**扁平几何 · Flat Geometry** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F04)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F04 · Study" src="../assets/tiles/F04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F04 · Same story" src="../assets/tiles/F04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference F04 --proof --out F04-proof.png
 
 ## F05
 
-**霜蓝红线 · Frost and Red Thread** · 15 姿势/秒 · poses per second
+**霜蓝红线 · Frost and Red Thread** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F05)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F05 · Study" src="../assets/tiles/F05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F05 · Same story" src="../assets/tiles/F05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference F05 --proof --out F05-proof.png
 
 ## F06
 
-**晴糖波普 · Candy Pop** · 15 姿势/秒 · poses per second
+**晴糖波普 · Candy Pop** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F06)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F06 · Study" src="../assets/tiles/F06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F06 · Same story" src="../assets/tiles/F06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference F06 --proof --out F06-proof.png
 
 ## F07
 
-**波普艺术动漫 · Pop Anime** · 15 姿势/秒 · poses per second
+**波普艺术动漫 · Pop Anime** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F07)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F07 · Study" src="../assets/tiles/F07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F07 · Same story" src="../assets/tiles/F07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference F07 --proof --out F07-proof.png
 
 ## F08
 
-**硫黄裂影 · Sulfur Silhouette** · 15 姿势/秒 · poses per second
+**硫黄裂影 · Sulfur Silhouette** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F08)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F08 · Study" src="../assets/tiles/F08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F08 · Same story" src="../assets/tiles/F08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference F08 --proof --out F08-proof.png
 
 ## F09
 
-**薄荷拍点 · Mint Halftone** · 15 姿势/秒 · poses per second
+**薄荷拍点 · Mint Halftone** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F09)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F09 · Study" src="../assets/tiles/F09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F09 · Same story" src="../assets/tiles/F09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference F09 --proof --out F09-proof.png
 
 ## F10
 
-**经纬光网 · Phosphor Grid** · 15 姿势/秒 · poses per second
+**经纬光网 · Phosphor Grid** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#F10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#F10)
 
 <a href="../../skills/animation-styles/assets/art/F.png"><img alt="F10 · Study" src="../assets/tiles/F10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/F.png"><img alt="F10 · Same story" src="../assets/tiles/F10-proof.webp" width="44%"/></a>
 

@@ -15,6 +15,10 @@ def main():
         docs.update((ROOT/folder).rglob('*.md'))
     docs.add(ROOT/'ARTWORK.md')
     links=0
+    gallery_links=set()
+    style_ids={f'{c}{n:02d}' for c in 'ABCDEFGHIJ' for n in range(1,11)}
+    film_ids={'film','luna-H01','luna-B03','luna-H08'}
+    queries={'','lang=en'}
     errors=[]
     for src in sorted(docs):
         text=src.read_text(encoding='utf-8')
@@ -22,6 +26,12 @@ def main():
         targets=set()
         for a,b in urls:
             url=urlsplit(a or b)
+            if url.hostname=='jasonlee16888.github.io':
+                if (url.scheme!='https' or url.path!='/animation-styles/' or
+                        url.query not in queries or url.fragment not in style_ids | film_ids | {''}):
+                    errors.append((src.name,a or b))
+                gallery_links.add((url.query,url.fragment))
+                continue
             if url.scheme=='https':
                 continue
             if url.scheme or url.netloc:
@@ -43,11 +53,14 @@ def main():
                 errors.append((src.name,'missing language link'))
             if 'npx skills add jasonlee16888/animation-styles --skill animation-styles' not in text:
                 errors.append((src.name,'missing install command'))
+    missing={(q,key) for q in queries for key in style_ids | film_ids | {''}} - gallery_links
+    if missing:
+        errors.append(('Missing gallery destinations',sorted(missing)))
     if errors:
         for file,link in errors:
             print(file,link,file=sys.stderr)
         sys.exit('Fix the links above')
-    print(f'{len(readmes)} languages · {len(docs)} documents · {links} internal links verified')
+    print(f'{len(readmes)} languages · {len(docs)} documents · {links} internal links · {len(gallery_links)} gallery destinations verified')
 
 
 if __name__=='__main__':

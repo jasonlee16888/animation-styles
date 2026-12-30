@@ -1,6 +1,6 @@
 # D · 夜色悬疑 · Noir & mystery
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [D01](#d01) · [D02](#d02) · [D03](#d03) · [D04](#d04) · [D05](#d05) · [D06](#d06) · [D07](#d07) · [D08](#d08) · [D09](#d09) · [D10](#d10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## D01
 
-**绯蓝巷影 · Crimson Blue Alley** · 15 姿势/秒 · poses per second
+**绯蓝巷影 · Crimson Blue Alley** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D01)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D01 · Study" src="../assets/tiles/D01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D01 · Same story" src="../assets/tiles/D01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference D01 --proof --out D01-proof.png
 
 ## D02
 
-**朱砂夜行 · Vermilion Night** · 15 姿势/秒 · poses per second
+**朱砂夜行 · Vermilion Night** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D02)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D02 · Study" src="../assets/tiles/D02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D02 · Same story" src="../assets/tiles/D02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference D02 --proof --out D02-proof.png
 
 ## D03
 
-**夜巡青墨 · Teal Patrol** · 15 姿势/秒 · poses per second
+**夜巡青墨 · Teal Patrol** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D03)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D03 · Study" src="../assets/tiles/D03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D03 · Same story" src="../assets/tiles/D03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference D03 --proof --out D03-proof.png
 
 ## D04
 
-**群青潮汐 · Ultramarine Tide** · 15 姿势/秒 · poses per second
+**群青潮汐 · Ultramarine Tide** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D04)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D04 · Study" src="../assets/tiles/D04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D04 · Same story" src="../assets/tiles/D04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference D04 --proof --out D04-proof.png
 
 ## D05
 
-**冷廊尽头 · Cold Corridor** · 12 姿势/秒 · poses per second
+**冷廊尽头 · Cold Corridor** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D05)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D05 · Study" src="../assets/tiles/D05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D05 · Same story" src="../assets/tiles/D05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference D05 --proof --out D05-proof.png
 
 ## D06
 
-**靛青回廊 · Indigo Vault** · 15 姿势/秒 · poses per second
+**靛青回廊 · Indigo Vault** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D06)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D06 · Study" src="../assets/tiles/D06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D06 · Same story" src="../assets/tiles/D06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference D06 --proof --out D06-proof.png
 
 ## D07
 
-**旧夜探灯 · Old Searchlight** · 12 姿势/秒 · poses per second
+**旧夜探灯 · Old Searchlight** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D07)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D07 · Study" src="../assets/tiles/D07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D07 · Same story" src="../assets/tiles/D07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference D07 --proof --out D07-proof.png
 
 ## D08
 
-**夜铁沉墨 · Iron Noir** · 15 姿势/秒 · poses per second
+**夜铁沉墨 · Iron Noir** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D08)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D08 · Study" src="../assets/tiles/D08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D08 · Same story" src="../assets/tiles/D08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference D08 --proof --out D08-proof.png
 
 ## D09
 
-**哥特恐怖 · Gothic Horror** · 15 姿势/秒 · poses per second
+**哥特恐怖 · Gothic Horror** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D09)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D09 · Study" src="../assets/tiles/D09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D09 · Same story" src="../assets/tiles/D09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference D09 --proof --out D09-proof.png
 
 ## D10
 
-**烟灰墨城 · Soot-Wash City** · 10 姿势/秒 · poses per second
+**烟灰墨城 · Soot-Wash City** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#D10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#D10)
 
 <a href="../../skills/animation-styles/assets/art/D.png"><img alt="D10 · Study" src="../assets/tiles/D10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/D.png"><img alt="D10 · Same story" src="../assets/tiles/D10-proof.webp" width="44%"/></a>
 

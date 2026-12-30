@@ -1,6 +1,6 @@
 # E · 漫画印刷 · Print & ink
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [E01](#e01) · [E02](#e02) · [E03](#e03) · [E04](#e04) · [E05](#e05) · [E06](#e06) · [E07](#e07) · [E08](#e08) · [E09](#e09) · [E10](#e10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## E01
 
-**干墨版画 · Dry-Ink Print** · 10 姿势/秒 · poses per second
+**干墨版画 · Dry-Ink Print** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E01)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E01 · Study" src="../assets/tiles/E01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E01 · Same story" src="../assets/tiles/E01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference E01 --proof --out E01-proof.png
 
 ## E02
 
-**锦墨剧光 · Brocade Hatching** · 10 姿势/秒 · poses per second
+**锦墨剧光 · Brocade Hatching** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E02)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E02 · Study" src="../assets/tiles/E02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E02 · Same story" src="../assets/tiles/E02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference E02 --proof --out E02-proof.png
 
 ## E03
 
-**炉火铜刻 · Furnace Engraving** · 10 姿势/秒 · poses per second
+**炉火铜刻 · Furnace Engraving** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E03)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E03 · Study" src="../assets/tiles/E03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E03 · Same story" src="../assets/tiles/E03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference E03 --proof --out E03-proof.png
 
 ## E04
 
-**雨巷跳墨 · Rain Ink** · 10 姿势/秒 · poses per second
+**雨巷跳墨 · Rain Ink** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E04)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E04 · Study" src="../assets/tiles/E04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E04 · Same story" src="../assets/tiles/E04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference E04 --proof --out E04-proof.png
 
 ## E05
 
-**海盐套印 · Saltwater Print** · 10 姿势/秒 · poses per second
+**海盐套印 · Saltwater Print** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E05)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E05 · Study" src="../assets/tiles/E05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E05 · Same story" src="../assets/tiles/E05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference E05 --proof --out E05-proof.png
 
 ## E06
 
-**果园旧墨 · Orchard Ink** · 12 姿势/秒 · poses per second
+**果园旧墨 · Orchard Ink** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E06)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E06 · Study" src="../assets/tiles/E06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E06 · Same story" src="../assets/tiles/E06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference E06 --proof --out E06-proof.png
 
 ## E07
 
-**写实青年漫 · Seinen Realism** · 10 姿势/秒 · poses per second
+**写实青年漫 · Seinen Realism** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E07)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E07 · Study" src="../assets/tiles/E07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E07 · Same story" src="../assets/tiles/E07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference E07 --proof --out E07-proof.png
 
 ## E08
 
-**珊瑚墨塑 · Coral Comic Relief** · 15 姿势/秒 · poses per second
+**珊瑚墨塑 · Coral Comic Relief** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E08)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E08 · Study" src="../assets/tiles/E08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E08 · Same story" src="../assets/tiles/E08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference E08 --proof --out E08-proof.png
 
 ## E09
 
-**钴蓝橘尘 · Cobalt Pastel** · 10 姿势/秒 · poses per second
+**钴蓝橘尘 · Cobalt Pastel** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E09)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E09 · Study" src="../assets/tiles/E09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E09 · Same story" src="../assets/tiles/E09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference E09 --proof --out E09-proof.png
 
 ## E10
 
-**蓝晒显影 · Cyanotype** · 10 姿势/秒 · poses per second
+**蓝晒显影 · Cyanotype** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#E10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#E10)
 
 <a href="../../skills/animation-styles/assets/art/E.png"><img alt="E10 · Study" src="../assets/tiles/E10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/E.png"><img alt="E10 · Same story" src="../assets/tiles/E10-proof.webp" width="44%"/></a>
 

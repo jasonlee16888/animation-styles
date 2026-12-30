@@ -1,6 +1,6 @@
 # H · 材质造型 · Materials
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [H01](#h01) · [H02](#h02) · [H03](#h03) · [H04](#h04) · [H05](#h05) · [H06](#h06) · [H07](#h07) · [H08](#h08) · [H09](#h09) · [H10](#h10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## H01
 
-**层叠纸艺 · Layered Papercut** · 8 姿势/秒 · poses per second
+**层叠纸艺 · Layered Papercut** · 8 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H01)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H01 · Study" src="../assets/tiles/H01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H01 · Same story" src="../assets/tiles/H01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference H01 --proof --out H01-proof.png
 
 ## H02
 
-**莓暮纸剧场 · Berry Paper Theater** · 10 姿势/秒 · poses per second
+**莓暮纸剧场 · Berry Paper Theater** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H02)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H02 · Study" src="../assets/tiles/H02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H02 · Same story" src="../assets/tiles/H02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference H02 --proof --out H02-proof.png
 
 ## H03
 
-**霜蓝裁片 · Frost Cutouts** · 10 姿势/秒 · poses per second
+**霜蓝裁片 · Frost Cutouts** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H03)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H03 · Study" src="../assets/tiles/H03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H03 · Same story" src="../assets/tiles/H03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference H03 --proof --out H03-proof.png
 
 ## H04
 
-**黏土浅浮雕 · Clay Bas-Relief** · 8 姿势/秒 · poses per second
+**黏土浅浮雕 · Clay Bas-Relief** · 8 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H04)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H04 · Study" src="../assets/tiles/H04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H04 · Same story" src="../assets/tiles/H04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference H04 --proof --out H04-proof.png
 
 ## H05
 
-**立体印刷漫画 · Printed Comic Relief** · 10 姿势/秒 · poses per second
+**立体印刷漫画 · Printed Comic Relief** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H05)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H05 · Study" src="../assets/tiles/H05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H05 · Same story" src="../assets/tiles/H05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference H05 --proof --out H05-proof.png
 
 ## H06
 
-**低多边形 · Low Poly** · 12 姿势/秒 · poses per second
+**低多边形 · Low Poly** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H06)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H06 · Study" src="../assets/tiles/H06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H06 · Same story" src="../assets/tiles/H06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference H06 --proof --out H06-proof.png
 
 ## H07
 
-**复古多边形 3D · Retro Polygon 3D** · 12 姿势/秒 · poses per second
+**复古多边形 3D · Retro Polygon 3D** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H07)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H07 · Study" src="../assets/tiles/H07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H07 · Same story" src="../assets/tiles/H07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference H07 --proof --out H07-proof.png
 
 ## H08
 
-**像素网格 · Pixel Grid** · 8 姿势/秒 · poses per second
+**像素网格 · Pixel Grid** · 8 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H08)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H08 · Study" src="../assets/tiles/H08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H08 · Same story" src="../assets/tiles/H08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference H08 --proof --out H08-proof.png
 
 ## H09
 
-**金箔书页 · Gilt Manuscript** · 8 姿势/秒 · poses per second
+**金箔书页 · Gilt Manuscript** · 8 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H09)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H09 · Study" src="../assets/tiles/H09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H09 · Same story" src="../assets/tiles/H09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference H09 --proof --out H09-proof.png
 
 ## H10
 
-**石径木偶 · Stone Path Puppets** · 12 姿势/秒 · poses per second
+**石径木偶 · Stone Path Puppets** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#H10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#H10)
 
 <a href="../../skills/animation-styles/assets/art/H.png"><img alt="H10 · Study" src="../assets/tiles/H10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/H.png"><img alt="H10 · Same story" src="../assets/tiles/H10-proof.webp" width="44%"/></a>
 

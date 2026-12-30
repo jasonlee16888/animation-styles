@@ -46,7 +46,12 @@ def make_gallery(prefix='', portable=False):
         writers=list(WRITERS),
     )
     text = json.dumps(config, separators=(',',':'), ensure_ascii=False).replace('</', r'<\/')
-    return (ROOT/'tools/gallery.html').read_text(encoding='utf-8').replace('/*DATA*/{}', text)
+    template = (ROOT/'tools/gallery.html').read_text(encoding='utf-8')
+    # Only the repository site ships docs/assets/tiles. Both offline editions are independent.
+    before, rest = template.split('// BEGIN WEB\n')
+    preview, after = rest.split('// END WEB\n')
+    template = before + (preview if prefix and not portable else '') + after
+    return template.replace('/*DATA*/{}', text)
 
 
 if __name__ == '__main__':

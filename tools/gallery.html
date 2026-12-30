@@ -237,6 +237,16 @@ function toast(txt){put('toast',txt);clearTimeout(timer);timer=setTimeout(()=>pu
 function artwork(parent,s,part,lazy=true){
  const n=Number(s.id.slice(1))-1,img=new Image();
  img.alt=s.id+' · '+title(s)+' · '+T(part);img.loading=lazy?'lazy':'eager';img.decoding='async';img.draggable=false;
+// BEGIN WEB
+ // The hosted grid reuses the catalog tiles. Details and PNG exports keep the original sheets.
+ if(lazy){
+  img.style.width=img.style.height='100%';
+  img.onerror=()=>artwork(parent,s,part,false);
+  img.src='docs/assets/tiles/'+s.id+(part==='proofs'?'-proof':'')+'.webp';
+  parent.replaceChildren(img);
+  return
+ }
+// END WEB
  img.style.left=-(n%5)*100+'%';img.style.top=-Math.floor(n/5)*100+'%';
  img.style.transformOrigin=((n%5)*20+10)+'% '+(Math.floor(n/5)*50+25)+'%';
  img.src=data.images[part+s.id[0]];

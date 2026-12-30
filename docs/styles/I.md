@@ -1,6 +1,6 @@
 # I · 纸笔绘景 · Paper & paint
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [I01](#i01) · [I02](#i02) · [I03](#i03) · [I04](#i04) · [I05](#i05) · [I06](#i06) · [I07](#i07) · [I08](#i08) · [I09](#i09) · [I10](#i10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## I01
 
-**水粉梦境 · Gouache Reverie** · 15 姿势/秒 · poses per second
+**水粉梦境 · Gouache Reverie** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I01)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I01 · Study" src="../assets/tiles/I01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I01 · Same story" src="../assets/tiles/I01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference I01 --proof --out I01-proof.png
 
 ## I02
 
-**水彩回忆晕染 · Watercolor Memories** · 10 姿势/秒 · poses per second
+**水彩回忆晕染 · Watercolor Memories** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I02)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I02 · Study" src="../assets/tiles/I02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I02 · Same story" src="../assets/tiles/I02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference I02 --proof --out I02-proof.png
 
 ## I03
 
-**林间铅光 · Woodland Pencil** · 10 姿势/秒 · poses per second
+**林间铅光 · Woodland Pencil** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I03)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I03 · Study" src="../assets/tiles/I03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I03 · Same story" src="../assets/tiles/I03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference I03 --proof --out I03-proof.png
 
 ## I04
 
-**留白初稿 · Open Sketch** · 10 姿势/秒 · poses per second
+**留白初稿 · Open Sketch** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I04)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I04 · Study" src="../assets/tiles/I04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I04 · Same story" src="../assets/tiles/I04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference I04 --proof --out I04-proof.png
 
 ## I05
 
-**虹铅流棱 · Iridescent Pencil** · 10 姿势/秒 · poses per second
+**虹铅流棱 · Iridescent Pencil** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I05)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I05 · Study" src="../assets/tiles/I05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I05 · Same story" src="../assets/tiles/I05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference I05 --proof --out I05-proof.png
 
 ## I06
 
-**彩铅运动 · Active Colored Pencil** · 10 姿势/秒 · poses per second
+**彩铅运动 · Active Colored Pencil** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I06)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I06 · Study" src="../assets/tiles/I06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I06 · Same story" src="../assets/tiles/I06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference I06 --proof --out I06-proof.png
 
 ## I07
 
-**雪昼细点 · Snow Stipple** · 12 姿势/秒 · poses per second
+**雪昼细点 · Snow Stipple** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I07)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I07 · Study" src="../assets/tiles/I07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I07 · Same story" src="../assets/tiles/I07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference I07 --proof --out I07-proof.png
 
 ## I08
 
-**桃沙听风 · Peach Sea Breeze** · 12 姿势/秒 · poses per second
+**桃沙听风 · Peach Sea Breeze** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I08)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I08 · Study" src="../assets/tiles/I08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I08 · Same story" src="../assets/tiles/I08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference I08 --proof --out I08-proof.png
 
 ## I09
 
-**水墨写意 · Expressive Ink** · 10 姿势/秒 · poses per second
+**水墨写意 · Expressive Ink** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I09)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I09 · Study" src="../assets/tiles/I09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I09 · Same story" src="../assets/tiles/I09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference I09 --proof --out I09-proof.png
 
 ## I10
 
-**岩彩山海 · Mineral Mountains** · 10 姿势/秒 · poses per second
+**岩彩山海 · Mineral Mountains** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#I10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#I10)
 
 <a href="../../skills/animation-styles/assets/art/I.png"><img alt="I10 · Study" src="../assets/tiles/I10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/I.png"><img alt="I10 · Same story" src="../assets/tiles/I10-proof.webp" width="44%"/></a>
 

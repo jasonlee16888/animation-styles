@@ -6,13 +6,13 @@
 
 **내 캐릭터와 100가지 화풍을 조합해 코드나 동영상 생성 모델로 단편 애니메이션을 만들어 보세요.**
 
-[**화풍 100가지**](../../docs/catalog.md) · [오프라인 갤러리](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [스킬 설치](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [1080p 다운로드](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
+[**갤러리 열기**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [화풍 100가지](../../docs/catalog.md) · [오프라인 갤러리](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [스킬 설치](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [1080p 다운로드](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
 </div>
 
-| [▶ 어제로 보낸 편지 · 72 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [▶ 구름다리를 건너 · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [▶ 어제로 보낸 편지 · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ 구름다리를 건너 · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | :---: | :---: |
-| [![어제로 보낸 편지](../../docs/assets/yesterdays-post.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [![구름다리를 건너](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [![어제로 보낸 편지](../../docs/assets/yesterdays-post.gif)](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [![구름다리를 건너](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | [B03 · Lilac Orbit](../../docs/styles/B.md#b03) | [H01 · Layered Papercut](../../docs/styles/H.md#h01) |
 | [콘티와 제작 파일](../../examples/lilac-orbit/README.md) · [ZIP](https://github.com/jasonlee16888/animation-styles/releases/latest/download/lilac-orbit-source.zip) · [SRT](../../examples/lilac-orbit/en.srt) | [장면 코드](../../examples/paper_flight.py) |
 
@@ -54,7 +54,7 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 
 | H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
 | :---: | :---: | :---: |
-| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H01) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-B03) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H08) |
 
 [▶ 세 영상 비교 · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [예제 렌더링](../../skills/animation-styles/examples/luna/README.md)
 

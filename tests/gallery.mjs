@@ -54,6 +54,17 @@ try {
  const width=(w,h)=>call('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:w<700});
  await call('Page.enable');await call('Runtime.enable');
  await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
+ const checkTiles=async suffix=>{
+   const tiles=await js("all('.tile .art img').map(img=>img.getAttribute('src'))");
+   assert.deepEqual(tiles,await js("data.styles.map(s=>'docs/assets/tiles/'+s.id+"+JSON.stringify(suffix)+")"));
+   assert.equal(new Set(tiles).size,100);
+   assert.ok(await js(`Promise.all(all('.tile .art img').map(async img=>{
+     img.loading='eager';
+     await img.decode();
+     return img.naturalWidth>350 && img.naturalWidth<500 && img.naturalHeight>350 &&
+            img.clientWidth===img.parentElement.clientWidth && img.clientHeight===img.parentElement.clientHeight
+   })).then(ok=>ok.every(Boolean))`))
+ };
  for(const [i,file] of files.entries()){
    const url=pathToFileURL(file).href;
    await width(1440,920);
@@ -61,7 +72,12 @@ try {
    await until(()=>js("location.href==="+JSON.stringify(url)+" && document.querySelectorAll('.tile').length===100"));
    assert.deepEqual(errors,[]);
    assert.equal(await js("all('.views')[0].children.length"),2);
-   if(i===0)await screen('desktop');
+   if(i===0){
+     await checkTiles('.webp');
+     await screen('desktop');
+     await js("document.querySelector('.tile .art img').dispatchEvent(new Event('error'))");
+     assert.ok(await js("document.querySelector('.tile .art img').src.endsWith('/art/A.png')"))
+   }
    await js("openFilm(false);$('screen').muted=true;$('screen').preload='auto';$('screen').load()");
    await until(()=>js("$('cinema').open&&$('screen').readyState>=2"));
    assert.equal(await js("Math.abs($('screen').duration-72)<.04&&$('screen').videoWidth===1280&&$('screen').paused&&subtitles.mode==='disabled'"),true);
@@ -99,7 +115,10 @@ try {
 
    await js("all('.views')[0].lastChild.click()");
    assert.equal(await js("view"),'proofs');
-   if(i===0)await screen('proofs');
+   if(i===0){
+     await checkTiles('-proof.webp');
+     await screen('proofs')
+   }
    if(i<2)assert.equal(await js("Promise.all(Object.values(data.images).map(async url=>{const im=new Image();im.src=url;await im.decode();return im.naturalWidth===1983})).then(r=>r.every(Boolean))"),true);
    if(i===0)assert.equal(await js("data.styles.every(s=>{showStyle(s.id);$('story').value='松枝上的落雪滑落\\n小鸟展翅掠过山谷';compile();const ok=film.style===s.id&&film.shots.length===2&&$('prompt').textContent.includes(s.look)&&$('prompt').textContent.includes(s.code);setRoute('cloud');const v=ok&&$('prompt').textContent.split(s.look).length===3;setRoute('agent');return v})"),true);
    await js("showStyle('H01');$('story').value='一只白鹤穿过清晨的竹林\\n它飞向山谷，沿着水面掠过石桥';$('anchor').value='丹顶，黑色飞羽，脚上有一圈金环';compile()");
@@ -195,6 +214,18 @@ try {
      await js("actors=[];refreshCards();compile()");
    }
    await js("$('details').close();stars.clear();localStorage.removeItem('anime-studio.bookmarks')");
+   if(i===0){
+     // Exercise home page links as fresh navigations, including the selected locale.
+     for(const [href,expected] of [
+       ['?lang=en#film',"en&&$('cinema').open&&!playingLook&&subtitles.mode==='showing'"],
+       ['#luna-B03',"!en&&$('cinema').open&&playingLook==='B03'"],
+       ['?lang=en#B03',"en&&$('details').open&&selected.id==='B03'&&film.language==='en'"],
+       ['#J10',"!en&&$('details').open&&selected.id==='J10'&&film.language==='zh'"]
+     ]){
+       await call('Page.navigate',{url:url+href});
+       await until(()=>js("location.href==="+JSON.stringify(url+href)+" && document.readyState==='complete' && "+expected))
+     }
+   }
    assert.deepEqual(errors,[]);console.log('PASS',file)
  }
  await until(async()=>(await readdir(downloads)).includes('H01-film.json'));

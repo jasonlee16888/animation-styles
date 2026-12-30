@@ -1,6 +1,6 @@
 # C · 动作冒险 · Action
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [C01](#c01) · [C02](#c02) · [C03](#c03) · [C04](#c04) · [C05](#c05) · [C06](#c06) · [C07](#c07) · [C08](#c08) · [C09](#c09) · [C10](#c10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## C01
 
-**少年热血动作 · Shōnen Impact** · 12 姿势/秒 · poses per second
+**少年热血动作 · Shōnen Impact** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C01)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C01 · Study" src="../assets/tiles/C01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C01 · Same story" src="../assets/tiles/C01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference C01 --proof --out C01-proof.png
 
 ## C02
 
-**图形化 2D 动作 · Graphic 2D Action** · 12 姿势/秒 · poses per second
+**图形化 2D 动作 · Graphic 2D Action** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C02)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C02 · Study" src="../assets/tiles/C02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C02 · Same story" src="../assets/tiles/C02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference C02 --proof --out C02-proof.png
 
 ## C03
 
-**峡谷冒险 · Canyon Quest** · 12 姿势/秒 · poses per second
+**峡谷冒险 · Canyon Quest** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C03)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C03 · Study" src="../assets/tiles/C03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C03 · Same story" src="../assets/tiles/C03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference C03 --proof --out C03-proof.png
 
 ## C04
 
-**铁线重击 · Iron Stroke** · 12 姿势/秒 · poses per second
+**铁线重击 · Iron Stroke** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C04)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C04 · Study" src="../assets/tiles/C04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C04 · Same story" src="../assets/tiles/C04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference C04 --proof --out C04-proof.png
 
 ## C05
 
-**荒岭飞墨 · Dust and Ink** · 10 姿势/秒 · poses per second
+**荒岭飞墨 · Dust and Ink** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C05)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C05 · Study" src="../assets/tiles/C05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C05 · Same story" src="../assets/tiles/C05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference C05 --proof --out C05-proof.png
 
 ## C06
 
-**暮影长镜 · Twilight Long Take** · 12 姿势/秒 · poses per second
+**暮影长镜 · Twilight Long Take** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C06)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C06 · Study" src="../assets/tiles/C06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C06 · Same story" src="../assets/tiles/C06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference C06 --proof --out C06-proof.png
 
 ## C07
 
-**寒锋吹雪 · Blizzard Blade** · 12 姿势/秒 · poses per second
+**寒锋吹雪 · Blizzard Blade** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C07)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C07 · Study" src="../assets/tiles/C07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C07 · Same story" src="../assets/tiles/C07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference C07 --proof --out C07-proof.png
 
 ## C08
 
-**荧光锯齿 · Neon Sawtooth** · 15 姿势/秒 · poses per second
+**荧光锯齿 · Neon Sawtooth** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C08)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C08 · Study" src="../assets/tiles/C08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C08 · Same story" src="../assets/tiles/C08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference C08 --proof --out C08-proof.png
 
 ## C09
 
-**赤焰斜街 · Scarlet Crossroads** · 15 姿势/秒 · poses per second
+**赤焰斜街 · Scarlet Crossroads** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C09)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C09 · Study" src="../assets/tiles/C09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C09 · Same story" src="../assets/tiles/C09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference C09 --proof --out C09-proof.png
 
 ## C10
 
-**黑金跳色 · Black and Gold Punch** · 15 姿势/秒 · poses per second
+**黑金跳色 · Black and Gold Punch** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#C10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#C10)
 
 <a href="../../skills/animation-styles/assets/art/C.png"><img alt="C10 · Study" src="../assets/tiles/C10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/C.png"><img alt="C10 · Same story" src="../assets/tiles/C10-proof.webp" width="44%"/></a>
 

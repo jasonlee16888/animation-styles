@@ -17,6 +17,7 @@ from studio import reference
 GROUPS=dict(zip('ABCDEFGHIJ',('Everyday life','Retro fantasy','Action','Noir & mystery','Print & ink',
                              'Graphic design','Cartoons','Materials','Paper & paint','Light & color')))
 PREVIEWS=DOCS/'assets/tiles'
+LIVE='https://jasonlee16888.github.io/animation-styles/'
 GALLERY='https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html'
 CODE='`'
 
@@ -50,7 +51,7 @@ def index():
            '从缩略图进入每种画风的双语说明，查看同题原画、构图、动作、色板和提示词。画面里的角色和故事都可以替换。','',
            'Choose a thumbnail for a second illustration, framing notes, motion, palette, code direction and a ready-to-edit prompt. '
            'Every style works with your own subjects.','',
-           f'[离线画廊 · Offline gallery]({GALLERY}) · [角色卡 · Characters](../skills/animation-styles/references/characters.md) · '
+           f'[在线选画风 · Open gallery]({LIVE}) · [离线画廊 · Offline gallery]({GALLERY}) · [角色卡 · Characters](../skills/animation-styles/references/characters.md) · '
            '[模型 · APIs](../skills/animation-styles/references/providers.md) · [图稿授权 · Artwork](../ARTWORK.md)','',
            ' · '.join(f'[{group} {label}](styles/{group}.md)' for group,label in GROUPS.items())]
     for i,(g,label) in enumerate(GROUPS.items()):
@@ -67,7 +68,7 @@ def index():
 
 def guide(g,rows):
     lines=[f"# {g} · {rows[0]['group']} · {GROUPS[g]}",'',
-           f'[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery]({GALLERY}) · '
+           f'[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery]({LIVE}) · [离线画廊 · Offline gallery]({GALLERY}) · '
            '[代码 · Code](../../skills/animation-styles/references/render.md) · '
            '[模型 · Video APIs](../../skills/animation-styles/references/providers.md)','',
            ' · '.join(f"[{s['id']}](#{s['id'].lower()})" for s in rows),'',
@@ -81,7 +82,7 @@ def guide(g,rows):
         pair=' '.join(f'<a href="../../skills/animation-styles/assets/{folder}/{g}.png">'
                       f'<img alt="{key} · {label}" src="../assets/tiles/{tile(s,proof)}" width="44%"/></a>'
                       for proof,folder,label in [(False,'art','Study'),(True,'proofs','Same story')])
-        lines.extend(['','## '+key,'',f"**{name(s)}** · {s['render']['fps']} 姿势/秒 · poses per second",'',
+        lines.extend(['','## '+key,'',f"**{name(s)}** · {s['render']['fps']} 姿势/秒 · poses per second · [用这款画风创作]({LIVE}#{key}) · [Direct a film]({LIVE}?lang=en#{key})",'',
                       pair,'',palette,'',
                       '| | 中文 | English |','|---|---|---|'])
         for label,zh,en in [('笔触 · Look','look','en_look'),('构图 · Framing','framing','framing_en'),

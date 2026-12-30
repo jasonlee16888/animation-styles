@@ -4,7 +4,7 @@
 
 Choose a thumbnail for a second illustration, framing notes, motion, palette, code direction and a ready-to-edit prompt. Every style works with your own subjects.
 
-[离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [角色卡 · Characters](../skills/animation-styles/references/characters.md) · [模型 · APIs](../skills/animation-styles/references/providers.md) · [图稿授权 · Artwork](../ARTWORK.md)
+[在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [角色卡 · Characters](../skills/animation-styles/references/characters.md) · [模型 · APIs](../skills/animation-styles/references/providers.md) · [图稿授权 · Artwork](../ARTWORK.md)
 
 [A Everyday life](styles/A.md) · [B Retro fantasy](styles/B.md) · [C Action](styles/C.md) · [D Noir & mystery](styles/D.md) · [E Print & ink](styles/E.md) · [F Graphic design](styles/F.md) · [G Cartoons](styles/G.md) · [H Materials](styles/H.md) · [I Paper & paint](styles/I.md) · [J Light & color](styles/J.md)
 

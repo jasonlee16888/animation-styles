@@ -1,6 +1,6 @@
 # G · 卡通喜剧 · Cartoons
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [G01](#g01) · [G02](#g02) · [G03](#g03) · [G04](#g04) · [G05](#g05) · [G06](#g06) · [G07](#g07) · [G08](#g08) · [G09](#g09) · [G10](#g10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## G01
 
-**黑糖弹线 · Elastic Ink** · 15 姿势/秒 · poses per second
+**黑糖弹线 · Elastic Ink** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G01)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G01 · Study" src="../assets/tiles/G01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G01 · Same story" src="../assets/tiles/G01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference G01 --proof --out G01-proof.png
 
 ## G02
 
-**Q 版 · Chibi Bounce** · 15 姿势/秒 · poses per second
+**Q 版 · Chibi Bounce** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G02)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G02 · Study" src="../assets/tiles/G02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G02 · Same story" src="../assets/tiles/G02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference G02 --proof --out G02-proof.png
 
 ## G03
 
-**复古棱角卡通 · Angular Retro Cartoon** · 15 姿势/秒 · poses per second
+**复古棱角卡通 · Angular Retro Cartoon** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G03)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G03 · Study" src="../assets/tiles/G03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G03 · Same story" src="../assets/tiles/G03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference G03 --proof --out G03-proof.png
 
 ## G04
 
-**汽水大追逐 · Soda Chase** · 18 姿势/秒 · poses per second
+**汽水大追逐 · Soda Chase** · 18 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G04)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G04 · Study" src="../assets/tiles/G04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G04 · Same story" src="../assets/tiles/G04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference G04 --proof --out G04-proof.png
 
 ## G05
 
-**铜印圆舞 · Brass Rubber Hose** · 10 姿势/秒 · poses per second
+**铜印圆舞 · Brass Rubber Hose** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G05)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G05 · Study" src="../assets/tiles/G05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G05 · Same story" src="../assets/tiles/G05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference G05 --proof --out G05-proof.png
 
 ## G06
 
-**童谣圆月 · Lullaby Moon** · 12 姿势/秒 · poses per second
+**童谣圆月 · Lullaby Moon** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G06)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G06 · Study" src="../assets/tiles/G06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G06 · Same story" src="../assets/tiles/G06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference G06 --proof --out G06-proof.png
 
 ## G07
 
-**碧湾晴橘 · Tangerine Bay** · 15 姿势/秒 · poses per second
+**碧湾晴橘 · Tangerine Bay** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G07)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G07 · Study" src="../assets/tiles/G07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G07 · Same story" src="../assets/tiles/G07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference G07 --proof --out G07-proof.png
 
 ## G08
 
-**琥珀灯舞 · Amber Spotlight** · 15 姿势/秒 · poses per second
+**琥珀灯舞 · Amber Spotlight** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G08)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G08 · Study" src="../assets/tiles/G08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G08 · Same story" src="../assets/tiles/G08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference G08 --proof --out G08-proof.png
 
 ## G09
 
-**蜜桃旋粒 · Peach Swirl** · 12 姿势/秒 · poses per second
+**蜜桃旋粒 · Peach Swirl** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G09)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G09 · Study" src="../assets/tiles/G09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G09 · Same story" src="../assets/tiles/G09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference G09 --proof --out G09-proof.png
 
 ## G10
 
-**果冻气泡 · Jelly Bubbles** · 15 姿势/秒 · poses per second
+**果冻气泡 · Jelly Bubbles** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#G10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#G10)
 
 <a href="../../skills/animation-styles/assets/art/G.png"><img alt="G10 · Study" src="../assets/tiles/G10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/G.png"><img alt="G10 · Same story" src="../assets/tiles/G10-proof.webp" width="44%"/></a>
 

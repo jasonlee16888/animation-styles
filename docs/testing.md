@@ -4,6 +4,7 @@ This page separates checks against real local files from requests that were asse
 
 | What was checked | Scope | What the result means |
 |---|---|---|
+| Local suite | 21 tests on two macOS environments | Python 3.9.6 with Pillow 11.3.0 and NumPy 1.22.0, and Python 3.11.12 with Pillow 13.0.0 and NumPy 2.4.6. |
 | Art direction | 100 IDs, 200 illustrations, Chinese and English | Every entry resolves to a named style, two matching sheet positions, a five-color palette and distinct drawing and motion instructions. |
 | Video API requests | 100 styles × 28 routes × 2 languages | 5,600 text request builds preserve scene, subject details and look. Sample responses exercise parsing. No generation was billed. |
 | Writing integrations | 100 styles × 16 routes × 2 languages | 3,200 text request builds use placeholder model IDs. They check serialization, not code quality or live access. |
@@ -11,6 +12,7 @@ This page separates checks against real local files from requests that were asse
 | Local motion | 100 landscape + 100 portrait MP4s | 10,800 decoded frames with separate subjects. Distinct video signals and visible movement were checked. These are small motion studies. They do not measure similarity to hand-drawn reference art. |
 | Film | B03, 72 seconds at 24 fps | 24 shots, 1,728 video frames, stereo mix, original lettering and 17 English subtitle cues. The extracted production kit was also rendered end to end at reduced resolution. |
 | Luna | H01, B03, H08 and a vertical comparison | All four clips decode to 192 frames at 24 fps. The player can pause on a pose, switch styles at the same timestamp and load the selected version into the editor. |
+| Website | 200 WebP previews · 210 destinations | The grid reuses the catalog thumbnails. The browser test decodes every preview, exercises the PNG fallback and opens selected Chinese and English links. The documentation check covers all style and film destinations. |
 | Gallery | Repository, installed skill, portable HTML | Desktop and narrow screen layouts, all style IDs, playback, cast import and export, shot editing, duration planning, undo and two-language storyboard round trips. |
 
 **实测边界**　已验证本机渲染、抽帧、合片、字幕、剪辑时长与 100 种画风的指令构建。付费视频模型和外接编程模型仅做了离线组包及部分模拟回包测试。真实服务的可用性、账号权限、计费和跨镜画面质量仍要用具体账号和素材验证。

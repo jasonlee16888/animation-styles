@@ -8,13 +8,13 @@
 
 用自己的角色、100 种画风和一份分镜，创作一部画风连贯的动画短片。
 
-[**Browse 100 styles**](docs/catalog.md) · [Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Install the skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Download 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
+[**Open the gallery**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Browse 100 styles](docs/catalog.md) · [Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Install the skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Download 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
 </div>
 
-| [▶ Yesterday’s Post · 72 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [▶ Across the Clouds · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [▶ Yesterday’s Post · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Across the Clouds · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | :---: | :---: |
-| [![Yesterday’s Post](docs/assets/yesterdays-post.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [![Across the Clouds](docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [![Yesterday’s Post](docs/assets/yesterdays-post.gif)](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [![Across the Clouds](docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | [B03 · Lilac Orbit](docs/styles/B.md#b03) | [H01 · Layered Papercut](docs/styles/H.md#h01) |
 | [Storyboards and project](examples/lilac-orbit/README.md) · [ZIP](https://github.com/jasonlee16888/animation-styles/releases/latest/download/lilac-orbit-source.zip) · [SRT](examples/lilac-orbit/en.srt) | [Scene code](examples/paper_flight.py) |
 
@@ -56,7 +56,7 @@ Pause on a gesture and change styles in the gallery under **Watch film → One c
 
 | H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
 | :---: | :---: | :---: |
-| [![Layered Papercut](skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+| [![Layered Papercut](skills/animation-styles/assets/films/luna-H01.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H01) | [![Lilac Orbit](skills/animation-styles/assets/films/luna-B03.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-B03) | [![Pixel Grid](skills/animation-styles/assets/films/luna-H08.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H08) |
 
 [▶ Compare all three · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Render this example](skills/animation-styles/examples/luna/README.md)
 

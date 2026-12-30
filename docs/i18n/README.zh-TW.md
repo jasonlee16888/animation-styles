@@ -6,13 +6,13 @@
 
 **帶著自己的角色，從 100 種畫風中挑一種，用程式或影片生成模型製作動畫短片。**
 
-[**瀏覽 100 種畫風**](../../docs/catalog.md) · [下載離線畫廊](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [安裝 Skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [下載 1080p 樣片](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
+[**線上選畫風**](https://jasonlee16888.github.io/animation-styles/) · [瀏覽 100 種畫風](../../docs/catalog.md) · [下載離線畫廊](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [安裝 Skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [下載 1080p 樣片](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
 </div>
 
-| [▶ 寄往昨天 · 72 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [▶ 過雲橋 · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [▶ 寄往昨天 · 72 s](https://jasonlee16888.github.io/animation-styles/#film) | [▶ 過雲橋 · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | :---: | :---: |
-| [![寄往昨天](../../docs/assets/yesterdays-post.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [![過雲橋](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [![寄往昨天](../../docs/assets/yesterdays-post.gif)](https://jasonlee16888.github.io/animation-styles/#film) | [![過雲橋](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | [B03 · 淡紫星航](../../docs/styles/B.md#b03) | [H01 · 层叠纸艺](../../docs/styles/H.md#h01) |
 | [分鏡與專案](../../examples/lilac-orbit/README.md) · [ZIP](https://github.com/jasonlee16888/animation-styles/releases/latest/download/lilac-orbit-source.zip) · [SRT](../../examples/lilac-orbit/zh.srt) | [動畫原始碼](../../examples/paper_flight.py) |
 
@@ -54,7 +54,7 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 
 | H01 · 层叠纸艺 | B03 · 淡紫星航 | H08 · 像素网格 |
 | :---: | :---: | :---: |
-| [![层叠纸艺](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![淡紫星航](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![像素网格](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+| [![层叠纸艺](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://jasonlee16888.github.io/animation-styles/#luna-H01) | [![淡紫星航](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://jasonlee16888.github.io/animation-styles/#luna-B03) | [![像素网格](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://jasonlee16888.github.io/animation-styles/#luna-H08) |
 
 [▶ 三版同步比較 · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [算繪這個範例](../../skills/animation-styles/examples/luna/README.md)
 

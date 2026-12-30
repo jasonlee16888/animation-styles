@@ -6,13 +6,13 @@
 
 **Pilih dari 100 gaya bergambar dan buat film pendek dengan karakter sendiri menggunakan kode atau model video.**
 
-[**Lihat 100 gaya**](../../docs/catalog.md) · [Galeri luring](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Pasang skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Unduh 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
+[**Buka galeri**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Lihat 100 gaya](../../docs/catalog.md) · [Galeri luring](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Pasang skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Unduh 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
 </div>
 
-| [▶ Surat untuk Kemarin · 72 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [▶ Melintasi Awan · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [▶ Surat untuk Kemarin · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Melintasi Awan · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | :---: | :---: |
-| [![Surat untuk Kemarin](../../docs/assets/yesterdays-post.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [![Melintasi Awan](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [![Surat untuk Kemarin](../../docs/assets/yesterdays-post.gif)](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [![Melintasi Awan](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | [B03 · Lilac Orbit](../../docs/styles/B.md#b03) | [H01 · Layered Papercut](../../docs/styles/H.md#h01) |
 | [Papan cerita dan proyek](../../examples/lilac-orbit/README.md) · [ZIP](https://github.com/jasonlee16888/animation-styles/releases/latest/download/lilac-orbit-source.zip) · [SRT](../../examples/lilac-orbit/en.srt) | [Kode adegan](../../examples/paper_flight.py) |
 
@@ -54,7 +54,7 @@ Buka “One cat, three styles” di galeri. Jeda video dan ganti gaya untuk memb
 
 | H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
 | :---: | :---: | :---: |
-| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H01) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-B03) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H08) |
 
 [▶ Bandingkan tiga versi · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Render contoh](../../skills/animation-styles/examples/luna/README.md)
 

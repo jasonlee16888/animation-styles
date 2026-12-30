@@ -1,6 +1,6 @@
 # B · 复古幻想 · Retro fantasy
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [B01](#b01) · [B02](#b02) · [B03](#b03) · [B04](#b04) · [B05](#b05) · [B06](#b06) · [B07](#b07) · [B08](#b08) · [B09](#b09) · [B10](#b10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## B01
 
-**1990 年代复古赛璐璐 · 1990s Retro Cel** · 12 姿势/秒 · poses per second
+**1990 年代复古赛璐璐 · 1990s Retro Cel** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B01)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B01 · Study" src="../assets/tiles/B01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B01 · Same story" src="../assets/tiles/B01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference B01 --proof --out B01-proof.png
 
 ## B02
 
-**1980 年代复古科幻 · 1980s Retro Sci-Fi** · 12 姿势/秒 · poses per second
+**1980 年代复古科幻 · 1980s Retro Sci-Fi** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B02)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B02 · Study" src="../assets/tiles/B02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B02 · Same story" src="../assets/tiles/B02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference B02 --proof --out B02-proof.png
 
 ## B03
 
-**淡紫星航 · Lilac Orbit** · 12 姿势/秒 · poses per second
+**淡紫星航 · Lilac Orbit** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B03)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B03 · Study" src="../assets/tiles/B03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B03 · Same story" src="../assets/tiles/B03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference B03 --proof --out B03-proof.png
 
 ## B04
 
-**机甲 · Mecha** · 12 姿势/秒 · poses per second
+**机甲 · Mecha** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B04)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B04 · Study" src="../assets/tiles/B04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B04 · Same story" src="../assets/tiles/B04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference B04 --proof --out B04-proof.png
 
 ## B05
 
-**熔铜落日 · Copper Sunset** · 12 姿势/秒 · poses per second
+**熔铜落日 · Copper Sunset** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B05)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B05 · Study" src="../assets/tiles/B05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B05 · Same story" src="../assets/tiles/B05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference B05 --proof --out B05-proof.png
 
 ## B06
 
-**赭岸青湾 · Ochre and Teal Bay** · 12 姿势/秒 · poses per second
+**赭岸青湾 · Ochre and Teal Bay** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B06)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B06 · Study" src="../assets/tiles/B06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B06 · Same story" src="../assets/tiles/B06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference B06 --proof --out B06-proof.png
 
 ## B07
 
-**秋岚套印 · Autumn Woodblock** · 12 姿势/秒 · poses per second
+**秋岚套印 · Autumn Woodblock** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B07)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B07 · Study" src="../assets/tiles/B07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B07 · Same story" src="../assets/tiles/B07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference B07 --proof --out B07-proof.png
 
 ## B08
 
-**复古卡哇伊 · Retro Kawaii** · 12 姿势/秒 · poses per second
+**复古卡哇伊 · Retro Kawaii** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B08)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B08 · Study" src="../assets/tiles/B08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B08 · Same story" src="../assets/tiles/B08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference B08 --proof --out B08-proof.png
 
 ## B09
 
-**少女漫画 · Shōjo Manga** · 15 姿势/秒 · poses per second
+**少女漫画 · Shōjo Manga** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B09)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B09 · Study" src="../assets/tiles/B09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B09 · Same story" src="../assets/tiles/B09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference B09 --proof --out B09-proof.png
 
 ## B10
 
-**青铜星象 · Bronze Orrery** · 10 姿势/秒 · poses per second
+**青铜星象 · Bronze Orrery** · 10 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#B10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#B10)
 
 <a href="../../skills/animation-styles/assets/art/B.png"><img alt="B10 · Study" src="../assets/tiles/B10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/B.png"><img alt="B10 · Same story" src="../assets/tiles/B10-proof.webp" width="44%"/></a>
 

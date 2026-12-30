@@ -6,13 +6,13 @@
 
 **Escolha entre 100 estilos ilustrados e anime seus personagens em um curta feito com código ou com um modelo de vídeo.**
 
-[**Ver os 100 estilos**](../../docs/catalog.md) · [Galeria off-line](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Instalar a skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Baixar em 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
+[**Abrir a galeria**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Ver os 100 estilos](../../docs/catalog.md) · [Galeria off-line](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Instalar a skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Baixar em 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
 </div>
 
-| [▶ Carta para ontem · 72 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [▶ Sobre as nuvens · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [▶ Carta para ontem · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Sobre as nuvens · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | :---: | :---: |
-| [![Carta para ontem](../../docs/assets/yesterdays-post.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [![Sobre as nuvens](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [![Carta para ontem](../../docs/assets/yesterdays-post.gif)](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [![Sobre as nuvens](../../docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
 | [B03 · Lilac Orbit](../../docs/styles/B.md#b03) | [H01 · Layered Papercut](../../docs/styles/H.md#h01) |
 | [Storyboard e projeto](../../examples/lilac-orbit/README.md) · [ZIP](https://github.com/jasonlee16888/animation-styles/releases/latest/download/lilac-orbit-source.zip) · [SRT](../../examples/lilac-orbit/en.srt) | [Código da cena](../../examples/paper_flight.py) |
 
@@ -54,7 +54,7 @@ Na galeria, abra “One cat, three styles” e pause para comparar o mesmo gesto
 
 | H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
 | :---: | :---: | :---: |
-| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H01) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-B03) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://jasonlee16888.github.io/animation-styles/?lang=en#luna-H08) |
 
 [▶ Comparar as versões · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Renderizar o exemplo](../../skills/animation-styles/examples/luna/README.md)
 

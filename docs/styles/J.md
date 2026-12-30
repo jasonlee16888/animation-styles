@@ -1,6 +1,6 @@
 # J · 光色氛围 · Light & color
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [J01](#j01) · [J02](#j02) · [J03](#j03) · [J04](#j04) · [J05](#j05) · [J06](#j06) · [J07](#j07) · [J08](#j08) · [J09](#j09) · [J10](#j10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## J01
 
-**苔雨微灯 · Moss and Lamplight** · 12 姿势/秒 · poses per second
+**苔雨微灯 · Moss and Lamplight** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J01)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J01 · Study" src="../assets/tiles/J01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J01 · Same story" src="../assets/tiles/J01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference J01 --proof --out J01-proof.png
 
 ## J02
 
-**奶霜浅碧 · Cream and Seafoam** · 12 姿势/秒 · poses per second
+**奶霜浅碧 · Cream and Seafoam** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J02)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J02 · Study" src="../assets/tiles/J02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J02 · Same story" src="../assets/tiles/J02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference J02 --proof --out J02-proof.png
 
 ## J03
 
-**柠光留白 · Lemon Daylight** · 12 姿势/秒 · poses per second
+**柠光留白 · Lemon Daylight** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J03)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J03 · Study" src="../assets/tiles/J03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J03 · Same story" src="../assets/tiles/J03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference J03 --proof --out J03-proof.png
 
 ## J04
 
-**蜜铜余晖 · Honey Afterglow** · 15 姿势/秒 · poses per second
+**蜜铜余晖 · Honey Afterglow** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J04)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J04 · Study" src="../assets/tiles/J04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J04 · Same story" src="../assets/tiles/J04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference J04 --proof --out J04-proof.png
 
 ## J05
 
-**暮紫长影 · Violet Shadows** · 12 姿势/秒 · poses per second
+**暮紫长影 · Violet Shadows** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J05)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J05 · Study" src="../assets/tiles/J05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J05 · Same story" src="../assets/tiles/J05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference J05 --proof --out J05-proof.png
 
 ## J06
 
-**霜光序曲 · Frost Overture** · 12 姿势/秒 · poses per second
+**霜光序曲 · Frost Overture** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J06)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J06 · Study" src="../assets/tiles/J06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J06 · Same story" src="../assets/tiles/J06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference J06 --proof --out J06-proof.png
 
 ## J07
 
-**流火描金 · Ember Gold** · 15 姿势/秒 · poses per second
+**流火描金 · Ember Gold** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J07)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J07 · Study" src="../assets/tiles/J07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J07 · Same story" src="../assets/tiles/J07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference J07 --proof --out J07-proof.png
 
 ## J08
 
-**烛火木厅 · Candlelit Timber** · 12 姿势/秒 · poses per second
+**烛火木厅 · Candlelit Timber** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J08)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J08 · Study" src="../assets/tiles/J08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J08 · Same story" src="../assets/tiles/J08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference J08 --proof --out J08-proof.png
 
 ## J09
 
-**棱镜水光 · Prismatic Water** · 15 姿势/秒 · poses per second
+**棱镜水光 · Prismatic Water** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J09)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J09 · Study" src="../assets/tiles/J09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J09 · Same story" src="../assets/tiles/J09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference J09 --proof --out J09-proof.png
 
 ## J10
 
-**极光长夜 · Aurora Night** · 15 姿势/秒 · poses per second
+**极光长夜 · Aurora Night** · 15 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#J10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#J10)
 
 <a href="../../skills/animation-styles/assets/art/J.png"><img alt="J10 · Study" src="../assets/tiles/J10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/J.png"><img alt="J10 · Same story" src="../assets/tiles/J10-proof.webp" width="44%"/></a>
 

@@ -1,6 +1,6 @@
 # A · 手绘日常 · Everyday life
 
-[全部画风 · Catalog](../catalog.md) · [画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
+[全部画风 · Catalog](../catalog.md) · [在线选画风 · Open gallery](https://jasonlee16888.github.io/animation-styles/) · [离线画廊 · Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [代码 · Code](../../skills/animation-styles/references/render.md) · [模型 · Video APIs](../../skills/animation-styles/references/providers.md)
 
 [A01](#a01) · [A02](#a02) · [A03](#a03) · [A04](#a04) · [A05](#a05) · [A06](#a06) · [A07](#a07) · [A08](#a08) · [A09](#a09) · [A10](#a10)
 
@@ -12,7 +12,7 @@ Click an illustration to open its full source sheet. [Artwork terms](../../ARTWO
 
 ## A01
 
-**手绘动画电影 · Hand-Painted Cinema** · 12 姿势/秒 · poses per second
+**手绘动画电影 · Hand-Painted Cinema** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A01) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A01)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A01 · Study" src="../assets/tiles/A01.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A01 · Same story" src="../assets/tiles/A01-proof.webp" width="44%"/></a>
 
@@ -69,7 +69,7 @@ python3 scripts/studio.py reference A01 --proof --out A01-proof.png
 
 ## A02
 
-**现代 TV 动画 · Contemporary TV Anime** · 12 姿势/秒 · poses per second
+**现代 TV 动画 · Contemporary TV Anime** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A02) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A02)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A02 · Study" src="../assets/tiles/A02.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A02 · Same story" src="../assets/tiles/A02-proof.webp" width="44%"/></a>
 
@@ -126,7 +126,7 @@ python3 scripts/studio.py reference A02 --proof --out A02-proof.png
 
 ## A03
 
-**经典手绘卡通 · Classic Hand-Drawn Cartoon** · 12 姿势/秒 · poses per second
+**经典手绘卡通 · Classic Hand-Drawn Cartoon** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A03) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A03)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A03 · Study" src="../assets/tiles/A03.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A03 · Same story" src="../assets/tiles/A03-proof.webp" width="44%"/></a>
 
@@ -183,7 +183,7 @@ python3 scripts/studio.py reference A03 --proof --out A03-proof.png
 
 ## A04
 
-**盛夏海岛 · Island Summer** · 12 姿势/秒 · poses per second
+**盛夏海岛 · Island Summer** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A04) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A04)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A04 · Study" src="../assets/tiles/A04.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A04 · Same story" src="../assets/tiles/A04-proof.webp" width="44%"/></a>
 
@@ -240,7 +240,7 @@ python3 scripts/studio.py reference A04 --proof --out A04-proof.png
 
 ## A05
 
-**烈日清空 · High Noon** · 12 姿势/秒 · poses per second
+**烈日清空 · High Noon** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A05) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A05)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A05 · Study" src="../assets/tiles/A05.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A05 · Same story" src="../assets/tiles/A05-proof.webp" width="44%"/></a>
 
@@ -297,7 +297,7 @@ python3 scripts/studio.py reference A05 --proof --out A05-proof.png
 
 ## A06
 
-**白昼线格 · Daylight Linework** · 12 姿势/秒 · poses per second
+**白昼线格 · Daylight Linework** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A06) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A06)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A06 · Study" src="../assets/tiles/A06.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A06 · Same story" src="../assets/tiles/A06-proof.webp" width="44%"/></a>
 
@@ -354,7 +354,7 @@ python3 scripts/studio.py reference A06 --proof --out A06-proof.png
 
 ## A07
 
-**低饱和剧情 · Quiet Drama** · 12 姿势/秒 · poses per second
+**低饱和剧情 · Quiet Drama** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A07) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A07)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A07 · Study" src="../assets/tiles/A07.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A07 · Same story" src="../assets/tiles/A07-proof.webp" width="44%"/></a>
 
@@ -411,7 +411,7 @@ python3 scripts/studio.py reference A07 --proof --out A07-proof.png
 
 ## A08
 
-**Y2K 赛璐璐 · Y2K Cel** · 12 姿势/秒 · poses per second
+**Y2K 赛璐璐 · Y2K Cel** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A08) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A08)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A08 · Study" src="../assets/tiles/A08.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A08 · Same story" src="../assets/tiles/A08-proof.webp" width="44%"/></a>
 
@@ -468,7 +468,7 @@ python3 scripts/studio.py reference A08 --proof --out A08-proof.png
 
 ## A09
 
-**钨灯旧事 · Tungsten Memories** · 12 姿势/秒 · poses per second
+**钨灯旧事 · Tungsten Memories** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A09) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A09)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A09 · Study" src="../assets/tiles/A09.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A09 · Same story" src="../assets/tiles/A09-proof.webp" width="44%"/></a>
 
@@ -525,7 +525,7 @@ python3 scripts/studio.py reference A09 --proof --out A09-proof.png
 
 ## A10
 
-**寒冬都市赛璐璐 · Winter City Cels** · 12 姿势/秒 · poses per second
+**寒冬都市赛璐璐 · Winter City Cels** · 12 姿势/秒 · poses per second · [用这款画风创作](https://jasonlee16888.github.io/animation-styles/#A10) · [Direct a film](https://jasonlee16888.github.io/animation-styles/?lang=en#A10)
 
 <a href="../../skills/animation-styles/assets/art/A.png"><img alt="A10 · Study" src="../assets/tiles/A10.webp" width="44%"/></a> <a href="../../skills/animation-styles/assets/proofs/A.png"><img alt="A10 · Same story" src="../assets/tiles/A10-proof.webp" width="44%"/></a>
 
