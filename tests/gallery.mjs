@@ -68,6 +68,31 @@ try {
    await js("$('screen').currentTime=19.74");
    await until(()=>js("!$('screen').seeking&&$('screen').readyState>=2"));
    if(i===0)await screen('movie');
+   const atFrame=async (time,length)=>{
+     await until(()=>js("$('screen').readyState>=2&&!$('screen').seeking&&Math.abs($('screen').duration-"+length+")<.02&&Math.abs($('screen').currentTime-"+time+")<.035"));
+   };
+   await js("$('shortFilm').click()");
+   await atFrame(1.65,8);
+   assert.equal(await js("playingLook==='H01'&&$('screen').loop&&$('tryStyles').hidden===false"),true);
+   for(const look of ['B03','H08','H01']){
+     await js("document.querySelector('[data-look="+look+"]').click()");
+     await atFrame(1.65,8);
+     assert.equal(await js("playingLook==='"+look+"'&&$('getFilm').download==='luna-"+look+".mp4'"),true)
+   }
+   if(i===0)await screen('same-cast');
+   await js("$('screen').currentTime=0");
+   await atFrame(0,8);
+   await js("document.querySelector('[data-look=B03]').click()");
+   await atFrame(0,8);
+   await js("$('screen').currentTime=4.125");
+   await atFrame(4.125,8);
+   await js("document.querySelector('[data-look=H08]').click()");
+   await atFrame(4.125,8);
+   await js("$('useSample').click()");
+   assert.equal(await js("film.shots.length===3&&film.style==='H08'&&film.characters[0].name==='小满'&&film.shots[0].seconds===2.5"),true);
+   await js("$('restoreProject').click();$('boards').open=false;$('details').close();openFilm(false)");
+   await atFrame(19.74,72);
+   assert.equal(await js("!$('screen').loop&&$('tryStyles').hidden&&$('getFilm').download==='yesterdays-post.mp4'"),true);
    assert.equal(await js("$('takeLook').click();selected.id==='B03'&&!$('cinema').open&&$('details').open"),true);
    await js("$('details').close()");
    await until(()=>js("location.hash===''"));
@@ -118,6 +143,13 @@ try {
    await until(()=>js("!$('screen').seeking&&$('screen').readyState>=2"));
    assert.equal(await js("subtitles.mode==='showing'&&subtitles.cues.length===17&&$('cinema').scrollWidth<=$('cinema').clientWidth"),true);
    if(i===0)await screen('movie-en');
+   await js("$('shortFilm').click()");
+   await atFrame(4.125,8);
+   assert.equal(await js("subtitles.mode==='disabled'&&$('cinema').scrollWidth<=$('cinema').clientWidth"),true);
+   if(i===0){await delay(750);await screen('mobile-cast-movie')}
+   await js("$('fullFilm').click()");
+   await atFrame(7.35,72);
+   assert.equal(await js("subtitles.mode==='showing'&&subtitles.cues.length===17"),true);
    await js("$('leave').click()");
    await js("showStyle('D01');$('agent').click();$('story').value='The wind lifts the blue kite.';compile()");
    if(i===0)await screen('phone-details');

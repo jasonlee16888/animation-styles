@@ -52,6 +52,14 @@ Save up to three characters on a local card with names, identifying details and 
 
 Try Luna’s cast card and three-shot story · [cast.en.json](skills/animation-styles/examples/luna/cast.en.json) · [film.en.json](skills/animation-styles/examples/luna/film.en.json) · [B03 × 24](examples/lilac-orbit/film.en.json)
 
+Pause on a gesture and change styles in the gallery under **Watch film → One cat, three styles**. These are three locally rendered takes. Load the three shots, change the cast and adapt the scene code or send a new video request.
+
+| H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
+| :---: | :---: | :---: |
+| [![Layered Papercut](skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ Compare all three · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Render this example](skills/animation-styles/examples/luna/README.md)
+
 ## Two ways to make the film
 
 **[Code](skills/animation-styles/references/render.md)**

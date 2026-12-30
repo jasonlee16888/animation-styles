@@ -50,6 +50,14 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 
 試用小滿的角色卡與三個分鏡 · [cast.zh.json](../../skills/animation-styles/examples/luna/cast.zh.json) · [film.zh.json](../../skills/animation-styles/examples/luna/film.zh.json) · [B03 × 24](../../examples/lilac-orbit/film.zh.json)
 
+在畫廊開啟樣片，選擇同一角色的三種畫風。暫停播放再切換畫風，比較同一個動作。三段影片皆由程式繪製。載入三個分鏡後可換角色，再請助理修改繪製程式或建立新的影片請求。
+
+| H01 · 层叠纸艺 | B03 · 淡紫星航 | H08 · 像素网格 |
+| :---: | :---: | :---: |
+| [![层叠纸艺](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![淡紫星航](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![像素网格](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ 三版同步比較 · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [算繪這個範例](../../skills/animation-styles/examples/luna/README.md)
+
 ## 兩種製作方式
 
 **[程式動畫](../../skills/animation-styles/references/render.md)**

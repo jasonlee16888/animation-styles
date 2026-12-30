@@ -50,6 +50,14 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 
 루나의 캐릭터 카드와 세 컷 이야기 · [cast.en.json](../../skills/animation-styles/examples/luna/cast.en.json) · [film.en.json](../../skills/animation-styles/examples/luna/film.en.json) · [B03 × 24](../../examples/lilac-orbit/film.en.json)
 
+갤러리에서 One cat, three styles를 열고 일시 정지한 채 화풍을 바꿔 보세요. 세 영상은 코드로 제작했습니다. 세 컷을 불러와 캐릭터를 바꾼 뒤 코드를 수정하거나 새 동영상 요청을 작성하세요.
+
+| H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
+| :---: | :---: | :---: |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ 세 영상 비교 · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [예제 렌더링](../../skills/animation-styles/examples/luna/README.md)
+
 ## 두 가지 제작 방법
 
 **[Code](../../skills/animation-styles/references/render.md)**

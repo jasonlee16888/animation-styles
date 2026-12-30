@@ -5,11 +5,11 @@ description: "百变动画屋 / Anime Studio. Choose one of 100 illustrated anim
 
 # 百变动画屋 · Anime Studio
 
-Make the requested animation. Use the user's language. The gallery runs entirely offline. It contains a 72-second B03 film under Watch film / 看样片. Style is an art direction, never a script or a list of permitted subjects. When the user asks for a finished video, deliver a playable file if possible. A prompt, a reference plate or a motion test alone does not meet that request.
+Make the requested animation. Use the user's language. The gallery runs entirely offline. Under Watch film / 看样片, the gallery has a 72-second B03 film and a synchronized comparison of the same white cat in H01, B03 and H08. Style is an art direction, never a script or a list of permitted subjects. When the user asks for a finished video, deliver a playable file if possible. A prompt, a reference plate or a motion test alone does not meet that request.
 
 All commands below run from this installed skill's directory. Resolve it from this file. Save work under a new directory in the user's project. Use new filenames. Python 3.9+ runs the offline prompt and request previews with the standard library. For local frames install `requirements.txt`. Use FFmpeg with libx264 and ffprobe for video, reference export and inspection.
 
-Check the local installation with `python3 scripts/studio.py doctor`. This runs offline. For a three-shot exercise see [Luna's film](examples/luna/film.en.json) and [小满的角色卡](examples/luna/cast.zh.json). The offline gallery can reopen a film JSON or load all 24 shots from its sample player.
+Check the local installation with `python3 scripts/studio.py doctor`. This runs offline. For a three-shot exercise see [Luna's film](examples/luna/film.en.json) and [小满的角色卡](examples/luna/cast.zh.json). The offline gallery can reopen a film JSON or load the current 3- or 24-shot example. The scene in [A Little Passage / 一叶归航](examples/luna/README.md) is a working, editable example of changing how a character is drawn without changing identity. For a new story, design fresh geometry and motion to match the cast card.
 
 ## 1. Understand the film
 
@@ -55,6 +55,8 @@ For the included Python stage, author and inspect `scene.py`, then run the follo
 ```sh
 python3 scripts/render.py B03 --scene scene.py --seconds 6 --width 1280 --fps 24 --out film.mp4
 ```
+
+To reproduce the included three-shot Luna film only, run `python3 scripts/render.py H01 --scene examples/luna/scene.py --seconds 8 --fps 24 --cadence 24 --width 1280 --out paper.mp4`. This example draws its own three settings. User-provided JSON guides new scenes, so implement any new character or action before rendering.
 
 For a fast blockout only, `studio.py code` understands common bilingual motion cues and custom vector storyboards. Check its plan against the request. If a subject or action is missing, design new geometry instead. See [local rendering and writing models](references/render.md).
 

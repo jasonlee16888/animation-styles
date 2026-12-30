@@ -10,6 +10,7 @@ This page separates checks against real local files from requests that were asse
 | Cast | Text across all 100 styles, image roles across routes | Nine routes accept a character image. The tests check the ordering of inputs, unsupported combinations, embedded images, redaction and reuse. |
 | Local motion | 100 landscape + 100 portrait MP4s | 10,800 decoded frames with separate subjects. Distinct video signals and visible movement were checked. These are small motion studies. They do not measure similarity to hand-drawn reference art. |
 | Film | B03, 72 seconds at 24 fps | 24 shots, 1,728 video frames, stereo mix, original lettering and 17 English subtitle cues. The extracted production kit was also rendered end to end at reduced resolution. |
+| Luna | H01, B03, H08 and a vertical comparison | All four clips decode to 192 frames at 24 fps. The player can pause on a pose, switch styles at the same timestamp and load the selected version into the editor. |
 | Gallery | Repository, installed skill, portable HTML | Desktop and narrow screen layouts, all style IDs, playback, cast import and export, shot editing, duration planning, undo and two-language storyboard round trips. |
 
 **实测边界**　已验证本机渲染、抽帧、合片、字幕、剪辑时长与 100 种画风的指令构建。付费视频模型和外接编程模型仅做了离线组包及部分模拟回包测试。真实服务的可用性、账号权限、计费和跨镜画面质量仍要用具体账号和素材验证。

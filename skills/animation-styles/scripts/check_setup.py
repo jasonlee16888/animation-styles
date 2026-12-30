@@ -36,6 +36,8 @@ def report():
     assets = ROOT/'assets'
     expected = [assets/folder/(group+'.png') for folder in ['art', 'proofs'] for group in 'ABCDEFGHIJ']
     expected += [assets/'gallery.html', *(assets/'films'/('yesterdays-post.'+s) for s in ('mp4','jpg','en.json'))]
+    expected.extend(assets/'films'/('luna-'+sid+ext) for sid in ('H01','B03','H08') for ext in ('.jpg','.mp4'))
+    expected.append(ROOT/'examples/luna/scene.py')
     missing = [p.relative_to(ROOT).as_posix() for p in expected if not p.is_file() or not p.stat().st_size]
     encoding = capability('ffmpeg', ['-encoders'], b'libx264')
     probe = capability('ffprobe', ['-version'], b'ffprobe')

@@ -50,6 +50,14 @@ Bir karta en çok üç karakterin adını, özelliklerini ve isteğe bağlı PNG
 
 Luna’nın kartını ve üç planlık öyküsünü deneyin · [cast.en.json](../../skills/animation-styles/examples/luna/cast.en.json) · [film.en.json](../../skills/animation-styles/examples/luna/film.en.json) · [B03 × 24](../../examples/lilac-orbit/film.en.json)
 
+Galeride “One cat, three styles” bölümünü açın. Aynı hareketi karşılaştırmak için görüntüyü durdurup tarzı değiştirin. Üç film de kodla üretildi. Planları yükleyip karakterleri değiştirin, ardından kodu uyarlayın veya yeni bir video isteği hazırlayın.
+
+| H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
+| :---: | :---: | :---: |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ Üç filmi karşılaştır · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Örneği oluştur](../../skills/animation-styles/examples/luna/README.md)
+
 ## İki yapım yöntemi
 
 **[Code](../../skills/animation-styles/references/render.md)**

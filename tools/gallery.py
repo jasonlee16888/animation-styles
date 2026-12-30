@@ -25,15 +25,19 @@ def make_gallery(prefix='', portable=False):
             else:
                 pictures[part + group] = prefix + file
     reel='films/yesterdays-post'
-    def media(ext,mime):
+    def media(ext,mime,stem=reel):
         if not portable:
-            return prefix+reel+ext
-        raw=(ASSETS/(reel+ext)).read_bytes()
+            return prefix+stem+ext
+        raw=(ASSETS/(stem+ext)).read_bytes()
         return 'data:'+mime+';base64,'+base64.b64encode(raw).decode('ascii')
     trailer=dict(poster=media('.jpg','image/jpeg'),movie=media('.mp4','video/mp4'),
                  en=json.loads((ASSETS/(reel+'.en.json')).read_text(encoding='utf-8')))
     config = dict(
         trailer=trailer,
+        luna={k:dict(poster=media('.jpg','image/jpeg','films/luna-'+k),
+                     movie=media('.mp4','video/mp4','films/luna-'+k)) for k in ('H01','B03','H08')},
+        lunaPlan={lang:json.loads((ASSETS.parent/'examples/luna'/f'film.{lang}.json').read_text(encoding='utf-8'))
+                  for lang in ('zh','en')},
         sample={lang:json.loads((ROOT/'examples/lilac-orbit'/f"film.{lang}.json").read_text(encoding='utf-8'))
                 for lang in ('zh','en')},
         styles=[dict(s, lock=lock(s), lock_en=lock(s,'en')) for s in STYLES],

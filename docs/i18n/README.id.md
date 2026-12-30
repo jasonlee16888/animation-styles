@@ -50,6 +50,14 @@ Simpan hingga tiga karakter pada kartu lokal berisi nama, ciri, dan gambar PNG a
 
 Coba kartu Luna dan cerita tiga adegan · [cast.en.json](../../skills/animation-styles/examples/luna/cast.en.json) · [film.en.json](../../skills/animation-styles/examples/luna/film.en.json) · [B03 × 24](../../examples/lilac-orbit/film.en.json)
 
+Buka “One cat, three styles” di galeri. Jeda video dan ganti gaya untuk membandingkan gerakan yang sama. Ketiga film dirender secara lokal. Muat tiga adegan, ganti karakter, lalu sesuaikan kode atau siapkan permintaan video baru.
+
+| H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
+| :---: | :---: | :---: |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ Bandingkan tiga versi · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Render contoh](../../skills/animation-styles/examples/luna/README.md)
+
 ## Dua cara membuat film
 
 **[Code](../../skills/animation-styles/references/render.md)**

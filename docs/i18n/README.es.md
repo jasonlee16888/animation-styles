@@ -50,6 +50,14 @@ Guarda hasta tres personajes en una ficha local con sus nombres, rasgos e imáge
 
 Prueba la ficha de Luna y la historia de tres planos · [cast.en.json](../../skills/animation-styles/examples/luna/cast.en.json) · [film.en.json](../../skills/animation-styles/examples/luna/film.en.json) · [B03 × 24](../../examples/lilac-orbit/film.en.json)
 
+En la galería, abre «One cat, three styles» y pausa para comparar un mismo gesto en tres estilos. Las tres versiones se han renderizado en local. Carga los planos, cambia los personajes y adapta el código o prepara una nueva solicitud de vídeo.
+
+| H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
+| :---: | :---: | :---: |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ Comparar las tres versiones · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Renderizar el ejemplo](../../skills/animation-styles/examples/luna/README.md)
+
 ## Dos formas de producir el corto
 
 **[Code](../../skills/animation-styles/references/render.md)**

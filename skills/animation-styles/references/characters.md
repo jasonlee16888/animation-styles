@@ -10,6 +10,12 @@
 4. 切换画风时角色与故事保持在当前页面中。**保存角色卡**会把名字、描述及原图存入 `cast.json`。刷新前保存，下一次创作可「导入角色卡」。**分镜 JSON** 只携带文字设定。分享前检查文件，角色卡中的图片可能包含原文件的元数据。
 5. 选「代码动画」时，把角色图交给能看图的编程助手，请它先为你的角色设计同一画风的正面、侧面和关键姿态。外接写作模型只收到文字。选「视频模型」时，可单独选择是否附带画风图。不接收角色图的接口会提示改用文字设定或切换模型。
 
+## 用同一个时刻检查角色 · Compare one pose
+
+在画廊点击「看样片」和「同一角色，三种画风」。停在约 1.65 秒，切换 H01、B03 与 H08，看耳朵标记和服饰。停在约 4.1 秒，比较爪子、叶柄和船的位置。选择「载入 3 镜分镜」会带入当前画风和文字角色卡。需要改成自己的角色时，请同步改写故事里的姓名、动作和接触点。
+
+Under **Watch film**, select **One cat, three styles**. Pause, then switch among the three treatments. Use **Load 3 shots** for the current style and the example cast. This comparison uses three pre-rendered takes. For a new performance, have the coding agent adapt [the scene](../examples/luna/README.md) or use the exported storyboard with a compatible video model.
+
 ## Local cards
 
 From the installed skill directory, write a compact card for one recurring character. Repeat `--name`, `--traits` and optional `--image` in matching order for up to three characters. The card stores the images themselves. Keep it in your project directory. No remote uploads occur while creating cards.

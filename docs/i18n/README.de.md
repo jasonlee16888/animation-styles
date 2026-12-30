@@ -50,11 +50,19 @@ Speichere bis zu drei Figuren mit Namen, Merkmalen und optionalen PNG- oder JPEG
 
 Probiere Lunas Karte und die Geschichte in drei Einstellungen aus · [cast.en.json](../../skills/animation-styles/examples/luna/cast.en.json) · [film.en.json](../../skills/animation-styles/examples/luna/film.en.json) · [B03 × 24](../../examples/lilac-orbit/film.en.json)
 
+Wähle in der Galerie „One cat, three styles“. Halte das Bild an und wechsle den Stil, um dieselbe Bewegung zu vergleichen. Alle drei Filme wurden lokal gerendert. Lade die Einstellungen, ändere die Figuren und passe den Code an oder erstelle eine neue Videoanfrage.
+
+| H01 · Layered Papercut | B03 · Lilac Orbit | H08 · Pixel Grid |
+| :---: | :---: | :---: |
+| [![Layered Papercut](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![Lilac Orbit](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![Pixel Grid](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ Alle drei vergleichen · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [Beispiel rendern](../../skills/animation-styles/examples/luna/README.md)
+
 ## Zwei Wege zum fertigen Film
 
 **[Code](../../skills/animation-styles/references/render.md)**
 
-Dein Programmierassistent kann eigene Szenen in Python, Canvas, Remotion, Blender oder einem anderen Werkzeug erstellen. Über 16 optionale Anbindungen lassen sich Code und Storyboards entwerfen. Prüfe den Code vor der Ausführung. Die Vektorfunktion eignet sich für Bewegungs- und Bildausschnitttests.
+Dein Programmierassistent kann eigene Szenen in Python, Canvas, Remotion, Blender oder einem anderen Werkzeug erstellen. Über 16 optionale Anbindungen lassen sich Code und Storyboards entwerfen. Prüfe den Code vor der Ausführung. Mit der Vektorfunktion kannst du Bewegung und Bildausschnitt testen.
 
 **[Video API](../../skills/animation-styles/references/providers.md)**
 

@@ -44,6 +44,11 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 #errText{color:var(--red);font-size:12px;line-height:1.6}
 #cinema .operations button{font-size:14px}#cinema .operations .dark{color:white}
 @media(max-width:580px){#notesPanel .subpair{grid-template-columns:1fr}#cinema .row:last-child{flex-wrap:wrap;gap:4px}#cinema .operations{width:100%;justify-content:space-between}.projectbar{gap:6px}.projectbar h3{font-size:17px}#boards{margin:0;padding:8px}}
+#reels{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 18px}
+#reels .switch{width:fit-content}#reels button{font-size:14px;height:32px;white-space:nowrap}#reels button[aria-pressed=true]{color:var(--red)}
+#cinema video{max-height:calc(94dvh - 210px)}
+@media(max-width:720px){#reels{padding:10px;gap:6px}#reels .switch{width:100%}#reels button{height:33px;flex:1;font-size:12px;padding-inline:4px}#reels [data-look]{white-space:normal;line-height:1.18}
+#cinema video{max-height:calc(94dvh - 245px);min-height:155px}#cinema .row:last-child .operations button{font-size:13px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -77,9 +82,13 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <main id="catalog"></main>
 <footer class="end"><span data-i="foot"></span><a href="#top" data-i="up"></a></footer></div>
 <dialog id="cinema" aria-labelledby="movieName">
-<div class="dnav row"><div class="start"><span class="index">B03</span><h2 id="movieName" data-i="movie"></h2></div><button class="mini" id="leave" data-icon="x"></button></div>
+<div class="dnav row"><div class="start"><span id="cinemaStyle" class="index">B03</span><h2 id="movieName" data-i="movie"></h2></div><button class="mini" id="leave" data-icon="x"></button></div>
+<div id="reels"><div class="switch" role="group" id="modeButtons">
+<button id="fullFilm" data-i="longFilm" aria-pressed="true"></button><button id="shortFilm" data-i="keepCast" aria-pressed="false"></button>
+</div><div class="switch" role="group" id="tryStyles" hidden>
+<button data-look="H01"></button><button data-look="B03"></button><button data-look="H08"></button></div></div>
 <video id="screen" playsinline controls preload="none" width="1280" height="720"></video>
-<div class="row"><p class="note"><b data-i="credits"></b> <a id="getFilm" download="yesterdays-post.mp4" data-i="getMovie"></a></p>
+<div class="row"><p class="note"><b id="runningTime" data-i="credits"></b> <a id="getFilm" download="yesterdays-post.mp4" data-i="getMovie"></a></p>
 <div class="operations"><button id="useSample" data-i="bringSample"></button><button class="btn dark" id="takeLook" data-i="apply"></button></div></div>
 </dialog>
 <dialog id="details" aria-labelledby="name">
@@ -166,6 +175,9 @@ const data=/*DATA*/{};
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
 function icon(name){return '<svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#'+name+'"/></svg>'}
 const words={
+longFilm:['寄往昨天 · 72 秒','Yesterday’s Post · 72s'],keepCast:['同一角色，三种画风','One cat, three styles'],
+lunaTitle:['一叶归航','A Little Passage'],shortCredits:['8 秒 · 点击画风，同步切换画面','8s · Switch styles at the same point in the scene'],
+bringLuna:['载入 3 镜分镜','Load 3 shots'],
 bringSample:['载入 24 镜分镜','Load 24 shots'],loadProject:['导入分镜','Load film'],undoStory:['撤销载入','Undo load'],
 cutNotes:['逐镜调整','Shot details'],editShot:['选择镜头','Select a shot'],lens:['本镜运镜','Camera'],block:['本镜构图','Framing'],beats:['动作节奏 · 每行一步，最多 12 步','Beats · one per line, up to 12'],
 handoff:['镜尾姿势与下一镜衔接','End pose for the next shot'],caption:['这一镜的字幕','Caption for this shot'],narration:['旁白文本（只用于导出字幕）','Narration text for subtitles only'],
@@ -529,7 +541,9 @@ $('projectFile').onchange=async e=>{
  }catch{toast(T('badProject'))}finally{e.target.value=''}
 };
 $('useSample').onclick=()=>{
- $('cinema').close();importFilm(data.sample[en?'en':'zh']);$('boards').open=true
+ const lang=en?'en':'zh';
+ const edit=playingLook?{...data.lunaPlan[lang],style:playingLook}:data.sample[lang];
+ $('cinema').close();importFilm(edit);$('boards').open=true
 };
 function compile(){
  if(!selected)return;
@@ -698,35 +712,72 @@ document.addEventListener('keydown',e=>{
  if($('details').open){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
  else if(e.key==='/'){e.preventDefault();$('query').focus()}
 });
-let subtitles;
-function openFilm(playing=false){
- const v=$('screen'),film=data.trailer;
- if(!v.hasAttribute('src')){
-  v.poster=film.poster;v.src=film.movie;$('getFilm').href=film.movie;
-  if(window.VTTCue&&v.addTextTrack){
-   subtitles=v.addTextTrack('subtitles','English','en');
-   for(const [start,end,text] of film.en){
-    const c=new VTTCue(start,end,text);c.line=1;subtitles.addCue(c)
-   }
+let subtitles,playingLook='',loadedClip='',savedPost=0,savedCat=null,version=0;
+function openFilm(playing=false,look=''){
+ const v=$('screen'),key=look||'film',film=look?data.luna[look]:data.trailer;
+ if(!film)return;
+ const changed=loadedClip!==key;
+ if(loadedClip&&!v.seeking&&v.readyState>=1){
+  if(playingLook)savedCat=v.currentTime;
+  else savedPost=v.currentTime
+ }
+ if(changed){
+  const time=look?savedCat:savedPost,limit=look?8:72;
+  const seq=++version;
+  v.pause();v.poster=film.poster;v.src=film.movie;
+  v.onloadedmetadata=()=>{
+   if(seq!==version)return;
+   if(time!=null&&time>=0&&time<limit-.001)v.currentTime=Math.min(time,v.duration);
+   else if(!playing&&look)v.currentTime=1.65
+  };
+  loadedClip=key;
+  if(look||time>0)v.preload='auto';
+  v.load()
+ }
+ playingLook=look;
+ if(!subtitles&&window.VTTCue&&v.addTextTrack){
+  subtitles=v.addTextTrack('subtitles','English','en');
+  for(const [start,end,text] of data.trailer.en){
+   const c=new VTTCue(start,end,text);c.line=1;subtitles.addCue(c)
   }
  }
- if(subtitles)subtitles.mode=en?'showing':'disabled';
+ if(subtitles)subtitles.mode=en&&!look?'showing':'disabled';
+ v.loop=!!look;
+ const style=data.styles.find(s=>s.id===look);
+ const name=look?(T('lunaTitle')+' · '+title(style)):T('movie');
+ put('movieName',name);label(v,name);
+ put('cinemaStyle',look||'B03');put('runningTime',T(look?'shortCredits':'credits'));
+ put('useSample',T(look?'bringLuna':'bringSample'));
+ $('getFilm').href=film.movie;
+ $('getFilm').download=(look?'luna-'+look:'yesterdays-post')+'.mp4';
+ $('tryStyles').hidden=!look;
+ press($('shortFilm'),!!look);press($('fullFilm'),!look);
+ for(const button of all('#tryStyles button')){
+  const id=button.dataset.look;
+  button.textContent=title(data.styles.find(s=>s.id===id));press(button,id===look);button.title=id
+ }
  if($('details').open)$('details').close();
  if(!$('cinema').open)$('cinema').showModal();
- history.replaceState(null,'','#film');
+ history.replaceState(null,'',look?'#luna-'+look:'#film');
  if(playing)v.play().catch(()=>{});
+}
+$('fullFilm').onclick=()=>openFilm(!$('screen').paused);
+$('shortFilm').onclick=()=>openFilm(!$('screen').paused,playingLook||'H01');
+for(const button of all('#tryStyles button')){
+ button.onclick=()=>openFilm(!$('screen').paused,button.dataset.look)
 }
 $('watch').onclick=()=>openFilm(true);
 $('leave').onclick=()=>$('cinema').close();
 $('cinema').addEventListener('close',()=>{
  $('screen').pause();
- if(location.hash.toLowerCase()==='#film')history.replaceState(null,'',location.href.split('#')[0])
+ if(/^#(film|luna-(H01|B03|H08))$/i.test(location.hash))history.replaceState(null,'',location.href.split('#')[0])
 });
 $('cinema').onclick=e=>{if(e.target!==$('cinema'))return;const r=$('cinema').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('cinema').close()};
-$('takeLook').onclick=()=>{$('cinema').close();showStyle('B03')};
+$('takeLook').onclick=()=>{$('cinema').close();showStyle(playingLook||'B03')};
 function hash(){
  const id=location.hash.slice(1).toUpperCase();
  if(id==='FILM'){openFilm();return}
+ if(/^LUNA-(H01|B03|H08)$/.test(id)){openFilm(false,id.slice(5));return}
  if($('cinema').open)$('cinema').close();
  if(data.styles.some(s=>s.id===id))showStyle(id,false);else if($('details').open)$('details').close()
 }

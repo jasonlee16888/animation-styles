@@ -50,6 +50,14 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 
 试用小满的角色卡和三镜故事 · [cast.zh.json](../../skills/animation-styles/examples/luna/cast.zh.json) · [film.zh.json](../../skills/animation-styles/examples/luna/film.zh.json) · [B03 × 24](../../examples/lilac-orbit/film.zh.json)
 
+在画廊点「看样片 → 同一角色，三种画风」，暂停后切换画风，比较同一时刻的角色。这里展示的是三段用代码渲染的样片。点「载入 3 镜分镜」后可以改角色，再让助手修改绘制代码，或生成新的视频模型请求。
+
+| H01 · 层叠纸艺 | B03 · 淡紫星航 | H08 · 像素网格 |
+| :---: | :---: | :---: |
+| [![层叠纸艺](../../skills/animation-styles/assets/films/luna-H01.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H01.mp4) | [![淡紫星航](../../skills/animation-styles/assets/films/luna-B03.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-B03.mp4) | [![像素网格](../../skills/animation-styles/assets/films/luna-H08.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/luna-H08.mp4) |
+
+[▶ 三版同步对照 · 8 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/luna/luna-comparison.mp4) · [渲染这个示例](../../skills/animation-styles/examples/luna/README.md)
+
 ## 两种成片方式
 
 **[代码动画](../../skills/animation-styles/references/render.md)**
