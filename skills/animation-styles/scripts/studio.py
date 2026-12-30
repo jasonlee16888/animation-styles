@@ -187,6 +187,8 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='command',required=True)
     def add(name,help_text):
         return sub.add_parser(name,help=help_text,allow_abbrev=False)
+    p=add('doctor','Check local assets and render dependencies offline')
+    p.add_argument('--json',action='store_true')
     p=add('providers','List video and writing providers. Offline.')
     p.add_argument('--json',action='store_true')
     p=add('reference','Export one artwork tile for visual review')
@@ -264,7 +266,12 @@ def main(argv=None):
     p.add_argument('video',type=Path)
     args=parser.parse_args(argv)
     args.card_entries=read_card(args.cast) if getattr(args,'cast',None) else []
-    if args.command=='cast':
+    if args.command=='doctor':
+        from check_setup import report,summary
+        info=report()
+        if args.json: dump(info)
+        else: print('\n'.join(summary(info)))
+    elif args.command=='cast':
         print(save_card(args.name,args.traits,args.image,args.out))
     elif args.command=='providers':
         if args.json:
@@ -333,6 +340,7 @@ def main(argv=None):
 if __name__=='__main__':
     try: main()
     except (Problem,ValueError,TypeError,KeyError,FileExistsError,FileNotFoundError) as exc: sys.exit(str(exc))
+    except ModuleNotFoundError: sys.exit('Missing Python package. Run python3 scripts/studio.py doctor and install requirements.txt in the same environment.')
     except SyntaxError: sys.exit('Generated source was incomplete or invalid. Review the draft.')
     except (OSError,subprocess.SubprocessError): sys.exit("I/O or encoder failure. Check the paths and resume existing jobs before resubmitting.")
     except KeyboardInterrupt: sys.exit("Interrupted locally. Resume existing tasks by ID.")

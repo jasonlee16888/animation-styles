@@ -6,8 +6,6 @@ import shutil
 import subprocess
 import tempfile
 
-from story import validate
-
 
 def ffmpeg():
     path=shutil.which('ffmpeg')
@@ -33,6 +31,7 @@ def dimensions(width,ratio):
 
 
 def encode(data,out,width=960,fps=24,crf=17):
+    from story import validate
     from stagecraft import frames
     validate(data)
     path=new_path(out)

@@ -9,6 +9,8 @@ Make the requested animation. Use the user's language. The gallery runs entirely
 
 All commands below run from this installed skill's directory. Resolve it from this file. Save work under a new directory in the user's project. Use new filenames. Python 3.9+ runs the offline prompt and request previews with the standard library. For local frames install `requirements.txt`. Use FFmpeg with libx264 and ffprobe for video, reference export and inspection.
 
+Check the local installation with `python3 scripts/studio.py doctor`. This runs offline. For a three-shot exercise see [Luna's film](examples/luna/film.en.json) and [小满的角色卡](examples/luna/cast.zh.json). The offline gallery can reopen a film JSON or load all 24 shots from its sample player.
+
 ## 1. Understand the film
 
 - Extract subject, action, setting, tone, duration, aspect, audience, language, constraints, references and preferred tool. Keep the user's choices. Infer unimportant details. A simple unspecified sample can be a 6-second 16:9 shot at 24 fps. A story needs enough beats to change the outcome.

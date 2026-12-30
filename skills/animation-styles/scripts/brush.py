@@ -1,6 +1,9 @@
 """Affine vector brush used by the local motion engine. All geometry is in scene units."""
 from math import cos, sin, pi, tau, hypot
-from paint import mix
+
+
+def mix(a, b, t):
+    return tuple(max(0, min(255, round(x + (y-x) * t))) for x, y in zip(a,b))
 
 
 class Brush:

@@ -41,6 +41,31 @@ python3 scripts/studio.py video --shot shots/001.json --provider kling
 
 One shot exports one JSON file. Multiple shots export `001.json`, `002.json` and so on into a **new** directory. `--index` is one-based. Scene text is kept in its original language. `language` sets the language of additional direction. Specify `physics` as an empty string to disable the automatic movement cues. Use short explicit `beats` if pacing matters. A handoff is copied into the following opening. `caption` and `narration` are metadata for SRT export, never a request for speech.
 
+## 画廊分镜 · Gallery editor
+
+打开 `assets/gallery.html`，点击画风。每行写一镜，未标时长的镜头采用「默认秒数」。例如下面三镜共 8 秒。
+
+```text
+[2.5s] 小满在石阶上急停，听见雨沟里一艘纸船被枯叶卡住。
+[3s] 她抬起右爪，勾开叶柄，纸船顺水漂走。
+[2.5s] 三只小瓢虫从岸边登船，船沿微微下沉，稳稳驶向右方。
+```
+
+「逐镜调整」可以设定运镜、构图、动作节奏、接续姿势、物理细节和字幕。先导出分镜，再试着切换到 B03 淡紫星航，角色与动作会保留。需要恢复时，导入先前保存的分镜。含图片的角色卡请单独保存和导入。增删或重排镜头后，复查动作衔接和字幕时间。
+
+Open **Load film** and choose [Luna's shot list](../examples/luna/film.en.json), or click **Watch film** and **Load 24 shots** for a complete production example. Edit shots in **Shot details**. Labels such as `[2.5s]` at the beginning of a line override the default duration. Film JSON is text only. Save pictures separately with the cast card. Imported global captions appear as one JSON array per line and take precedence over individual shot captions. Recheck handoffs and timing after editing. Save before closing or reloading. The editor reads the documented fields, one line per scene, with a 1 MiB import limit. The CLI also accepts longer, multiline directions. Resolution and delivery rate are local command options. Supply the same values again when returning to a saved film.
+
+```sh
+python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
+python3 scripts/studio.py prepare --film examples/luna/film.zh.json --provider kling-omni --out luna-shots
+```
+
+## 逐镜节奏 · Timing
+
+用 `--width 1920 --fps 24` 设定编程指令的输出。16:9 画幅对应 1920×1080。镜头标题标注全片时间与从零开始、左闭右开的帧区间。动作时间从本镜 0 秒算起。例如 H01 的 8 次姿势更新在 24 fps 成片中对应每姿 3 帧。手写节奏可以使用 `"beats": ["0–0.5 秒 压低重心", "0.5–2 秒 跃过缺口", "2–2.5 秒 落地收势"]`，整组将按原文保留。
+
+Set delivery size and frame rate with `--width` and `--fps`. The pose cadence in a style is independent of the encoded frame rate. The heading includes the frame span from the absolute start up to but excluding the next cut. Timed beats such as `["0–0.5s crouch","0.5–2s jump","2–2.5s land"]` stay intact. Use seconds relative to each shot. For automatic pacing, provide untimed actions only.
+
 ## Visual review
 
 | Inspect | Failure to catch | Repair |

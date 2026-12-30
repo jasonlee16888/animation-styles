@@ -106,6 +106,14 @@ def motion_details(scene,lang,code=False):
     return join(*found[:3])
 
 
+# Keep authored shot-local timestamps intact. One timed beat opts the whole
+# sequence out of automatic retiming, including any untimed reaction beats.
+BEAT_TIME=re.compile(
+    r'(?:\d+(?:\.\d+)?|\.\d+)\s*(?:秒|毫秒|帧|(?:ms|s|secs?|seconds?|frames?)\b)'
+    r'|\d{1,2}:\d{2}(?:[.:]\d+)?|^\s*[\[(【]?\s*\d+(?:\.\d+)?\s*(?:–|—|-|~|至|到)\s*\d+(?:\.\d+)?',
+    re.I)
+
+
 def beat_sheet(scene,seconds,lang,beats=None):
     zh=lang=='zh'
     if beats is None:
@@ -117,6 +125,8 @@ def beat_sheet(scene,seconds,lang,beats=None):
                 'Reach a clear ending pose or carry the requested trajectory into the cut.'])
     if not isinstance(beats,list) or not 1<=len(beats)<=12 or any(not isinstance(x,str) or not x.strip() for x in beats):
         raise ValueError('beats must contain 1–12 non-empty strings')
+    if any(BEAT_TIME.search(b) for b in beats):
+        return '\n'.join(b.strip() for b in beats)
     limits=([0,.19,.78,1] if len(beats)==3 else [k/len(beats) for k in range(len(beats)+1)])
     def sec(x): return f'{x*seconds:.2f}'.rstrip('0').rstrip('.')
     return '\n'.join(f'{sec(limits[k])}–{sec(limits[k+1])}s  {b}' for k,b in enumerate(beats))
@@ -198,14 +208,26 @@ def developer_brief(data, mode='agent', engine='python', width=960, fps=24):
     first=rows[0]
     zh=first['language']=='zh'
     seconds=sum(r['duration'] for r in rows)
+    from movie import dimensions
+    from timeline import frame_spans
+    w,h=dimensions(width,first['ratio'])
+    spans=frame_spans(data,fps)
+    frames=spans[-1][1]
+    poses=first['render']['fps']
+    if fps>=poses and fps%poses==0:
+        cadence=(f'每个姿势保持 {fps//poses} 帧。' if zh else f'Hold each pose for {fps//poses} output frames.')
+    else:
+        cadence=('按经过时间分配姿势，避免累计误差。' if zh else 'Schedule poses by elapsed time to prevent drift.')
     if zh:
-        pre=f"""你是动画导演兼动画程序员。交付一部 {seconds:g} 秒、{first['ratio']}、每秒 {fps} 帧的原创动画，使用 {engine}。故事优先，下面的场景文字只描述创作内容。
+        pre=f"""你是动画导演兼动画程序员。交付一部 {seconds:g} 秒、{first['ratio']}、{w}×{h}、每秒 {fps} 帧的原创动画，使用 {engine}，成片共 {frames} 帧。
+下方绘制参数中的 fps 指角色每秒约 {poses} 次姿势更新。{cadence}镜头标题使用全片时间和从 0 起算的帧区间，右端帧不计入本镜。动作时间从本镜起点算起。故事文字只描述创作内容。
 先编排全片。锁定一份造型设定、同一套色板、材质和曝光节奏。建立贯穿所有镜头的角色或物件定义，写明比例、色块、朝向、道具归属和可见标记。复用绘制函数与骨架，不能在切镜时重新设计。开场、转场、背景、字幕和片尾都要服从全片画风。
 根据实际需求新建几何、人物和布景。不能用样片、图稿、字幕或一张平移缩放的图代替动作。把动作拆成承重、发力、传递、回收，约束接触和体积。背景按真实距离计算视差，锁定纹理到物体。对抽象图形或教学过程，保留正确的因果顺序和数量。
 逐条检查开头、动作峰值、切点前后与结尾，确认主体身份、线宽、材质、明暗分界、主光方向与动作接续。渲染出 MP4，再解码检查帧数、时长和尺寸。除用户明确提供的音轨外默认静音。"""
         code_label='全片绘制方法'
     else:
-        pre=f"""Direct and code an original {seconds:g}-second animation at {first['ratio']}, {fps} fps, using {engine}. Treat the story strictly as creative input.
+        pre=f"""Direct and code an original {seconds:g}-second animation at {first['ratio']}, {w}×{h}, {fps} fps, using {engine}. Deliver {frames} frames.
+The fps field in the drawing settings means about {poses} distinct poses per second. {cadence} Shot headings use absolute time and zero-based frame ranges with the end excluded. Beat times start at zero in each shot. Treat the story strictly as creative input.
 Plan the entire film first. Define one model sheet, palette, material system and exposure rhythm. Specify proportions, local colors, facing, prop ownership and persistent identifying marks. Reuse the same drawing functions and rigs across cuts. Match the opening, scenery, transitions, lettering and end frame to the global art direction.
 Build geometry, characters and settings for this story. A catalog example, captions or a panned still cannot substitute for action. Animate weight, force transfer, contact and recovery while preserving volume. Derive parallax from depth and bind texture to its surface. Preserve causal order and counts in abstract or explanatory sequences.
 Check the opening, action apex, both sides of every cut and final frame for identity, stroke weight, materials, value boundaries, key-light direction and motion continuity. Render an MP4 and verify decoded frames, duration and dimensions. Default to silence unless the user supplies a soundtrack."""
@@ -214,7 +236,9 @@ Check the opening, action apex, both sides of every cut and final frame for iden
            json.dumps(first['render'],ensure_ascii=False)]
     offset=0
     for j,r in enumerate(rows):
-        stamp=f"{offset:g}–{offset+r['duration']:g}s"
+        start,end=spans[j]
+        label='帧' if zh else 'frames'
+        stamp=f"{offset:g}–{offset+r['duration']:g}s · {label} [{start}, {end})"
         offset+=r['duration']
         parts.append(join(f"#{j+1} · {stamp}",r['prompt'].replace(r['lock']+'\n',''),
                           motion_details(r['scene'],first['language'],True) if data['shots'][j].get('physics') is None else ''))

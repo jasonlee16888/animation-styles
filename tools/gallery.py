@@ -34,6 +34,8 @@ def make_gallery(prefix='', portable=False):
                  en=json.loads((ASSETS/(reel+'.en.json')).read_text(encoding='utf-8')))
     config = dict(
         trailer=trailer,
+        sample={lang:json.loads((ROOT/'examples/lilac-orbit'/f"film.{lang}.json").read_text(encoding='utf-8'))
+                for lang in ('zh','en')},
         styles=[dict(s, lock=lock(s), lock_en=lock(s,'en')) for s in STYLES],
         images=pictures, physics=DETAILS,
         video={k:r.public() for k,r in ROUTES.items()},

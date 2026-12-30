@@ -3,10 +3,7 @@ from math import pi, sin, cos, tau
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageColor, ImageFilter, ImageOps
-
-
-def mix(a, b, t):
-    return tuple(max(0, min(255, round(x + (y-x) * t))) for x, y in zip(a,b))
+from brush import mix
 
 
 @lru_cache(maxsize=8)

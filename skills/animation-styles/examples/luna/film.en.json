@@ -1,0 +1,52 @@
+{
+  "style": "H01",
+  "language": "en",
+  "ratio": "16:9",
+  "title": "A little passage",
+  "characters": [
+    {
+      "name": "Luna",
+      "traits": "White cat with one black patch on the tip of her left ear, brass goggles on her forehead and blue rain boots."
+    }
+  ],
+  "anchor": "One apricot paper boat with a vermilion star on its starboard side. The gutter runs left to right into a courtyard pond.",
+  "treatment": "Warm light from upper left. Rain beads along individual paper fibers.",
+  "shots": [
+    {
+      "seconds": 2.5,
+      "scene": "A folded boat is caught under a leaf. Luna stops on a step and listens to the water.",
+      "camera": "Track slightly right at water level.",
+      "beats": [
+        "0–0.5s a raindrop hits",
+        "0.5–2s blue boots stop and send a splash to the right",
+        "2–2.5s her left ear swivels toward the boat"
+      ],
+      "handoff": "Bow right, star facing us, right paw just off the step.",
+      "physics": ""
+    },
+    {
+      "seconds": 3,
+      "scene": "Luna hooks the leaf with her right paw. The current takes the little boat toward the pond.",
+      "camera": "Cut closer on the same side. Shift focus from paw to bow.",
+      "beats": [
+        "Claw touches stem",
+        "Leaf bends and the bow springs up",
+        "Boat exits right while the stem hangs from her paw"
+      ],
+      "handoff": "Stern clears the edge, leaving one ripple at lower left.",
+      "physics": ""
+    },
+    {
+      "seconds": 2.5,
+      "scene": "The boat follows the ripple into the pond. Three wet ladybugs board at the bank.",
+      "camera": "Pull back from the stern, then come to rest.",
+      "beats": [
+        "Hull brushes a stone",
+        "Three ladybugs board one at a time",
+        "Gunwale dips and steadies as the boat sails right"
+      ],
+      "handoff": "Boat enters a patch of sunlight.",
+      "physics": ""
+    }
+  ]
+}

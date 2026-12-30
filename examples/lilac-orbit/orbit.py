@@ -1154,7 +1154,7 @@ def inside(t,u):
         h=-465+2252*u-j*106
         poly(q,[(h,0),(h+77,0),(h-286,H),(h-405,H)],rgba('#d0c6ff',24 if j!=1 else 12))
     for a,b in ((.319,.421),(.625,.585),(.181,.846),(.009,.321)):
-        tx,ty=locate(x,y,w,'passengers',a,b)
+        tx,ty=locate(x,y,w,'cabin',a,b)
         star(q,tx,ty,3+3*abs(sin(4*t+a*54)),rgba('#fff1ad',129))
     dust(bg,t,35,-.45,61,-8,.71)
     return bg

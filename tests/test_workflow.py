@@ -30,6 +30,52 @@ def cli(*argv):
     return output.getvalue()
 
 
+class Installation(unittest.TestCase):
+    def test_doctor_offline(self):
+        with patch.object(cloud,'request',side_effect=AssertionError('No network')):
+            with patch.dict(os.environ,{'KLING_API_KEY':'test-private-value'}):
+                raw=cli('doctor','--json')
+                self.assertNotIn('test-private-value',raw)
+                self.assertEqual(json.loads(raw)['missing_assets'],[])
+                self.assertEqual(json.loads(raw)['character_image_routes'],9)
+
+    def test_luna(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for lang in ['zh','en']:
+                here=ROOT/'skills/animation-styles/examples/luna'
+                film_path=here/f"film.{lang}.json"
+                cast_path=here/f"cast.{lang}.json"
+                data=json.loads(film_path.read_text())
+                self.assertEqual(characters.cues(characters.read_card(cast_path)),data['characters'])
+                self.assertEqual(frame_spans(data,24),[(0,60),(60,132),(132,192)])
+                cli('prepare','--film',film_path,'--cast',cast_path,'--provider','kling-omni','--out',Path(folder)/lang)
+                self.assertEqual(json.loads((Path(folder)/lang/'timeline.json').read_text())['requested_seconds'],9)
+
+
+class Timing(unittest.TestCase):
+    def test_explicit_beats(self):
+        for lang,beats in [
+            ('zh',['0–0.5 秒 起跳','0.5–2 秒 腾空','2–2.5 秒 落地']),
+            ('en',['0–0.5s leap','0.5–2s hang','2–2.5s land']),
+            ('en',['00:00.0 leap','00:00.5 hang','settle'])]:
+            shot={'scene':'leap','seconds':2.5,'beats':beats}
+            data={'style':'H01','language':lang,'shots':[shot,shot]}
+            self.assertEqual(film(data)[0]['timing'],'\n'.join(beats))
+            text=developer_brief(data,width=1920)
+            for token in ('1920×1080','[0, 60)','[60, 120)','3 帧' if lang=='zh' else '3 output frames'):
+                self.assertIn(token,text)
+            del shot['beats']
+            self.assertIn('0–',film(data)[0]['timing'])
+
+    def test_output_and_pose_rates(self):
+        raw=cli('brief','H01','Step out','--width','1080','--ratio','9:16','--fps','25','--seconds','2.5')
+        for token in ('1080×1920','25 fps','8 distinct poses','[0, 62)','elapsed time'):
+            self.assertIn(token,raw)
+        for option in (dict(width=521),dict(fps=0)):
+            with self.assertRaises(ValueError):
+                developer_brief(DESIGN,**option)
+
+
 class Cast(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()

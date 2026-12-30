@@ -30,6 +30,20 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 .face img{width:100%;height:100%;object-fit:contain}.castentry .casting{min-width:0;display:grid;gap:6px}.casting .row{padding:0;border:0;gap:9px}.casting input[type=text],.casting textarea{font-size:13px;padding:7px 10px}.casting textarea{min-height:52px}.castentry .remove{padding:5px;flex:none;color:var(--mute)}.castentry .remove:hover{color:var(--red)}.castentry .detach{display:block;margin:2px auto 0;font-size:11px}
 .right .toggle{display:flex;align-items:flex-start;gap:7px;font-weight:450}.toggle input[type=checkbox]{position:relative;top:1px;width:15px;height:15px;accent-color:var(--red);margin:0}.right .toggle>span{margin:0;flex:1}#refopts{display:grid;gap:7px}#castStatus{padding:0;margin:0;color:var(--mute)}#refopts[hidden],.castentry .detach[hidden],.toggle[hidden],#restoreBar[hidden]{display:none}
 @media(max-width:580px){.castbox{padding:10px}.casthead{align-items:flex-start;gap:6px}.castops{gap:10px}.castops button{font-size:12px}.castentry{grid-template-columns:62px 1fr;gap:8px}.castentry .face{width:62px;height:78px;font-size:12px}.casting .row{gap:4px}.casting input[type=text],.casting textarea{font-size:16px;padding:6px 8px}.castentry .remove{padding:2px}.castentry .icon{width:18px;height:18px}}
+.projectbar,.operations{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.operations{justify-content:flex-start;gap:10px}.operations button{font-size:12px;color:var(--red)}
+#boards{margin:0;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--white)}
+#boards summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;cursor:pointer;list-style:none}
+#boards summary::-webkit-details-marker{display:none}
+#boards summary:before{content:'▸';color:var(--mute)}#boards[open] summary:before{content:'▾'}
+#schedule{color:var(--mute);font:12px/1.5 var(--mono);margin-left:auto}
+#notesPanel{display:grid;gap:8px;margin-top:10px}#notesPanel .note,#captionHint,.boardtip{font-size:12px;margin:0;color:var(--mute)}
+#notesPanel,#notesPanel label,#boards,.right .fields{min-width:0}#notesPanel select{width:100%;min-width:0;max-width:100%}#notesPanel .subpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#timedText{margin:2px 0 0}#timedText textarea{font:12px/1.6 var(--mono)}
+#restoreProject{border-radius:7px;padding:5px 8px;background:#bd3f280d;color:var(--red);font-size:12px}
+#errText{color:var(--red);font-size:12px;line-height:1.6}
+#cinema .operations button{font-size:14px}#cinema .operations .dark{color:white}
+@media(max-width:580px){#notesPanel .subpair{grid-template-columns:1fr}#cinema .row:last-child{flex-wrap:wrap;gap:4px}#cinema .operations{width:100%;justify-content:space-between}.projectbar{gap:6px}.projectbar h3{font-size:17px}#boards{margin:0;padding:8px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -66,7 +80,7 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <div class="dnav row"><div class="start"><span class="index">B03</span><h2 id="movieName" data-i="movie"></h2></div><button class="mini" id="leave" data-icon="x"></button></div>
 <video id="screen" playsinline controls preload="none" width="1280" height="720"></video>
 <div class="row"><p class="note"><b data-i="credits"></b> <a id="getFilm" download="yesterdays-post.mp4" data-i="getMovie"></a></p>
-<button class="btn dark" id="takeLook" data-i="apply"></button></div>
+<div class="operations"><button id="useSample" data-i="bringSample"></button><button class="btn dark" id="takeLook" data-i="apply"></button></div></div>
 </dialog>
 <dialog id="details" aria-labelledby="name">
 <div class="dnav row"><div class="start"><span id="code" class="index"></span><h2 id="name"></h2><button id="star" class="mini bookmark"></button></div>
@@ -82,13 +96,38 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <details class="more"><summary data-i="method"></summary><p id="method"></p><p id="avoid"></p></details></section>
 <p class="note" data-i="limits"></p></div>
 <div class="right">
-<div class="row"><h3 data-i="make"></h3><button id="resetScene" data-i="example"></button></div>
+<div class="projectbar"><h3 data-i="make"></h3><div class="operations">
+<button id="loadProject" data-i="loadProject"></button><button id="resetScene" data-i="example"></button></div>
+<input type="file" accept=".json,application/json" id="projectFile" hidden>
+<button id="restoreProject" hidden data-i="undoStory"></button></div>
 <div id="backend" class="switch" role="group"><button id="agent" aria-pressed="true" data-i="agent"></button><button id="cloud" aria-pressed="false" data-i="cloud"></button></div>
-<label><span data-i="story"></span><textarea id="story" rows="3" maxlength="12000"></textarea></label>
+<label><span data-i="story"></span><textarea id="story" rows="3" maxlength="60000"></textarea></label>
 <div class="fields">
-<div class="inputrow"><label><span data-i="secs"></span><input id="duration" type="number" min="1" max="3600" step="1" value="5"></label>
-<label><span data-i="ratio"></span><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>3:4</option><option>21:9</option></select></label>
+<div class="inputrow"><label><span data-i="secs"></span><input id="duration" type="number" min="0.05" max="3600" step="any" value="5"></label>
+<label><span data-i="ratio"></span><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>3:4</option><option>21:9</option><option>2:3</option><option>3:2</option><option>4:5</option><option>5:2</option></select></label>
 <label><span data-i="plang"></span><select id="plang"><option value="zh">中文</option><option value="en">English</option></select></label></div>
+<details class="more" id="boards">
+<summary><span data-i="cutNotes"></span><span id="schedule"></span></summary>
+<div id="notesPanel">
+<p class="note" data-i="shotTips"></p>
+<label><span data-i="editShot"></span><select id="shotIndex"></select></label>
+<div class="subpair">
+<label><span data-i="lens"></span><input id="shotCamera" type="text" maxlength="1200" data-k="camera"></label>
+<label><span data-i="block"></span><input id="shotFraming" type="text" maxlength="1200" data-k="framing"></label>
+</div>
+<label><span data-i="beats"></span><textarea rows="3" id="shotBeats" maxlength="3500" data-k="beats"></textarea></label>
+<label><span data-i="handoff"></span><input type="text" id="shotHandoff" maxlength="1200" data-k="handoff"></label>
+<label><span data-i="caption"></span><input type="text" id="shotCaption" maxlength="1200" data-k="caption"></label>
+<details class="more"><summary data-i="overrideShot"></summary>
+<label><span data-i="physics"></span><input type="text" id="shotPhysics" maxlength="1200" data-k="physics"></label>
+<label class="toggle"><input type="checkbox" id="noPhysics"><span data-i="noPhysics"></span></label>
+<label class="toggle"><input type="checkbox" id="noFraming"><span data-i="noFraming"></span></label>
+<label><span data-i="shotBan"></span><input type="text" id="shotBan" maxlength="1200" data-k="negative"></label>
+<label><span data-i="narration"></span><input type="text" id="shotNarration" maxlength="1200" data-k="narration"></label>
+</details>
+<div id="timedText" hidden><label><span data-i="track"></span><textarea rows="5" id="trackText" spellcheck="false"></textarea></label><p class="note" data-i="trackTip"></p></div>
+</div></details>
+<div id="errText" role="status" hidden></div>
 <section class="castbox" aria-labelledby="castLabel">
 <div class="casthead"><h4 id="castLabel" data-i="cast"></h4>
 <div class="castops"><button id="addCast" data-i="addCast"></button>
@@ -108,6 +147,8 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <label class="toggle" id="withArt" hidden><input type="checkbox" id="stylePhoto"><span data-i="useStyleArt"></span></label>
 <p class="note" id="castStatus" aria-live="polite"></p></div>
 <details class="more" id="advanced"><summary data-i="more"></summary>
+<div class="inputrow pair" id="outputControls"><label><span data-i="scale"></span><select id="scale"><option>540</option><option>720</option><option selected>1080</option><option>1440</option><option>2160</option></select></label>
+<label><span data-i="rate"></span><select id="rate"><option selected>24</option><option>25</option><option>30</option><option>50</option><option>60</option></select></label></div>
 <label><span data-i="camera"></span><input type="text" id="camera" maxlength="500"></label>
 <label><span data-i="style"></span><input type="text" id="treatment" maxlength="500"></label>
 <label><span data-i="negative"></span><input type="text" id="negative" maxlength="500"></label>
@@ -125,6 +166,16 @@ const data=/*DATA*/{};
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
 function icon(name){return '<svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#'+name+'"/></svg>'}
 const words={
+bringSample:['载入 24 镜分镜','Load 24 shots'],loadProject:['导入分镜','Load film'],undoStory:['撤销载入','Undo load'],
+cutNotes:['逐镜调整','Shot details'],editShot:['选择镜头','Select a shot'],lens:['本镜运镜','Camera'],block:['本镜构图','Framing'],beats:['动作节奏 · 每行一步，最多 12 步','Beats · one per line, up to 12'],
+handoff:['镜尾姿势与下一镜衔接','End pose for the next shot'],caption:['这一镜的字幕','Caption for this shot'],narration:['旁白文本（只用于导出字幕）','Narration text for subtitles only'],
+physics:['动作、接触和受力','Movement and contact'],noPhysics:['关闭本镜自动动作提示','Skip automatic motion cues'],noFraming:['关闭本镜默认构图','Skip default framing'],
+overrideShot:['本镜的其他设定','More shot settings'],shotBan:['本镜要避免的细节','Other exclusions for this shot'],
+shotTips:['行首写 [2.5s] 可单独定时。加减镜头后检查衔接。动作时间从本镜 0 秒起算。','Start a line with [2.5s] for a custom length. Time beats from the start of each shot. Recheck continuity after cuts.'],
+track:['全片字幕 · 起点、终点与文字','Global captions · start, end and text'],trackTip:['全片字幕优先。剪辑后请核对时间，清空后可用逐镜字幕。','Global captions take precedence. Check timing after edits or clear the track to use individual captions.'],
+badTrack:['请检查全片字幕。按 [起点,终点,"文字"] 逐行填写，不重叠且在片长内。','Check each [start,end,"text"] entry. Keep subtitles in order, without overlap and within the edit.'],
+badNotes:['每镜最多 12 个动作。','Use up to 12 beats per shot.'],badProject:['导入失败。请选择包含画风编号、镜头文字和时长的分镜 JSON。','Choose a valid film JSON with a style ID, shot descriptions and durations.'],
+scale:['输出短边（像素）','Short side (px)'],rate:['成片帧率','Output fps'],pad:['按镜头补足模型时长，合片时裁去多出的尾帧。','Request extra time when needed, then trim the end of each take.'],
 cast:['角色设定','Characters'],addCast:['＋ 添加角色','+ Character'],saveCard:['保存角色卡','Save cast'],loadCard:['导入角色卡','Load cast'],undoCard:['撤销导入','Undo import'],
 castTip:['最多 3 位。名字、特征和参考图跟着角色走，换画风也能保留。','Up to 3 characters. Keep names, traits and images as you switch styles.'],
 castLocal:['图片只在本页处理。保存的角色卡包含原图，分镜仅含文字。刷新前请保存角色卡。','Photos stay in this page. A cast card includes the original files. A film includes text only. Save your cast before reloading.'],
@@ -151,14 +202,14 @@ empty:['这里还没有收藏的画风','No saved styles yet'],no:['没有符合
 foot:['百变动画屋  ·  200 张 AI 辅助创作的参考原画。图稿与示范视频单独授权，创作时请使用自己的故事和角色。','Anime Studio  ·  200 AI-assisted illustrations. Artwork and demo films have separate terms. Bring your own stories and characters.'],up:['回到顶部 ↑','Back to top ↑'],
 saveArt:['保存单张图','Save PNG'],look:['画面特征','Visual direction'],motion:['构图与运动','Framing and movement'],method:['绘制方法与避坑','Implementation and pitfalls'],avoid:['留意这些偏差：','Watch for '],limits:['原画用来校准风格。成片要检查开头、动作峰值、切点和结尾，尤其是线条、角色比例和材质。','Use the artwork to calibrate the look. Check proportions, line work and materials at the opening, action peak, cuts and ending.'],
 make:['创作你的短片','Direct a short film'],example:['填入示例','Use example'],agent:['代码动画','Code animation'],cloud:['视频模型','Video model'],
-story:['写动作与场景，每行一个镜头','Action and setting, one shot per line'],secs:['每镜秒数','Seconds / shot'],ratio:['画幅','Aspect ratio'],plang:['指令语言','Directions'],anchor:['全片固定的细节与道具','Continuity and props'],anchorPH:['如：蓝色折伞，木柄末端绑一条红绳','e.g. A blue umbrella with a red cord on its wooden handle'],
-engine:['动画工具','Animation tool'],writer:['编程助手','Coding assistant'],local:['当前助手','Current agent'],provider:['视频接口','Video API'],more:['调整运镜、材质和限制','Camera, materials and exclusions'],camera:['运镜（覆盖默认值）','Replace the default camera move'],style:['全片补充说明','Additional art direction'],negative:['画面中避免出现','Elements to avoid'],preview:['全片指令','Full directions'],shot:[' 镜',' shots'],copyAll:['复制完整指令','Copy directions'],json:['导出分镜','Save JSON'],copied:['已复制','Copied'],copyFail:['请选中内容手动复制','Select the text and copy it manually'],promptPH:['例如：一只白鹤掠过竹林，翼尖扫落露水','e.g. A crane skims through bamboo, brushing away droplets.'],
+story:['每行一镜，可在行首写 [2.5s] 指定时长','One shot per line. Start with [2.5s] to set its length.'],secs:['默认秒数','Default (s)'],ratio:['画幅','Aspect ratio'],plang:['指令语言','Directions'],anchor:['全片固定的细节与道具','Continuity and props'],anchorPH:['如：蓝色折伞，木柄末端绑一条红绳','e.g. A blue umbrella with a red cord on its wooden handle'],
+engine:['动画工具','Animation tool'],writer:['编程助手','Coding assistant'],local:['当前助手','Current agent'],provider:['视频接口','Video API'],more:['全片设置与输出规格','Film and output settings'],camera:['全片默认运镜（逐镜设置优先）','Default camera move (shot settings take priority)'],style:['全片补充说明','Additional art direction'],negative:['画面中避免出现','Elements to avoid'],preview:['全片指令','Full directions'],shot:[' 镜',' shots'],copyAll:['复制完整指令','Copy directions'],json:['导出分镜','Save JSON'],copied:['已复制','Copied'],copyFail:['请选中内容手动复制','Select the text and copy it manually'],promptPH:['例如：一只白鹤掠过竹林，翼尖扫落露水','e.g. A crane skims through bamboo, brushing away droplets.'],
 privacy:['此页在本地生成指令，不接收密钥，也不会提交付费任务。分镜文件可用 Skill 继续制作。','This page prepares directions locally. It takes no keys and submits no paid requests. Open the exported film with the skill.'],
 how:['在 Skill 里运行','Run with the skill'],cli:['复制命令','Copy commands'],
 hint:['把这段指令交给编程助手。先看角色造型和关键帧，再让它按镜头编写、渲染并检查动画。','Give the directions to your coding agent. Review model sheets and key poses, then render and check each shot.'],
 vhint:['逐镜提交，保留全片设定。建议把自己的角色画进首帧，并用上一镜的结束姿态衔接下一镜。','Send one shot at a time, keeping the same design. Use your own opening frame and match the previous end pose.'],
 emptyPrompt:['输入故事，或点“填入示例”查看这套画风的完整指令。','Write your scene or choose Use example to inspect the full directions.'],
-bad:['请用 1–3600 的整数秒数，最多 120 镜。','Use 1–3600 whole seconds and up to 120 shots.'],badApi:['当前接口不支持此时长或比例。可选','Unsupported duration or ratio. Options'],over:['这一镜较长，请先用下面的命令预览接口限制。','This shot is long. Preview provider limits with the command below.'],pngFallback:['本地浏览器限制了保存。已准备好单图导出命令。','This browser restricts local downloads. Use the PNG export command.'],blank:['尚未填写故事','No story entered'],
+bad:['每镜需有内容和 0.05–3600 秒的时长，最多 120 镜。','Use up to 120 shots. Each needs a scene and a duration of 0.05–3600 seconds.'],badApi:['当前接口不支持此时长或比例。可选','Unsupported duration or ratio. Options'],over:['这一镜较长，请先用下面的命令预览接口限制。','This shot is long. Preview provider limits with the command below.'],pngFallback:['本地浏览器限制了保存。已准备好单图导出命令。','This browser restricts local downloads. Use the PNG export command.'],blank:['尚未填写故事','No story entered'],
 };
 const groups=['Everyday life','Retro fantasy','Action','Noir & mystery','Print & ink','Graphic design','Cartoons','Materials','Paper & paint','Light & color'];
 let en=new URLSearchParams(location.search).get('lang')?.toLowerCase()==='en', group='',view='art',localView='art',savedOnly=false,selected=null,route='agent',filtered=[],film={},timer;
@@ -320,7 +371,7 @@ function characterNotes(list,eng){
  return join(eng?'Cast. Show only when the scene calls for them. Preserve identity, build, features, costume marks and props.':'角色设定。仅在剧情需要时出场。跨镜保留身份、体态、五官、服饰标志与随身物。',
      ...list.map((r,i)=>names[i]+(r.traits.trim()?' · '+r.traits.trim():'')))
 }
-function mediaOptions(list,eng,cloud,r,provider,seconds){
+function mediaOptions(list,eng,cloud,r,provider){
  const photos=list.filter(r=>r.image);
  const has=photos.length>0,style=cloud&&r.cast_mode==='refs'&&$('stylePhoto').checked;
  const active=cloud&&has&&!$('onlyText').checked;
@@ -333,7 +384,7 @@ function mediaOptions(list,eng,cloud,r,provider,seconds){
  $('withArt').hidden=!cloud||r.cast_mode!=='refs';
  if(!cloud&&has)notes.push(T('castAgent'));
  if(active&&!supported)conflict=T('castFallback');
- if(active&&r.cast_mode==='asset'&&(photos.length>1||seconds!==8))conflict=T('veoOne');
+ if(active&&r.cast_mode==='asset'&&photos.length>1)conflict=T('veoOne');
  if(active&&!conflict)notes.push(T('castFile'));
  if(style&&active)notes.push(T('imageNames'));
  if(!distinct(list,eng))conflict=T('duplicate');
@@ -345,22 +396,175 @@ function mediaOptions(list,eng,cloud,r,provider,seconds){
  const cmd=(active&&supported?' --cast cast.json':'')+(style?' --style-ref '+(localView==='art'?'art':'proof'):'');
  return {conflict,refs:join(...refs),cmd,imgs:active||style}
 }
+const noteFields=all('#notesPanel [data-k]');
+let notes=[],lastLines=[],titleText='',beforeLoad=null,lastMenu='';
+const pretty=value=>Number(value.toFixed(6));
+const linesOf=s=>s.split(/\r?\n/).map(b=>b.trim()).filter(Boolean);
+function parseStory(){
+ const fallback=Number($('duration').value);
+ return $('story').value.split(/\n|\|\|/).map(v=>v.trim()).filter(Boolean).map(line=>{
+   const found=line.match(/^[\[【]\s*(-?(?:\d+(?:\.\d*)?|\.\d+))\s*(?:s|秒)?\s*[\]】]\s*/i);
+   return {scene:found?line.slice(found[0].length).trim():line,seconds:found?Number(found[1]):fallback}
+ })
+}
+function fillNotes(){
+ const v=notes[Number($('shotIndex').value)]||{};
+ for(const field of noteFields){
+  const key=field.dataset.k;
+  field.value=key==='beats'?(v.beats||[]).join('\n'):v[key]||''
+ }
+ $('noPhysics').checked=v.physics==='';
+ $('noFraming').checked=v.framing==='';
+ $('shotPhysics').disabled=$('noPhysics').checked;
+ $('shotFraming').disabled=$('noFraming').checked;
+}
+function syncNotes(rows){
+ const menu=$('shotIndex'), names=rows.map(b=>b.scene);
+ const changed=names.length!==lastLines.length;
+ if(changed){
+   // Keep the common beginning and end when a shot is inserted or removed.
+   let first=0,tail=0,n=Math.min(names.length,lastLines.length);
+   while(first<n&&names[first]===lastLines[first])first++;
+   while(tail<n-first&&names.at(-1-tail)===lastLines.at(-1-tail))tail++;
+   const next=names.map((_,i)=>{
+     if(i<first)return notes[i]||{};
+     if(i>=names.length-tail)return notes[i+lastLines.length-names.length]||{};
+     return i<lastLines.length-tail?notes[i]||{}:{}
+   });
+   notes=next
+ }
+ lastLines=names;
+ const items=rows.map(({scene,seconds},i)=>String(i+1).padStart(2,'0')+'  ·  '+seconds+'s  ·  '+scene.slice(0,42));
+ const key=JSON.stringify(items);
+ if(key!==lastMenu){
+   const i=Math.min(Math.max(menu.selectedIndex,0),items.length-1);
+   menu.replaceChildren(...items.map((s,i)=>new Option(s,String(i))));
+   menu.selectedIndex=i;lastMenu=key;
+   if(changed)fillNotes()
+ }
+ $('notesPanel').hidden=!rows.length;
+}
+$('shotIndex').onchange=fillNotes;
+for(const field of [...noteFields,$('noPhysics'),$('noFraming')]){
+ field.oninput=()=>{
+  const v=notes[Number($('shotIndex').value)];if(!v)return;
+  if(field.id==='noFraming'||field.id==='noPhysics'){
+   const k=field.id==='noFraming'?'framing':'physics',other=noteFields.find(x=>x.dataset.k===k);
+   other.disabled=field.checked;
+   if(field.checked)v[k]='';else if(other.value.trim())v[k]=other.value.trim();else delete v[k]
+  }else{
+   const k=field.dataset.k;
+   if(!field.value.trim())delete v[k];else v[k]=k==='beats'?linesOf(field.value):field.value.trim()
+  }
+  compile()
+ }
+}
+function checkTrack(track,total){
+ if(!Array.isArray(track))throw Error();
+ let last=0;
+ for(const item of track){
+   if(!Array.isArray(item)||item.length!==3)throw Error();
+   const [a,b,t]=item;
+   if(!Number.isFinite(a)||!Number.isFinite(b)||a<last||b<=a||b>total+1e-6||typeof t!=='string'||!t.trim())throw Error();
+   last=b
+ }
+ return track
+}
+const restoreFields=['story','duration','plang','ratio','anchor','treatment','negative','camera','trackText','rate','scale'];
+function snapshotProject(){
+ return {id:selected?.id||'B03',values:Object.fromEntries(restoreFields.map(k=>[k,$(k).value])),
+         title:titleText,actors,prior,notes,lines:lastLines,track:!$('timedText').hidden,which:$('shotIndex').selectedIndex}
+}
+function applyProject(p){
+ for(const [key,value] of Object.entries(p.values))$(key).value=value;
+ titleText=p.title;actors=p.actors;prior=p.prior;notes=p.notes;lastLines=p.lines;lastMenu='';
+ $('timedText').hidden=!p.track;
+ $('restoreProject').hidden=!beforeLoad;
+ refreshCards();showStyle(p.id);$('shotIndex').selectedIndex=p.which;fillNotes()
+}
+function importFilm(obj){
+ const {style,language='zh',shots,ratio='16:9',anchor='',negative='',treatment='',title='',characters=[],subtitles=[]}=obj;
+ const allowed=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>keys.includes(k));
+ if(!allowed(obj,['style','language','shots','ratio','anchor','negative','treatment','title','characters','subtitles'])||
+    !data.styles.some(s=>s.id===style)||!['zh','en'].includes(language)||!Array.from($('ratio').options).some(o=>o.value===ratio)||
+    [anchor,negative,treatment,title].some(v=>typeof v!=='string'||v.length>5000)||!Array.isArray(shots)||!shots.length||shots.length>120||
+    !Array.isArray(characters)||characters.length>3)throw Error();
+ const cast=characters.map(member=>{
+  if(!allowed(member,['name','traits']))throw Error();
+  const {name='',traits=''}=member;
+  if(typeof name!=='string'||typeof traits!=='string'||name.length>64||traits.length>800)throw Error();
+  return {name,traits}
+ });
+ if(!distinct(cast,language==='en'))throw Error();
+ const keys=noteFields.map(el=>el.dataset.k);
+ let total=0;
+ const extra=shots.map(s=>{
+   if(!allowed(s,['seconds','scene',...keys])||!Number.isFinite(s.seconds)||s.seconds<.05||s.seconds>3600||
+      typeof s.scene!=='string'||!s.scene.trim()||/[\r\n]|\|\|/.test(s.scene))throw Error();
+   total+=s.seconds;
+   const {scene,seconds,...note}=s;
+   for(const [k,v] of Object.entries(note)){
+    if(k==='beats'){
+      if(!Array.isArray(v)||!v.length||v.length>12||v.some(t=>typeof t!=='string'||!t.trim()||/[\r\n]/.test(t)))throw Error()
+    }else if(typeof v!=='string'||/[\r\n]/.test(v))throw Error()
+   }
+   return note
+ });
+ const trackText=checkTrack(subtitles,total).map(t=>JSON.stringify(t)).join('\n');
+ const same=shots.every(s=>s.seconds===shots[0].seconds)&&!shots.some(s=>/^[\[【]\s*[\d.]/.test(s.scene));
+ const story=shots.map(s=>(same?'':'['+s.seconds+'s] ')+s.scene.trim()).join('\n');
+ if(story.length>$('story').maxLength||[anchor,treatment,negative].some(t=>/[\r\n]/.test(t)))throw Error();
+ beforeLoad=snapshotProject();
+ applyProject({id:style,title,notes:extra,lines:shots.map(s=>s.scene.trim()),track:!!trackText,which:0,
+   values:{story,trackText,duration:same?shots[0].seconds:5,ratio,plang:language,anchor,treatment,negative,camera:''},
+   actors:cast,prior:null})
+}
+$('restoreProject').onclick=()=>{if(beforeLoad){const p=beforeLoad;beforeLoad=null;applyProject(p)}};
+$('loadProject').onclick=()=>$('projectFile').click();
+$('projectFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>1024**2)throw Error();
+  importFilm(JSON.parse(await f.text()))
+ }catch{toast(T('badProject'))}finally{e.target.value=''}
+};
+$('useSample').onclick=()=>{
+ $('cinema').close();importFilm(data.sample[en?'en':'zh']);$('boards').open=true
+};
 function compile(){
  if(!selected)return;
  const s=selected,eng=$('plang').value==='en',zh=!eng,cloud=route==='cloud';
- const lines=$('story').value.split(/\n|\|\|/).map(x=>x.trim()).filter(Boolean);
- const seconds=Number($('duration').value),ratio=$('ratio').value,anchor=$('anchor').value.trim(),camera=$('camera').value.trim(),
+ const rows=parseStory(),ratio=$('ratio').value,anchor=$('anchor').value.trim(),camera=$('camera').value.trim(),
  engine=$('engine').value,writer=$('writer').value,provider=$('provider').value,r=data.video[provider];
  const treatment=$('treatment').value.trim(),negative=$('negative').value.trim();
- const list=filled(),media=mediaOptions(list,eng,cloud,r,provider,seconds);
- const valid=Number.isInteger(seconds)&&seconds>=1&&seconds<=3600&&lines.length>0&&lines.length<=120;
- film={style:s.id,language:eng?'en':'zh',ratio,anchor,treatment,negative,shots:lines.map(scene=>({scene,seconds,camera}))};
+ const list=filled(),media=mediaOptions(list,eng,cloud,r,provider);
+ syncNotes(rows);
+ const total=pretty(rows.reduce((n,b)=>n+b.seconds,0));
+ let err='';
+ if(rows.length>120||rows.some(b=>!b.scene||!(b.seconds>=.05&&b.seconds<=3600)))err=T('bad');
+ else if(notes.some(n=>n.beats?.length>12))err=T('badNotes');
+ const shots=rows.map(({scene,seconds},i)=>({scene,seconds,...notes[i],camera:notes[i].camera||camera}));
+ film={style:s.id,language:eng?'en':'zh',ratio,anchor,treatment,negative,shots};
+ if(titleText)film.title=titleText;
  if(list.length)film.characters=list.map(x=>({name:x.name.trim(),traits:x.traits.trim()}));
+ if($('trackText').value.trim()){
+  try{film.subtitles=checkTrack(linesOf($('trackText').value).map(t=>JSON.parse(t)),total)}
+  catch{err=err||T('badTrack')}
+ }
+ const valid=!!rows.length&&!err;
+ put('errText',err);$('errText').hidden=!err;
  const durations=media.imgs&&provider==='vidu-turbo'?r.durations.filter(n=>n>=3):(media.imgs&&provider==='veo'?[8]:r.durations);
- const switchable=cloud&&(!durations.includes(seconds)||!r.ratios.includes(ratio));
- const times=durations.length>5?durations[0]+'–'+durations.at(-1):durations.join(', ');
+ const requests=rows.map(b=>durations.find(t=>t>=b.seconds));
+ const fits=!cloud||(r.ratios.includes(ratio)&&requests.every(t=>t!=null));
+ const padding=cloud&&fits&&rows.some((v,i)=>requests[i]>v.seconds);
+ const requested=requests.reduce((a,b)=>a+(b||0),0);
+ const times=durations.length>5&&durations.every((n,i)=>n===durations[0]+i)?durations[0]+'–'+durations.at(-1):durations.join(', ');
  const options=times+'s  ·  '+r.ratios.join(' / ');
- put('stats',lines.length+T('shot')+'  ·  '+(valid?lines.length*seconds:0)+'s  ·  '+ratio);
+ const [rw,rh]=ratio.split(':').map(Number),scale=Number($('scale').value),fps=Number($('rate').value);
+ const width=2*Math.round(scale*rw/Math.min(rw,rh)/2),height=2*Math.round(width*rh/rw/2);
+ const stats=rows.length+(en&&rows.length===1?' shot':T('shot'))+'  ·  '+(valid?total:0)+'s';
+ put('stats',stats+'  ·  '+ratio);
+ put('schedule',stats+(valid&&padding&&!media.conflict?'  ·  '+(en?'request ':'请求 ')+requested+'s':''));
  $('copyAll').disabled=!valid||!!media.conflict;$('json').disabled=!valid||!distinct(list,eng);
  let help=cloud?T('vhint')+' '+r.name+'  ·  '+options:T('hint');
  if(cloud&&r.cast_mode==='refs')help+=en?' This route can also take a style reference.':' 这个接口也能接收风格参考图。';
@@ -369,39 +573,51 @@ function compile(){
  let commands=[];
  if(!cloud){
    let cmd=command+'brief --film '+file+' --to agent --engine "'+engine+'"';
-   if(writer)cmd=command+'brief --film '+file+' --to '+(engine==='Python / Pillow'?'python':'film')+' --writer '+writer+' --model YOUR_MODEL_ID';
-   commands=[cmd]
- }else commands=lines.map((line,i)=>command+'video --film '+file+' --index '+(i+1)+' --provider '+provider+media.cmd);
- if(switchable&&r.ratios.includes(ratio)&&seconds<durations.at(-1)&&!media.conflict)commands=[command+'prepare --film '+file+' --provider '+provider+media.cmd+' --out shots'];
- put('command',media.conflict||(valid?commands.join('\n'):T('blank')));$('copyCli').disabled=!valid||!!media.conflict||(switchable&&(!r.ratios.includes(ratio)||seconds>durations.at(-1)));
- put('limit',media.conflict||(!valid?(lines.length?T('bad'):''):(switchable?T('badApi')+' '+options:'')));
- if(!valid){put('prompt',lines.length?T('bad'):T('emptyPrompt'));return}
- const out=[],lock=join(field(s,'lock',eng),treatment,anchor,characterNotes(list,eng)),move=camera||field(s,'motion',eng);
- const technical=field(s,'code',eng),framing=field(s,'framing',eng),avoid=field(s,'avoid',eng);
+   if(writer)cmd=command+'brief --film '+file+' --to '+(engine==='Python / Pillow'?'python':'film')+' --engine "'+engine+'" --writer '+writer+' --model YOUR_MODEL_ID';
+   commands=[cmd+' --width '+width+' --fps '+fps]
+ }else commands=rows.map((line,i)=>command+'video --film '+file+' --index '+(i+1)+' --provider '+provider+media.cmd);
+ if(padding&&!media.conflict)commands=[command+'prepare --film '+file+' --provider '+provider+media.cmd+' --fps '+fps+' --out shots'];
+ const reason=media.conflict||(!fits?T('badApi')+' '+options:'');
+ put('command',reason||(valid?commands.join('\n'):err||T('blank')));$('copyCli').disabled=!valid||!!reason;
+ put('limit',reason||(valid&&padding?T('pad'):''));
+ if(!valid){put('prompt',err||T('emptyPrompt'));return}
+ const out=[],lock=join(field(s,'lock',eng),treatment,anchor,characterNotes(list,eng));
+ const technical=field(s,'code',eng),avoid=field(s,'avoid',eng);
  if(!cloud){
-   out.push(join(zh?'用 '+engine+' 创作一部 '+lines.length*seconds+' 秒的原创动画。画幅 '+ratio+'，输出 24 fps 的无声 MP4。':'Direct and render an original '+lines.length*seconds+'s animation in '+engine+'. Deliver a silent '+ratio+' MP4 at 24 fps.',
+   out.push(join(zh?'用 '+engine+' 创作一部 '+total+' 秒的原创动画。画幅 '+ratio+'，输出 '+width+'×'+height+'、'+fps+' fps 的无声 MP4。镜头标题是全片时间，动作节奏从本镜 0 秒起算。':'Direct and render an original '+total+'s animation in '+engine+'. Deliver a silent '+ratio+' MP4 at '+width+'×'+height+', '+fps+' fps. Shot headings use absolute time. Beats start at zero in each shot.',
        lock,technical,zh?'先画本片的角色或物件设定与关键姿态，复用相同的几何、骨架、光源和着色函数。按景深安排遮挡与视差。材质跟随物体，主体承重时接触点不滑动。禁止把样片、图稿平移缩放当成动画。':'Draw a model sheet and key poses for this story. Reuse geometry, rigs, lighting and shaders. Tie textures to objects, order occlusion and parallax by depth, and plant contacts. Never animate by sliding a catalog still.',
        (zh?'角色每秒更新约 ':'Use about ')+s.render.fps+(zh?' 次姿态，摄影机连续运动。':' distinct poses per second with continuous camera motion.')))
  }
- let long=false;
- lines.forEach((scene,i)=>{
+ let long=false,clock=0;
+ shots.forEach((one,i)=>{
+   const {scene,seconds}=one,move=one.camera||field(s,'motion',eng),framing=one.framing??field(s,'framing',eng);
    const cues=data.physics.filter(a=>new RegExp(a[0],'i').test(scene)).slice(0,3);
-   const physiology=cues.map(a=>a[cloud?(zh?1:2):(zh?3:4)]).join('\n');
-   const content=join(scene,treatment,anchor,camera).toLowerCase();
+   const physiology=one.physics??cues.map(a=>a[cloud?(zh?1:2):(zh?3:4)]).join('\n');
+   const content=join(scene,treatment,anchor,move,characterNotes(list,eng)).toLowerCase();
    const terms=avoid.split(zh?'、':', ').filter(term=>{
      const tokens=zh?Array.from({length:term.length-1},(_,k)=>term.slice(k,k+2)):(term.toLowerCase().match(/[a-z]{4,}/g)||[]);
      return !tokens.some(k=>content.includes(k))
    });
-   if(negative)terms.push(negative);
-   const a=+(seconds*.19).toFixed(2),b=+(seconds*.78).toFixed(2);
-   const timing=zh?'0–'+a+'s  交代起始位置、朝向和支点。\n'+a+'–'+b+'s  完成核心动作，力量从主体传递到细部，遮挡关系清楚。\n'+b+'–'+seconds+'s  余势落稳，末态承接下一镜。':'0–'+a+'s  Establish position, direction and contact.\n'+a+'–'+b+'s  Perform the central action. Transfer force to the extremities with clear occlusion.\n'+b+'–'+seconds+'s  Settle or carry momentum into the next cut.';
-   const heading=cloud?'#'+(i+1)+' · '+seconds+'s · '+ratio:'0'.repeat(i<9?1:0)+(i+1)+'  /  '+i*seconds+'–'+(i+1)*seconds+'s';
-   const body=join(media.refs,scene,cloud?lock:'',framing,move,physiology,timing,terms.length?(zh?'避免出现':'Avoid ')+terms.join(zh?'、':', ')+(zh?'。':'.'):'',cloud?(zh?'静音，不生成音乐。':'Silent video without music.'):'');
+   if(negative)terms.push(negative);if(one.negative)terms.push(one.negative);
+   const beats=one.beats||(zh?['交代起始位置、朝向和支点。','完成核心动作，力量从主体传递到细部，遮挡关系清楚。','余势落稳，末态承接下一镜。']:['Establish position, direction and contact.','Perform the central action. Transfer force to the extremities with clear occlusion.','Settle or carry momentum into the next cut.']);
+   const hasTime=beats.some(b=>/(?:\d+(?:\.\d+)?|\.\d+)\s*(?:秒|毫秒|帧|(?:ms|s|secs?|seconds?|frames?)\b)|\d{1,2}:\d{2}|^\s*[\[(【]?\s*\d+(?:\.\d+)?\s*(?:–|—|-|~|至|到)\s*\d+/i.test(b));
+   const limits=beats.length===3?[0,.19,.78,1]:Array.from({length:beats.length+1},(_,j)=>j/beats.length);
+   const second=k=>Number((seconds*limits[k]).toFixed(2));
+   const timing=beats.map((b,j)=>(hasTime?'':second(j)+'–'+second(j+1)+'s  ')+b).join('\n');
+   const start=pretty(clock);clock+=seconds;
+   const heading=cloud?'#'+(i+1)+' · '+(fits?requests[i]:seconds)+'s · '+ratio:String(i+1).padStart(2,'0')+'  /  '+start+'–'+pretty(clock)+'s';
+   const last=shots[i-1]?.handoff,previous=last?((zh?'衔接上镜末态，':'Continue from the previous end state. ')+last):'';
+   const tail=cloud&&fits&&requests[i]>seconds?(zh?'在第 '+seconds+' 秒完成动作，末态保持至 '+requests[i]+' 秒，只保留自然余动。':'Finish at '+seconds+'s. Hold that pose with natural follow-through until '+requests[i]+'s.'):'';
+   const body=join(media.refs,scene,cloud?lock:'',framing,move,physiology,timing,previous,one.handoff,terms.length?(zh?'避免出现':'Avoid ')+terms.join(zh?'、':', ')+(zh?'。':'.'):'',tail,cloud?(zh?'静音，不生成音乐。':'Silent video without music.'):'');
    if(cloud&&r.limit&&body.length>r.limit)long=true;
    out.push(heading+'\n'+body)
  });
- if(!cloud)out.push(zh?'逐段核对首帧、动作峰值、切点前后和收尾。检查造型、配色、主光、材质与动作是否连续，修复漂移后导出，再验证时长和画幅。':'Inspect the opening, action peaks, both sides of each cut and the ending. Correct any changes in design, color, light, surface or motion. Verify the final duration and dimensions.');
- if(long&&!switchable&&!media.conflict)put('limit',T('over'));
+ if(!cloud){
+   const track=film.subtitles||shots.map((b,j)=>[j+1,b.caption||b.narration]).filter(b=>b[1]);
+   if(track.length)out.push((zh?'另行排版字幕，不合成配音。':'Typeset the following subtitles separately, without speech.')+'\n'+JSON.stringify(track));
+   out.push(zh?'逐段核对首帧、动作峰值、切点前后和收尾。检查造型、配色、主光、材质与动作是否连续，修复漂移后导出，再验证时长和画幅。':'Inspect the opening, action peaks, both sides of each cut and the ending. Correct any changes in design, color, light, surface or motion. Verify the final duration and dimensions.')
+ }
+ if(long&&!reason)put('limit',join(padding?T('pad'):'',T('over')));
  put('prompt',out.join('\n\n'))
 }
 function showStyle(id,record=true){
@@ -469,7 +685,7 @@ $('lang').onclick=()=>{en=!en;localize();const u=new URL(location.href);u.search
 $('saved').onclick=()=>{savedOnly=!savedOnly;render()};
 $('query').oninput=render;
 $('agent').onclick=()=>setRoute('agent');$('cloud').onclick=()=>setRoute('cloud');
-for(const input of all('.right input,.right textarea,.right select'))input.addEventListener('input',compile);
+for(const input of all('.right input,.right textarea,.right select'))if(!input.dataset.k&&!['noPhysics','noFraming','shotIndex'].includes(input.id))input.addEventListener('input',compile);
 $('resetScene').onclick=()=>{const example=field(selected,'demo',$('plang').value==='en');$('story').value=[$('story').value.trim(),example].filter(Boolean).join('\n');compile();$('story').focus()};
 $('copyAll').onclick=()=>copy($('prompt').textContent);$('copyCli').onclick=()=>copy($('command').textContent);
 $('json').onclick=()=>download(new Blob([JSON.stringify(film,null,2)+'\n'],{type:'application/json;charset=utf-8'}),selected.id+'-film.json');

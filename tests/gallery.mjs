@@ -81,7 +81,21 @@ try {
    assert.equal(await js("$('detailArt').querySelector('img').naturalWidth===1983 || $('detailArt').querySelector('img').decode().then(()=>true)"),true);
    if(i===0)await screen('composer');
    assert.equal(await js("!!$('details').open&&location.hash==='#H01'"),true);
+   await js("const originalStory=$('story').value; $('story').value='[2.5s] 起飞\\n[3秒] 穿过云层\\n[2.5s] 降落';compile();$('boards').open=true;$('shotBeats').value='0–0.5 秒 蓄力\\n0.5–2.5 秒 展翅';$('shotBeats').dispatchEvent(new Event('input'));$('shotHandoff').value='白羽向右';$('shotHandoff').dispatchEvent(new Event('input'))");
+   assert.equal(await js("$('schedule').textContent.includes('8s')&&$('prompt').textContent.includes('1920×1080')&&$('prompt').textContent.includes('2.5–5.5s')&&!$('prompt').textContent.includes('0–1.25s')&&$('prompt').textContent.includes('衔接上镜末态，白羽向右')"),true);
    assert.equal(await js("$('cloud').click();$('provider').options.length"),28);
+   assert.equal(await js("$('provider').value='kling-omni';compile();$('schedule').textContent.includes('9s')&&$('command').textContent.includes(' prepare ')&&film.shots[0].seconds===2.5"),true);
+   await js("$('agent').click();$('details').close();openFilm(false);$('useSample').click()");
+   assert.equal(await js("film.shots.length===24&&JSON.stringify(film.shots[0].beats)===JSON.stringify(data.sample.zh.shots[0].beats)&&film.subtitles.length===data.sample.zh.subtitles.length&&$('prompt').textContent.includes('72 秒')"),true);
+   await js("$('cloud').click();$('provider').value='happywan';compile()");
+   assert.equal(await js("$('schedule').textContent.includes('80s')&&$('command').textContent.includes('prepare --film B03-film.json')"),true);
+   if(i===0){
+    assert.deepEqual(await js("film"),await js("data.sample.zh"));
+    await screen('boards');
+   }
+   await js("$('restoreProject').click()");
+   assert.equal(await js("selected.id==='H01'&&film.shots[0].handoff==='白羽向右'&&film.shots.length===3&&!film.characters&&!film.subtitles"),true);
+   await js("notes=[];lastLines=[];$('boards').open=false;$('story').value=originalStory;compile()");
    assert.equal(await js("$('provider').value='veo';compile();$('limit').textContent.length>0"),true);
    assert.equal(await js("$('provider').value='happywan';compile();$('limit').textContent.length===0"),true);
    assert.equal(await js("$('anchor').value===film.anchor&&$('command').textContent.includes('--index 2')"),true);
@@ -116,6 +130,17 @@ try {
        const entry=await call('DOM.querySelector',{nodeId:node.root.nodeId,selector});
        await call('DOM.setFileInputFiles',{nodeId:entry.nodeId,files:[path]});
      };
+     await pick('#projectFile',join(root,'examples/lilac-orbit/film.en.json'));
+     await until(()=>js("film.shots.length===24&&film.language==='en'"));
+     assert.deepEqual(await js("film"),await js("data.sample.en"));
+     await width(375,844);
+     await js("$('boards').open=true;$('boards').scrollIntoView({block:'center'});$('shotIndex').selectedIndex=9;$('shotIndex').dispatchEvent(new Event('change'))");
+     assert.equal(await js("$('details').scrollWidth<=$('details').clientWidth&&$('shotHandoff').value===film.shots[9].handoff"),true);
+     await screen('phone-boards');
+     await width(1440,940);
+     await js("$('boards').open=false");
+     await js("$('restoreProject').click()");
+     assert.equal(await js("actors[0].name==='Lin Yao'&&film.shots.length===1"),true);
      await pick('.imageFile',join(root,'skills/animation-styles/assets/films/yesterdays-post.jpg'));
      await until(()=>js("!!actors[0]?.image"));
      assert.equal(await js("film.characters[0].name==='Lin Yao'&&!JSON.stringify(film).includes('base64')&&$('command').textContent.includes('--cast cast.json --style-ref')&&$('prompt').textContent.includes('@image_2')"),true);
