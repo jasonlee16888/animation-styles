@@ -62,6 +62,16 @@ try {
    assert.deepEqual(errors,[]);
    assert.equal(await js("all('.views')[0].children.length"),2);
    if(i===0)await screen('desktop');
+   await js("openFilm(false);$('screen').muted=true;$('screen').preload='auto';$('screen').load()");
+   await until(()=>js("$('cinema').open&&$('screen').readyState>=2"));
+   assert.equal(await js("Math.abs($('screen').duration-72)<.04&&$('screen').videoWidth===1280&&$('screen').paused&&subtitles.mode==='disabled'"),true);
+   await js("$('screen').currentTime=19.74");
+   await until(()=>js("!$('screen').seeking&&$('screen').readyState>=2"));
+   if(i===0)await screen('movie');
+   assert.equal(await js("$('takeLook').click();selected.id==='B03'&&!$('cinema').open&&$('details').open"),true);
+   await js("$('details').close()");
+   await until(()=>js("location.hash===''"));
+
    await js("all('.views')[0].lastChild.click()");
    assert.equal(await js("view"),'proofs');
    if(i===0)await screen('proofs');
@@ -90,6 +100,11 @@ try {
    await width(390,844);
    assert.equal(await js("document.documentElement.scrollWidth<=innerWidth"),true);
    if(i===0)await screen('mobile');
+   await js("openFilm();$('screen').currentTime=7.35");
+   await until(()=>js("!$('screen').seeking&&$('screen').readyState>=2"));
+   assert.equal(await js("subtitles.mode==='showing'&&subtitles.cues.length===17&&$('cinema').scrollWidth<=$('cinema').clientWidth"),true);
+   if(i===0)await screen('movie-en');
+   await js("$('leave').click()");
    await js("showStyle('D01');$('agent').click();$('story').value='The wind lifts the blue kite.';compile()");
    if(i===0)await screen('phone-details');
    assert.equal(await js("$('details').scrollWidth<=$('details').clientWidth&&$('prompt').textContent.includes(selected.en_look)"),true);

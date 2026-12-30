@@ -6,6 +6,10 @@
 
 Direct animated stories with code or a video model. Keep the art direction across every shot.
 
+[**观看《寄往昨天》 · 72 s · B03 淡紫星航**](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) · [English subtitles](examples/lilac-orbit/en.srt)
+
+[![寄往昨天 · Yesterday’s Post](skills/animation-styles/assets/films/yesterdays-post.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4)
+
 [安装与使用](#使用方法) · [Quick start](#quick-start) · [Video APIs](skills/animation-styles/references/providers.md) · [Art direction](skills/animation-styles/references/directing.md)
 
 <img src="skills/animation-styles/assets/proofs/H.png" width="100%" alt="A courier reaches for one letter in ten different materials"/>

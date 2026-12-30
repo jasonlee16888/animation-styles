@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'skills/animation-styles/assets'
 sys.path.insert(0, str(ASSETS.parent / 'scripts'))
 from style import STYLES
-from direction import DETAILS, lock, beat_sheet
+from direction import DETAILS, lock
 from providers import ROUTES
 from writer import WRITERS
 
@@ -24,7 +24,16 @@ def make_gallery(prefix='', portable=False):
                 pictures[part + group] = 'data:image/png;base64,' + base64.b64encode((ASSETS/file).read_bytes()).decode('ascii')
             else:
                 pictures[part + group] = prefix + file
+    reel='films/yesterdays-post'
+    def media(ext,mime):
+        if not portable:
+            return prefix+reel+ext
+        raw=(ASSETS/(reel+ext)).read_bytes()
+        return 'data:'+mime+';base64,'+base64.b64encode(raw).decode('ascii')
+    trailer=dict(poster=media('.jpg','image/jpeg'),movie=media('.mp4','video/mp4'),
+                 en=json.loads((ASSETS/(reel+'.en.json')).read_text(encoding='utf-8')))
     config = dict(
+        trailer=trailer,
         styles=[dict(s, lock=lock(s), lock_en=lock(s,'en')) for s in STYLES],
         images=pictures, physics=DETAILS,
         video={k:r.public() for k,r in ROUTES.items()},

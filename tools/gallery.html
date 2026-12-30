@@ -18,11 +18,18 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 @media(max-width:900px){.page{padding:0 22px}.hero{align-items:flex-start;flex-direction:column;gap:14px;padding:25px 0 8px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{height:60px}.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 0}.columns{grid-template-columns:1fr}.left .art{max-width:min(86vw,420px);margin:auto}.left{width:100%;max-width:590px;margin:auto}.right{max-width:590px;width:100%;margin:auto}.dnav h2{font-size:17px}.intro{font-size:14px;margin-top:10px}.nav .start{gap:4px}.brand{font-size:17px}.columns{padding:20px}.end{align-items:flex-start}}
 @media(max-width:580px){.page{padding:0 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 11px}.caption{gap:6px;margin-top:7px;align-items:baseline}.caption strong{font-size:13px}.caption .number{font-size:11px}.nav .mini{padding:0 6px;font-size:13px}.nav .mini span{display:none}.brand .logo{width:30px;height:30px}.hero h1{font-size:38px}.hero .switch{width:100%}.modebox{width:100%}.bar{padding:7px 0;margin:0}.group{margin-bottom:22px}.section-title{font-size:15px}.star{width:28px;height:28px;top:7px;right:7px}.star .icon{width:16px;height:16px}.dnav{padding:10px 12px;gap:5px}.dnav .start{gap:6px}.dnav h2{font-size:15px}.dnav .index{font-size:14px}.dnav .number{display:none}.pager{gap:0}.pager button:last-child{margin-left:0}.columns{padding:16px;gap:20px}.inputrow.pair,.right .inputrow{gap:8px}.right label input,.right label select,.right label textarea{font-size:16px}.actions{gap:6px}.actions button{padding:0 10px}.swatches button{font-size:10px}.art-actions .btn{padding-inline:9px;font-size:13px}.end{font-size:12px;flex-direction:column}.hero .switch button{font-size:14px}.left .switch button{font-size:12px}.right>.switch button{padding:0 8px}.tip{align-items:flex-start}dialog{max-height:100vh;max-height:100dvh;width:100%;border-radius:0}.nav .lang{padding:0 9px;height:32px}.btn .icon{width:16px}.fields .more .inputrow{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#watch{gap:6px;color:var(--red);background:#bd3f2810;border-radius:7px}#watch:hover{background:#bd3f2820}
+#cinema{width:min(1020px,96vw);overflow:auto}#cinema video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#181229;max-height:calc(94dvh - 150px)}
+#cinema .dnav{position:static}#cinema .row{padding:12px 18px}#cinema .start{flex-wrap:wrap}
+#cinema .note{margin:0;font-size:14px}#cinema .note a{text-decoration:underline;text-underline-offset:3px}#cinema video::cue{font-family:var(--sans);color:#fff9e7;background:rgba(24,16,38,.8)}
+@media(max-width:580px){#cinema .row{padding:10px 12px}#cinema .note{font-size:12px}#cinema .start{gap:4px}#cinema .note b{display:none}#cinema .dnav h2{max-width:225px}#watch{padding:0 7px}}
+@media(max-width:365px){.nav .brand{font-size:15px;gap:6px}.nav .start{gap:1px}.nav .mini{padding-inline:4px}.brand .logo{width:25px;height:25px}.nav .lang{padding:0 5px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" fill="#bd3f28" rx="10"/><path d="M7 17 20 7l13 10v15H7Z" fill="#fff9e8"/><path d="m17 16 10 6.5L17 29Z" fill="#bd3f28"/></symbol>
 <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.4 15.5 12 10 15.6Z" fill="currentColor" stroke-width="1"/></symbol>
 <symbol id="fav" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/></symbol>
 <symbol id="squares" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
 <symbol id="letter" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -37,6 +44,7 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <nav class="nav">
 <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span data-i="brand">百变动画屋</span></a>
 <div class="start">
+<button class="mini" id="watch"></button>
 <button id="saved" class="bookmark mini" aria-pressed="false"></button>
 <a class="mini" id="repoLink" href="https://github.com/jasonlee16888/animation-styles" rel="noopener noreferrer" target="_blank" aria-label="GitHub"></a>
 <button class="lang btn" id="lang">EN</button>
@@ -48,6 +56,12 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <div class="tip" id="info" hidden><b>01 — 100</b><span data-i="tip"></span></div>
 <main id="catalog"></main>
 <footer class="end"><span data-i="foot"></span><a href="#top" data-i="up"></a></footer></div>
+<dialog id="cinema" aria-labelledby="movieName">
+<div class="dnav row"><div class="start"><span class="index">B03</span><h2 id="movieName" data-i="movie"></h2></div><button class="mini" id="leave" data-icon="x"></button></div>
+<video id="screen" playsinline controls preload="none" width="1280" height="720"></video>
+<div class="row"><p class="note"><b data-i="credits"></b> <a id="getFilm" download="yesterdays-post.mp4" data-i="getMovie"></a></p>
+<button class="btn dark" id="takeLook" data-i="apply"></button></div>
+</dialog>
 <dialog id="details" aria-labelledby="name">
 <div class="dnav row"><div class="start"><span id="code" class="index"></span><h2 id="name"></h2><button id="star" class="mini bookmark"></button></div>
 <div class="pager"><span class="number" id="position"></span>
@@ -93,6 +107,9 @@ const data=/*DATA*/{};
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
 function icon(name){return '<svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#'+name+'"/></svg>'}
 const words={
+watch:['看样片','Watch film'],movie:['寄往昨天 · 淡紫星航','Yesterday’s Post · Lilac Orbit'],
+credits:['72 秒 · 代码动画 · 原创配乐','72s · Code animation · Original score'],
+getMovie:['下载 MP4','Download MP4'],apply:['用这个画风创作','Use this style'],
 brand:['百变动画屋','Anime Studio'],heading:['种动画画风','animation styles'],
 intro:['选一张原画，写下你的故事。让同一套笔触和光色贯穿整部短片。','Pick an illustration, write your story and carry the look across every shot.'],
 art:['画风原画','Style studies'],proofs:['同题原画','Same story'],all:['全部','All'],saved:['收藏','Saved'],back:['上一种','Previous'],forth:['下一种','Next'],close:['关闭','Close'],save:['收藏画风','Save style'],unsave:['取消收藏','Unsave style'],
@@ -290,6 +307,8 @@ function localize(){
  for(const e of all('[data-icon]'))e.innerHTML=icon(e.dataset.icon);
  for(const [k,i] of [['saveArt','image'],['copyAll','copy'],['json','download']])$(k).innerHTML=icon(i)+T(k);
  for(const k of ['close','back','forth'])label($(k),T(k));
+ $('watch').innerHTML=icon('play')+'<span>'+T('watch')+'</span>';
+ label($('watch'),T('watch')+' · '+T('movie'));label($('leave'),T('close'));label($('screen'),T('movie'));
  $('repoLink').innerHTML=icon('repo')+'<span>GitHub</span>';put('lang',en?'中文':'EN');label($('lang'),en?'简体中文':'English');
  for(const [k,v] of [['query','search'],['anchor','anchorPH'],['story','promptPH']]){$(k).placeholder=T(v);label($(k),T(v))}
  $('writer').options[0].text=T('local');$('plang').value=en?'en':'zh';
@@ -311,11 +330,42 @@ $('back').onclick=()=>step(-1);$('forth').onclick=()=>step(1);
 $('details').addEventListener('close',()=>{if(location.hash==='#'+selected?.id)history.replaceState(null,'',location.href.split('#')[0])});
 $('details').addEventListener('click',e=>{if(e.target!==$('details'))return;const r=$('details').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('details').close()});
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if($('cinema').open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  if($('details').open){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
  else if(e.key==='/'){e.preventDefault();$('query').focus()}
 });
-function hash(){const id=location.hash.slice(1).toUpperCase();if(data.styles.some(s=>s.id===id))showStyle(id,false);else if($('details').open)$('details').close()}
+let subtitles;
+function openFilm(playing=false){
+ const v=$('screen'),film=data.trailer;
+ if(!v.hasAttribute('src')){
+  v.poster=film.poster;v.src=film.movie;$('getFilm').href=film.movie;
+  if(window.VTTCue&&v.addTextTrack){
+   subtitles=v.addTextTrack('subtitles','English','en');
+   for(const [start,end,text] of film.en){
+    const c=new VTTCue(start,end,text);c.line=1;subtitles.addCue(c)
+   }
+  }
+ }
+ if(subtitles)subtitles.mode=en?'showing':'disabled';
+ if($('details').open)$('details').close();
+ if(!$('cinema').open)$('cinema').showModal();
+ history.replaceState(null,'','#film');
+ if(playing)v.play().catch(()=>{});
+}
+$('watch').onclick=()=>openFilm(true);
+$('leave').onclick=()=>$('cinema').close();
+$('cinema').addEventListener('close',()=>{
+ $('screen').pause();
+ if(location.hash.toLowerCase()==='#film')history.replaceState(null,'',location.href.split('#')[0])
+});
+$('cinema').onclick=e=>{if(e.target!==$('cinema'))return;const r=$('cinema').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('cinema').close()};
+$('takeLook').onclick=()=>{$('cinema').close();showStyle('B03')};
+function hash(){
+ const id=location.hash.slice(1).toUpperCase();
+ if(id==='FILM'){openFilm();return}
+ if($('cinema').open)$('cinema').close();
+ if(data.styles.some(s=>s.id===id))showStyle(id,false);else if($('details').open)$('details').close()
+}
 window.addEventListener('hashchange',hash);
 localize();hash()
 </script></body></html>
