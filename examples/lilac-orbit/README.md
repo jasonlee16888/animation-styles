@@ -1,6 +1,6 @@
 # 寄往昨天 · Yesterday’s Post
 
-[观看短片 · 72 s](../../skills/animation-styles/assets/films/yesterdays-post.mp4) · [中文字幕](zh.srt) · [English subtitles](en.srt) · [Python](orbit.py)
+[观看短片 · 72 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) · [1080p MP4](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4) · [制作工程 · Production kit](https://github.com/jasonlee16888/animation-styles/releases/latest/download/lilac-orbit-source.zip) · [中文字幕](zh.srt) · [English subtitles](en.srt) · [Python](orbit.py)
 
 ![B03 · Lilac Orbit](../../skills/animation-styles/assets/films/yesterdays-post.jpg)
 

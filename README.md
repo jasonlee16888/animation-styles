@@ -1,49 +1,90 @@
 <div align="center">
 
+**English** · [简体中文](docs/i18n/README.zh-CN.md) · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Français](docs/i18n/README.fr.md) · [Português (BR)](docs/i18n/README.pt-BR.md) · [Español](docs/i18n/README.es.md) · [Türkçe](docs/i18n/README.tr.md) · [Bahasa Indonesia](docs/i18n/README.id.md) · [Deutsch](docs/i18n/README.de.md)
+
 # 百变动画屋 · Anime Studio
 
-**100 种画风 · 200 张参考原画 · 一部短片，同一套画风**
+**Bring your own cast. Choose from 100 illustrated styles and direct a short film in code or with a video model.**
 
-Direct animated stories with code or a video model. Keep the art direction across every shot.
+用自己的角色、100 种画风和一份分镜，创作一部画风连贯的动画短片。
 
-[**观看《寄往昨天》 · 72 s · B03 淡紫星航**](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) · [English subtitles](examples/lilac-orbit/en.srt)
-
-[![寄往昨天 · Yesterday’s Post](skills/animation-styles/assets/films/yesterdays-post.jpg)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4)
-
-[安装与使用](#使用方法) · [Quick start](#quick-start) · [Video APIs](skills/animation-styles/references/providers.md) · [Art direction](skills/animation-styles/references/directing.md)
-
-<img src="skills/animation-styles/assets/proofs/H.png" width="100%" alt="A courier reaches for one letter in ten different materials"/>
+[**Browse 100 styles**](docs/catalog.md) · [Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Install the skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Download 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
 </div>
 
-## 使用方法
+| [▶ Yesterday’s Post · 72 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [▶ Across the Clouds · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| :---: | :---: |
+| [![Yesterday’s Post](docs/assets/yesterdays-post.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/skills/animation-styles/assets/films/yesterdays-post.mp4) | [![Across the Clouds](docs/assets/cloud-bridge.gif)](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
+| [B03 · Lilac Orbit](docs/styles/B.md#b03) | [H01 · Layered Papercut](docs/styles/H.md#h01) |
+| [Storyboards and project](examples/lilac-orbit/README.md) · [ZIP](https://github.com/jasonlee16888/animation-styles/releases/latest/download/lilac-orbit-source.zip) · [SRT](examples/lilac-orbit/en.srt) | [Scene code](examples/paper_flight.py) |
+
+A courier gets a letter in her own handwriting. She still has four minutes before she writes it. In a second film, a paper crane crosses a mountain pass on hinged wings.
+
+## Make a first film
+
+Open the offline gallery in a browser, or install the skill and ask your coding assistant for a finished film. For a manual install, unzip the package and keep the entire `animation-styles` directory together.
 
 ```sh
 npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
-打开安装后的 `assets/gallery.html`，在「画风原画」和「同题原画」之间切换，选定画风后写自己的故事。也可以直接对编程助手说：
+> Use animation-styles to code an 8-second H01 paper animation. Luna, a white cat with a black tip on her left ear, brass goggles and blue boots, frees a paper boat. Three wet ladybugs climb aboard. Keep the paper fibers, cast shadows and character markings consistent. Deliver an MP4 and editable source.
 
-> 用百变动画屋的 H01 层叠纸艺，写代码做一部 9 秒动画。丹顶鹤从竹林飞出，穿过云桥，收翅滑向山谷。保持同样的纸纹、朱红日轮和脚环。交付 MP4 和可编辑源码。
+## Compare one scene in different styles
 
-[观看《过云桥》](docs/assets/cloud-bridge.mp4) · [打开场景源码](examples/paper_flight.py) · [代码动画](skills/animation-styles/references/render.md) · [视频接口和模型配置](skills/animation-styles/references/providers.md)
+How would the same courier catch a windblown letter in paper, clay or ink? Open any image to see the linework, lighting, camera movement, palette and prompts. Each style has two illustrations, 200 in all.
 
-## Quick start
+| [A01](docs/styles/A.md#a01) | [B03](docs/styles/B.md#b03) | [C02](docs/styles/C.md#c02) | [D04](docs/styles/D.md#d04) | [E01](docs/styles/E.md#e01) |
+| :---: | :---: | :---: | :---: | :---: |
+| [![Hand-Painted Cinema](docs/assets/tiles/A01-proof.webp)](docs/styles/A.md#a01) | [![Lilac Orbit](docs/assets/tiles/B03-proof.webp)](docs/styles/B.md#b03) | [![Graphic 2D Action](docs/assets/tiles/C02-proof.webp)](docs/styles/C.md#c02) | [![Ultramarine Tide](docs/assets/tiles/D04-proof.webp)](docs/styles/D.md#d04) | [![Dry-Ink Print](docs/assets/tiles/E01-proof.webp)](docs/styles/E.md#e01) |
+| Hand-Painted Cinema | Lilac Orbit | Graphic 2D Action | Ultramarine Tide | Dry-Ink Print |
 
-Install the skill with the command above, or clone the repository. Open `index.html` locally to browse the illustrated catalog and export a shot list. Use the gallery to choose a style, not a subject.
+| [F04](docs/styles/F.md#f04) | [G05](docs/styles/G.md#g05) | [H01](docs/styles/H.md#h01) | [H04](docs/styles/H.md#h04) | [I09](docs/styles/I.md#i09) |
+| :---: | :---: | :---: | :---: | :---: |
+| [![Flat Geometry](docs/assets/tiles/F04-proof.webp)](docs/styles/F.md#f04) | [![Brass Rubber Hose](docs/assets/tiles/G05-proof.webp)](docs/styles/G.md#g05) | [![Layered Papercut](docs/assets/tiles/H01-proof.webp)](docs/styles/H.md#h01) | [![Clay Bas-Relief](docs/assets/tiles/H04-proof.webp)](docs/styles/H.md#h04) | [![Expressive Ink](docs/assets/tiles/I09-proof.webp)](docs/styles/I.md#i09) |
+| Flat Geometry | Brass Rubber Hose | Layered Papercut | Clay Bas-Relief | Expressive Ink |
+
+**[Browse 100 styles →](docs/catalog.md)** · [Offline gallery · HTML](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html)
+
+## Keep your characters when the style changes
+
+Save up to three characters on a local card with names, identifying details and optional PNG or JPEG images. A film JSON contains text only. The cast card keeps the original images. Nine video routes support character pictures. An opening frame sets composition and a separate style image guides the treatment.
+
+Try Luna’s cast card and three-shot story · [cast.en.json](skills/animation-styles/examples/luna/cast.en.json) · [film.en.json](skills/animation-styles/examples/luna/film.en.json) · [B03 × 24](examples/lilac-orbit/film.en.json)
+
+## Two ways to make the film
+
+**[Code](skills/animation-styles/references/render.md)**
+
+Your coding assistant can build a new scene in Python, Canvas, Remotion, Blender or another renderer. Sixteen optional integrations can draft code or shot lists. Review generated source before running it. The built-in vector planner is for testing motion and composition.
+
+**[Video API](skills/animation-styles/references/providers.md)**
+
+Choose from 28 API routes including Kling, HappyWan, Wan, Seedance, Vidu, Veo and MiniMax. Some are different versions of the same service. Preview the shot, check the input roles and authorize one take at a time.
+
+> The 72-second sample spans 24 shots. With HappyWan, their supported lengths add up to 80 requested seconds before retakes. The editor shows both totals. Check the actual price with your provider.
+
+## Try it locally
+
+Python 3.9+ can preview text requests offline. For local animation and frame review, install `requirements.txt` in a virtual environment and put FFmpeg with libx264 and ffprobe on PATH.
+
+These commands do not submit a job. Live generation needs credentials and explicit `--submit` and may cost money. Offline tests and simulated responses do not verify a paid account. Check real frames at the opening, action peaks, cuts and ending for visual drift.
 
 ```sh
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
+python3 scripts/studio.py doctor
 python3 scripts/style.py show B03
-python3 scripts/studio.py brief B03 "A lighthouse keeper catches a falling comet" --engine "Remotion"
-python3 scripts/studio.py video B03 "A lighthouse keeper catches a falling comet" --provider happywan
+python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
+python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots
+python3 scripts/studio.py video --shot luna-shots/001.json --provider kling-omni
+python3 scripts/studio.py video B03 "A lighthouse keeper catches a falling star" --provider happywan
 ```
 
-Python 3.9+ previews all requests offline. Install `requirements.txt` and FFmpeg with ffprobe for local rendering. Use a coding agent to author a custom scene, or choose a video provider and supply your own credentials. External generation requires explicit submission and can cost money. See [the skill](skills/animation-styles/SKILL.md) and [provider setup](skills/animation-styles/references/providers.md).
+## Production guides
 
-The included vector motion tests check movement and framing. The art plates show the intended visual treatment. Compare actual frames at the start, across cuts and at the end.
+[Skill](skills/animation-styles/SKILL.md) · [Cast](skills/animation-styles/references/characters.md) · [Shot editor](skills/animation-styles/references/directing.md) · [Code](skills/animation-styles/references/render.md) · [API setup](skills/animation-styles/references/providers.md) · [Tests](docs/testing.md)
 
-## License
+MIT covers the code, documentation and prompts. Illustrations and demonstration media have separate terms. Independently made films may be used commercially under the terms of your tools and inputs.
 
-[MIT](LICENSE) covers code, documentation and prompts. [Separate terms](ARTWORK.md) apply to the illustrations and demonstration media.
+[MIT](LICENSE) · [Artwork / 图稿与示范影片](ARTWORK.md) · [GitHub Releases](https://github.com/jasonlee16888/animation-styles/releases) · [Issues](https://github.com/jasonlee16888/animation-styles/issues)
