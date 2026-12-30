@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.gif binary
+*.webp binary
+index.html linguist-generated=true
+skills/animation-styles/assets/gallery.html linguist-generated=true
