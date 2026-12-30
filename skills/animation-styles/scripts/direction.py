@@ -4,6 +4,7 @@ import math
 import re
 from pathlib import Path
 from style import one
+from characters import cast_notes
 
 # Detail prompts are motion constraints, not a list of subjects. An author can supply
 # any cast or replace all three beats. Never mix in the catalog's demo scene.
@@ -152,9 +153,12 @@ def shot(style,scene,seconds=5,ratio="16:9",lang="zh",camera="",anchor="",treatm
     silent='静音，不生成音乐。' if zh else 'Silent video without music.'
     exclude=(('避免出现'+avoid+'。') if zh else ('Avoid '+avoid+'.')) if avoid else ''
     prompt=join(scene, fixed,frame,move,kinetic,timing,continuity,exclude,silent)
-    concise=join(scene,anchor,visual,treatment,frame,move,kinetic,
-                 timing if beats else '',continuity,
-                 '全片保持相同画风和主体，静音。' if zh else 'Keep the design and style constant throughout. Silent video.')
+    short_anchor=anchor.replace('Cast. Show only when called for. Keep identity, build, features, costume marks and personal props across cuts.','Consistent cast when shown.')
+    short_cuts=continuity.replace('Continue from the previous end state. ','Previous cut → ')
+    short_beats=(' → '.join(beats) if beats else '')
+    short_exclusion=(('避免' if zh else 'Avoid ')+negative) if negative else ''
+    concise=join(scene,short_anchor,visual,treatment,frame,move,kinetic,short_beats,short_cuts,short_exclusion,
+                 '全片同画风，静音。' if zh else 'Same style. Silent.')
     return dict(style_id=style['id'],name=style['name'],title=style['title'],scene=scene,duration=seconds,
                 ratio=ratio,language=lang,lock=fixed,prompt=prompt,compact=concise,avoid=avoid,
                 palette=style['palette'],camera=move,timing=timing,framing=frame,physics=kinetic,
@@ -166,19 +170,23 @@ def film(data):
         raise ValueError("A film needs 1–120 shots")
     s=one(data['style'])
     lang=data.get('language','zh')
+    for k in ('anchor','treatment','negative'):
+        if not isinstance(data.get(k,''),str):raise ValueError(f'Invalid {k}')
+    characters=cast_notes(data.get('characters'),lang)
+    anchor=join(data.get('anchor',''),characters)
     rows=[]
     for index,item in enumerate(data['shots']):
         if not isinstance(item,dict) or not all(isinstance(item.get(k,''),str) for k in ('scene','handoff','negative','caption','narration')):
             raise ValueError("Each shot needs a scene, seconds, and textual direction")
         if 'style' in item and one(item['style'])['id']!=s['id']:
             raise ValueError("One style is locked across every shot")
-        if any(k in item for k in ('ratio','anchor','treatment','palette','language')):
+        if any(k in item for k in ('ratio','anchor','treatment','palette','language','characters')):
             raise ValueError("Specify global design, language and ratio at film level")
         previous=data['shots'][index-1].get('handoff') if index else None
         continuity=join(('衔接上镜末态，' if lang=='zh' else 'Continue from the previous end state. ')+previous
                         if previous else '', item.get('handoff',''))
         rows.append(shot(s,item['scene'],item['seconds'],data.get('ratio','16:9'),lang,
-                         item.get('camera',''),data.get('anchor',''),data.get('treatment',''),
+                         item.get('camera',''),anchor,data.get('treatment',''),
                          item.get('beats'),continuity,join(data.get('negative',''),item.get('negative','')),
                          item.get('physics'),item.get('framing')))
     return rows
@@ -209,7 +217,7 @@ Check the opening, action apex, both sides of every cut and final frame for iden
         stamp=f"{offset:g}–{offset+r['duration']:g}s"
         offset+=r['duration']
         parts.append(join(f"#{j+1} · {stamp}",r['prompt'].replace(r['lock']+'\n',''),
-                          motion_details(r['scene'],first['language'],True)))
+                          motion_details(r['scene'],first['language'],True) if data['shots'][j].get('physics') is None else ''))
     if mode=='python':
         parts.append(f"""Return plain Python source only, without Markdown or commentary. A developer will review it before use.
 Write ONE self-contained custom scene module for this entire film. Use only math, random.Random with fixed seeds, and pure arithmetic. No imports other than math and random. No I/O, system access, networking or dynamic evaluation. No global mutable state. Do not run rendering in the module.
@@ -230,4 +238,9 @@ A path fills when stroke is zero. Use only these methods. Redraw the whole frame
 """+json.dumps({'version':1,'style':first['style_id'],'ratio':first['ratio'],'shots':[{'seconds':seconds,'world':'paper','camera':'locked','actors':[], 'layers':[{'type':'poly','points':[[-20,0],[30,-24],[5,18]],'color':'accent','y':.5,'keys':[{'at':0,'x':.25,'angle':0},{'at':1,'x':.7,'angle':90}]}]}]})+
             '\nWorlds '+', '.join(BACKDROPS)+'\nActors '+', '.join(ACTORS)+'\nActions '+', '.join(ACTIONS)+
             '\nActor form {"kind":"fox","action":"run","direction":1,"scale":1}. Direction is 1 or -1. Omit x and y for automatic paths.')
+    if mode=='agent':
+        timed=data.get('subtitles') or [[i+1,s.get('caption') or s.get('narration')] for i,s in enumerate(data['shots']) if s.get('caption') or s.get('narration')]
+        if timed:
+            label=('字幕文本单独排版，保持原文，不合成配音。' if zh else 'Typeset the following text separately, without synthetic speech.')
+            parts.append(label+'\n'+json.dumps(timed,ensure_ascii=False))
     return '\n\n'.join(parts)

@@ -26,8 +26,9 @@ def new_path(out):
 def dimensions(width,ratio):
     if type(width) is not int or width%2 or not 96<=width<=7680: raise ValueError("Use an even width from 96 to 7680")
     x,y=map(int,ratio.split(':'))
+    if not (0<x<=999 and 0<y<=999): raise ValueError('Use a positive aspect ratio')
     height=2*round(width*y/x/2)
-    if height>7680 or height*width>34000000: raise ValueError("Reduce output dimensions")
+    if not 2<=height<=7680 or height*width>34000000: raise ValueError("Reduce output dimensions")
     return width,height
 
 
@@ -68,23 +69,46 @@ def stamp(ms):
 
 
 def captions(data,path):
-    elapsed=0
+    elapsed=0.
     rows=[]
-    for shot in data['shots']:
-        start=elapsed
-        elapsed+=round(shot['seconds']*1000)
-        label=shot.get('caption') or shot.get('narration')
-        if label and str(label).strip():
-            text='\n'.join(s for s in str(label).strip().splitlines() if s.strip())
-            rows.append(f'{len(rows)+1}\n{stamp(start)} --> {stamp(elapsed)}\n{text}\n\n')
+    items=data.get('subtitles')
+    if items is None:
+        items=[]
+        for shot in data['shots']:
+            start=elapsed
+            elapsed+=shot['seconds']
+            label=shot.get('caption') or shot.get('narration')
+            if label: items.append([start,elapsed,label])
+    total=sum(s['seconds'] for s in data['shots'])
+    if not isinstance(items,list): raise ValueError('subtitles must be an array')
+    previous=0
+    for item in items:
+        if not isinstance(item,(list,tuple)) or len(item)!=3:
+            raise ValueError('Each subtitle needs [start, end, text]')
+        a,b,label=item
+        if type(a) not in (int,float) or type(b) not in (int,float) or not 0<=a<b<=total+.0005 or not isinstance(label,str):
+            raise ValueError('Invalid subtitle text or time range')
+        start,end=round(a*1000),round(b*1000)
+        if start<previous or start>=end: raise ValueError('Subtitle time ranges must be ordered and non-overlapping')
+        previous=end
+        text='\n'.join(s for s in label.strip().splitlines() if s.strip())
+        if text: rows.append(f'{len(rows)+1}\n{stamp(start)} --> {stamp(end)}\n{text}\n\n')
     if not rows: raise ValueError("Add caption or narration text to at least one shot.")
-    with Path(path).open('x',encoding='utf-8') as f: f.writelines(rows)
+    with Path(path).open('x',encoding='utf-8') as f: f.write(''.join(rows).rstrip()+'\n')
 
 
-def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',fps=24):
+def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',fps=24,film_data=None):
     """Normalize dimensions and timebases together. A new soundtrack replaces all original sound."""
     path=new_path(out)
-    if not 1<=len(clips)<=80 or not 1<=fps<=120: raise ValueError("Use 1 to 80 clips and 1 to 120 fps")
+    if not 1<=len(clips)<=120 or not 1<=fps<=120: raise ValueError("Use 1 to 120 clips and 1 to 120 fps")
+    spans=None
+    if film_data is not None:
+        from timeline import frame_spans
+        from direction import film
+        rows=film(film_data)
+        if len(clips)!=len(rows): raise ValueError("Pass one clip per shot, in story order")
+        ratio=rows[0]['ratio']
+        spans=frame_spans(film_data,fps)
     if burn and not srt: raise ValueError("Use --srt with --burn")
     w,h=dimensions(width,ratio)
     cmd=ffmpeg()
@@ -93,9 +117,19 @@ def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',f
     for j,clip in enumerate(clips):
         info=probe(clip)
         if not any(s['codec_type']=='video' for s in info['streams']): raise ValueError("No video stream")
-        total+=float(info.get('format',{}).get('duration',0))
+        stream=next(s for s in info['streams'] if s['codec_type']=='video')
+        length=float(stream.get('duration') or info.get('format',{}).get('duration',0))
+        conform=''
+        if spans:
+            frames=spans[j][1]-spans[j][0]
+            if length*fps+1.01<frames:
+                raise ValueError(f'Clip {j+1} is too short for its shot. Check the edit or source.')
+            conform=f',tpad=stop_mode=clone:stop=1,trim=end_frame={frames}'
+            total+=frames/fps
+        else:
+            total+=length
         cmd.extend(['-protocol_whitelist','file,pipe','-i',str(Path(clip).absolute())])
-        filters.append(f'[{j}:v:0]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p,setpts=PTS-STARTPTS[v{j}]')
+        filters.append(f'[{j}:v:0]setpts=PTS-STARTPTS,scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps}{conform},format=yuv420p,setpts=N/({fps}*TB)[v{j}]')
     n=len(clips)
     filters.append(''.join(f'[v{j}]' for j in range(n))+f'concat=n={n}:v=1:a=0[film]')
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
@@ -107,7 +141,7 @@ def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',f
             if float(info['format'].get('duration',0))>total+.1:
                 raise ValueError("Narration is longer than the video. Adjust shot lengths first.")
             cmd.extend(['-protocol_whitelist','file,pipe','-i',str(Path(audio).absolute())])
-            streams.extend(['-map',f'{n}:a:0','-c:a','aac','-b:a','192k','-af','apad','-shortest'])
+            streams.extend(['-map',f'{n}:a:0','-c:a','aac','-b:a','192k','-af',f'apad,atrim=end={total:.8f}'])
         else: streams.append('-an')
         if srt:
             if Path(srt).suffix.lower()!='.srt': raise ValueError("Expected a UTF-8 SRT file")
@@ -115,6 +149,8 @@ def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',f
             if '-->' not in raw: raise ValueError("Invalid SRT")
             (Path(tmp)/'text.srt').write_text(raw,encoding='utf-8')
             if burn:
+                enc=subprocess.check_output(['ffmpeg','-hide_banner','-filters'],stderr=subprocess.STDOUT,text=True)
+                if ' subtitles ' not in enc: raise ValueError('Burned captions need FFmpeg with libass. Use soft subtitles or a build with libass.')
                 filters.append("[film]subtitles=text.srt:force_style='FontSize=20,Outline=1,MarginV=22'[subbed]")
                 streams[1]='[subbed]'
             else:

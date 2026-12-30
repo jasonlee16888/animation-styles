@@ -26,3 +26,17 @@ python3 工程/orbit.py --width 1280 --jobs 2 --out film.mp4
 Use Python 3.9 or newer and FFmpeg with libx264. The renderer tries macOS system fonts, Noto CJK on Linux and Windows system fonts. Override fonts with `FILM_FONT_TEXT`, `FILM_FONT_TITLE`, `FILM_FONT_SERIF`, `FILM_FONT_NUM` and `FILM_FONT_ITAL`. Set these to font file paths on the rendering machine. No fonts are bundled.
 
 指定 `--clean` 可以隐藏叙事字幕，信中原文和片名仍保留。`--silent` 跳过混音。`--shots 13 14 15` 单独渲染起跳、腾空和接通三个镜头，输出在 `renders/`。全部镜头完成后，可加 `--join-only --out film.mp4` 合并。请使用独立工程目录，渲染器会更新同名中间文件和指定的输出。
+
+## 24 镜分镜 · Director files
+
+[中文分镜](film.zh.json) · [English shot list](film.en.json) · [角色卡](../../skills/animation-styles/references/characters.md)
+
+从仓库根目录运行。前两条只生成本地指令和请求预览，第三条会从已发布的样片解码出逐镜对照页。替换 `characters` 和每镜 `scene`、`beats`、`handoff` 后，可以创作你自己的短片。成片里的角色表演由 Python 工程单独实现，分镜 JSON 用于导演指令和剪辑。
+
+```sh
+python3 skills/animation-styles/scripts/studio.py brief --film examples/lilac-orbit/film.en.json --to agent --engine Remotion
+python3 skills/animation-styles/scripts/studio.py prepare --film examples/lilac-orbit/film.zh.json --provider happywan --out shots
+python3 skills/animation-styles/scripts/studio.py review skills/animation-styles/assets/films/yesterdays-post.mp4 --film examples/lilac-orbit/film.en.json --out review.html
+```
+
+The 72-second edit has 1,728 frames at 24 fps. Planning these 24 shots as separate requests gives 80 seconds for HappyWan, 83 for Kling 3.0, or 97 for Seedance 2.6 with the current duration choices, before retakes. Those are requested lengths and do not predict prices. The supplied short was authored and rendered in code.

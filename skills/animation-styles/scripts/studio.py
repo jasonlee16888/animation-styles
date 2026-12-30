@@ -14,6 +14,7 @@ from direction import film, developer_brief
 from providers import ROUTES, build
 from writer import WRITERS, draft, payload
 from cloud import Problem, generate
+from characters import read_card, save_card, cues as cast_text, references as cast_pictures
 
 
 def dump(data,dest=None):
@@ -38,10 +39,21 @@ def language(text,requested):
     return 'zh' if re.search(r'[\u3400-\u9fff]',text) else 'en'
 
 
+def attach_cast(data,args):
+    card=getattr(args,'card_entries',None)
+    if card:data=dict(data,characters=cast_text(card))
+    return data
+
+
+def image_list(args,lang):
+    if args.character and args.cast: raise ValueError("Choose --character or --cast")
+    return args.character or cast_pictures(getattr(args,'card_entries',[]),lang)
+
+
 def make_film(args):
     if args.film:
         if args.style or args.scene: raise ValueError("Use either --film or STYLE SCENE")
-        data=read_json(args.film)
+        data=attach_cast(read_json(args.film),args)
         film(data)
         return data
     if not args.style or not args.scene: raise ValueError("Provide STYLE and SCENE or a --film file")
@@ -49,8 +61,8 @@ def make_film(args):
     entry={'scene':args.scene,'seconds':args.seconds,'camera':args.camera}
     if args.beat: entry['beats']=args.beat
     if args.physics is not None: entry['physics']=args.physics
-    return {'style':s['id'],'language':language(args.scene,args.lang),'ratio':args.ratio,
-            'anchor':args.anchor,'treatment':args.treatment,'negative':args.negative,'shots':[entry]}
+    return attach_cast({'style':s['id'],'language':language(args.scene,args.lang),'ratio':args.ratio,
+            'anchor':args.anchor,'treatment':args.treatment,'negative':args.negative,'shots':[entry]},args)
 
 
 def reference(style,dest,proof=False):
@@ -87,25 +99,36 @@ def choose_shot(args):
 
 def do_video(args):
     if args.resume is not None:
-        if any([args.first,args.reference,args.style_ref,args.style,args.scene,args.film,args.shot,args.index]):
+        if any([args.first,args.reference,args.style_ref,args.style,args.scene,args.film,args.shot,args.index,args.cast,args.character]):
             raise ValueError('Resume only needs --provider, --resume and --out')
         if not args.out: raise ValueError("Choose --out FILE.mp4")
         print(generate(args.provider,args.out,task=args.resume,timeout=args.timeout))
         return
     shot=choose_shot(args)
     key=args.provider
+    if shot.get('provider') and shot['provider']!=key:
+        raise ValueError('This shot was timed for a different provider. Run prepare for the selected provider.')
     ref=args.reference
+    cast=image_list(args,shot.get('language','zh'))
+    if args.shot and args.cast and not args.card_entries:
+        raise ValueError('Empty cast for this shot')
+    if args.shot and args.cast and 'character_images' not in shot:
+        raise ValueError('Use --cast with --film or prepare the shot with this cast first')
+    if 'character_images' in shot and shot['character_images']!=len(cast):
+        raise ValueError("This shot expects the character images used during prepare. Repeat the matching --cast or --character options.")
+    if 'style_image' in shot and shot['style_image']!=bool(args.reference or args.style_ref):
+        raise ValueError("Use the same --style-ref or --reference choice as during prepare")
     with tempfile.TemporaryDirectory() as tmp:
         if args.style_ref:
-            if ROUTES[key].media!='both': raise ValueError("Use a provider with appearance-reference support")
+            if ROUTES[key].cast_mode!='refs': raise ValueError("Use a provider with appearance-reference support")
             ref=reference(one(shot['style_id']),Path(tmp)/'reference.png',args.style_ref=='proof')
         if args.submit:
             if not args.out: raise ValueError('Choose --out FILE.mp4')
-            print(generate(key,args.out,shot=shot,first=args.first,reference=ref,timeout=args.timeout))
+            print(generate(key,args.out,shot=shot,first=args.first,reference=ref,characters=cast,timeout=args.timeout))
         else:
             if args.out and args.out.suffix.lower()!='.json':
                 raise ValueError("Offline preview saves .json only. Paid generation requires --submit and a new .mp4 file.")
-            url,body=build(key,shot,first=args.first,reference=ref)
+            url,body=build(key,shot,first=args.first,reference=ref,characters=cast)
             dump({'preview':True,'provider':key,'key_variable':ROUTES[key].key,'url':url,'body':body},args.out)
 
 
@@ -142,6 +165,11 @@ def resolution(p):
     p.add_argument('--fps',type=int,default=24)
 
 
+def card_options(p):
+    p.add_argument('--cast',type=Path,help='Local cast.json card. Video submission sends its images only on a supported route.')
+    p.add_argument('--character',action='append',help='Character PNG/JPEG. Repeat for up to three pictures instead of --cast.')
+
+
 def direction(p):
     common(p)
     p.add_argument('--film',type=Path,help='Director JSON with a single global style and a shots array')
@@ -165,11 +193,17 @@ def main(argv=None):
     p.add_argument('style')
     p.add_argument('--proof',action='store_true')
     p.add_argument('--out',type=Path,required=True)
+    p=add('cast','Create a reusable local cast card with optional still pictures')
+    p.add_argument('--name',action='append',required=True)
+    p.add_argument('--traits',action='append',default=[])
+    p.add_argument('--image',action='append',default=[])
+    p.add_argument('--out',type=Path,required=True)
     p=add('brief','Create detailed prompts for agents, video, custom Python, or vector storyboards')
     direction(p)
     resolution(p)
     p.add_argument('--to',choices=('agent','video','python','film','story'),default='agent')
     p.add_argument('--engine',default='Python / Pillow')
+    p.add_argument('--cast',type=Path,help='Local cast card. Writing APIs receive text details only.')
     p.add_argument('--writer',choices=WRITERS)
     p.add_argument('--model')
     p.add_argument('--submit',action='store_true',help='Send to one explicitly chosen writing provider')
@@ -179,6 +213,7 @@ def main(argv=None):
     p.add_argument('--shot',type=Path,help='One compiled shot JSON from brief --to video')
     p.add_argument('--index',type=int)
     p.add_argument('--timeout',type=int,default=1200)
+    card_options(p)
     image=p.add_mutually_exclusive_group()
     image.add_argument('--first',help='First-frame PNG, JPEG or HTTPS URL for a compatible provider')
     image.add_argument('--reference',help='Appearance-reference image from this project')
@@ -196,8 +231,18 @@ def main(argv=None):
     p.add_argument('--camera',choices=['auto','locked','follow','push','pull','pan'])
     p.add_argument('--plan',type=Path,help='Write a reusable local storyboard')
     p.add_argument('--srt',type=Path,help='Export captions from a storyboard')
+    p=add('prepare','Plan a full edit for one provider, padding fractional shot lengths. Offline.')
+    p.add_argument('--film',type=Path,required=True)
+    card_options(p)
+    opts=p.add_mutually_exclusive_group()
+    opts.add_argument('--reference',help='Your style guide PNG/JPEG or HTTPS URL')
+    opts.add_argument('--style-ref',choices=('art','proof'))
+    p.add_argument('--provider',choices=ROUTES,required=True)
+    p.add_argument('--fps',type=int,default=24)
+    p.add_argument('--out',type=Path,required=True,help='New directory for individual shot specs and previews')
     p=add('assemble','Join clips, optionally with a supplied soundtrack and soft or burned subtitles')
     p.add_argument('clips',nargs='+',type=Path)
+    p.add_argument('--film',type=Path,help='Conform each clip to the cut points and aspect of this director JSON')
     p.add_argument('--ratio',default='16:9')
     resolution(p)
     p.add_argument('--audio',type=Path)
@@ -207,10 +252,21 @@ def main(argv=None):
     p=add('captions','Write a UTF-8 SRT from caption or narration fields in film JSON')
     p.add_argument('film',type=Path)
     p.add_argument('--out',type=Path,required=True)
+    p=add('frame','Extract the first or last frame, or a frame at a given time in seconds')
+    p.add_argument('video',type=Path)
+    p.add_argument('--at',default='last',help='first, last, or seconds')
+    p.add_argument('--out',type=Path,required=True)
+    p=add('review','Decode a film and compare opening, motion and end samples with the same reference')
+    p.add_argument('video',type=Path)
+    p.add_argument('--film',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True)
     p=add('inspect','Report stream metadata')
     p.add_argument('video',type=Path)
     args=parser.parse_args(argv)
-    if args.command=='providers':
+    args.card_entries=read_card(args.cast) if getattr(args,'cast',None) else []
+    if args.command=='cast':
+        print(save_card(args.name,args.traits,args.image,args.out))
+    elif args.command=='providers':
         if args.json:
             dump({'video':{k:s.public() for k,s in ROUTES.items()},'writers':{k:v[0] for k,v in WRITERS.items()}})
         else:
@@ -244,12 +300,29 @@ def main(argv=None):
             else: dump(brief,args.out)
     elif args.command=='video': do_video(args)
     elif args.command=='code': do_code(args)
+    elif args.command=='prepare':
+        from timeline import prepare
+        data=attach_cast(read_json(args.film),args)
+        images=image_list(args,data.get('language','zh'))
+        with tempfile.TemporaryDirectory() as tmp:
+            ref=args.reference
+            if args.style_ref:
+                ref=reference(one(data['style']),Path(tmp)/'reference.png',args.style_ref=='proof')
+            plan=prepare(data,args.provider,args.out,args.fps,images,ref)
+        print(f"Offline plan · {len(plan['shots'])} shots · {plan['edit_seconds']:g}s edit · "
+              f"{plan['requested_seconds']}s to request · {args.out/'timeline.json'}")
     elif args.command=='assemble':
         from movie import assemble
-        print(assemble(args.clips,args.out,audio=args.audio,srt=args.srt,burn=args.burn,width=args.width,ratio=args.ratio,fps=args.fps))
+        print(assemble(args.clips,args.out,audio=args.audio,srt=args.srt,burn=args.burn,width=args.width,ratio=args.ratio,fps=args.fps,film_data=read_json(args.film) if args.film else None))
+    elif args.command=='review':
+        from review import review
+        print(review(args.video,read_json(args.film),args.out))
+    elif args.command=='frame':
+        from review import still
+        print(still(args.video,args.out,args.at))
     elif args.command=='captions':
         from movie import captions
-        data=read_json(args.film)
+        data=attach_cast(read_json(args.film),args)
         film(data)
         captions(data,args.out)
     else:

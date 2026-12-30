@@ -1,0 +1,416 @@
+{
+  "style": "B03",
+  "language": "en",
+  "ratio": "16:9",
+  "title": "Yesterday’s Post",
+  "characters": [
+    {
+      "name": "Lin Yao",
+      "traits": "An adult courier with a plum bob, brass goggles with teal lenses on her forehead, an orange scarf, tan jacket, gloves and riding boots."
+    }
+  ],
+  "anchor": "Ivory sky bike with an orange headlamp. Brass-capped turquoise cell. Ferry with two rows of portholes.",
+  "treatment": "Only show objects needed for the shot. Silent. Typeset text in post. Travel left to right.",
+  "negative": "watermarks, stray glyphs, misaligned fingers",
+  "shots": [
+    {
+      "seconds": 3.25,
+      "scene": "An envelope tumbles out of a brass time dial in front of a lilac planet.",
+      "camera": "Eye level, fixed focal length.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "A glint appears on the dial",
+        "The envelope flips over its short axis",
+        "A red wax star fills the frame"
+      ],
+      "handoff": "Wax seal at centre, corner up to the right."
+    },
+    {
+      "seconds": 3,
+      "scene": "Night courier Lin Yao reads her own name on the letter.",
+      "camera": "Push in from the desk clock.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "A late night on June 17",
+        "She tilts the sheet and looks down",
+        "Her eyes widen after a blink"
+      ],
+      "handoff": "Upper edge of the paper cuts across the lower frame."
+    },
+    {
+      "seconds": 4.25,
+      "scene": "The letter was posted four minutes after it arrived.",
+      "camera": "Cut over her shoulder. Leave room for typesetting.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Paper rises",
+        "The corners spring back",
+        "The sheet steadies"
+      ],
+      "handoff": "Focus rests on the red date stamp."
+    },
+    {
+      "seconds": 3.5,
+      "scene": "A storm rolls through the approach lane and extinguishes three floating beacons.",
+      "camera": "Pan across the lights. Lightning illuminates only the clouds.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Three beams rotate",
+        "An arc jumps from left to right",
+        "The nearest light fails"
+      ],
+      "handoff": "The nearest lamp is plum black."
+    },
+    {
+      "seconds": 3.5,
+      "scene": "The last ferry, carrying 37 people, drifts off course and signals for help.",
+      "camera": "Track just underneath the hull.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "The bow lifts at left",
+        "A gust rolls the ferry as radio pulses spread",
+        "The bow pitches up to the right"
+      ],
+      "handoff": "Two rows of glowing amber windows lie on a diagonal."
+    },
+    {
+      "seconds": 3.75,
+      "scene": "Lin Yao races away from the sky post office towards the storm.",
+      "camera": "Side track with strong foreground parallax.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "The bike enters from bottom left",
+        "She leans forward as the scarf unfurls",
+        "The exhaust stretches as she accelerates"
+      ],
+      "handoff": "The bike exits upper right."
+    },
+    {
+      "seconds": 2.75,
+      "scene": "She squints into the wind as a cyan highlight crosses her goggles.",
+      "camera": "Ride beside her profile with a slight bank.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Her gaze locks onto the route",
+        "Highlights sweep over the glass",
+        "She enters a dark cloud bank"
+      ],
+      "handoff": "A light ring reflects in the brass goggles."
+    },
+    {
+      "seconds": 4,
+      "scene": "She dips the nose of the bike and threads a string of orbital gates.",
+      "camera": "Rear tracking view along the flight axis.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Distant rings align",
+        "She rolls gently to clear each ring",
+        "A solitary beacon comes into view"
+      ],
+      "handoff": "Last glimmer at centre."
+    },
+    {
+      "seconds": 3.5,
+      "scene": "The last light spits sparks just as her bike draws level.",
+      "camera": "Return to profile. Tower on the right, bike on the left.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "The lens flickers",
+        "Sparks follow falling arcs",
+        "The bike hovers in place"
+      ],
+      "handoff": "Its nose stops below and left of the dark lens."
+    },
+    {
+      "seconds": 3,
+      "scene": "The beacon’s power gauge runs down to zero.",
+      "camera": "Close shot of the brass socket and gauge.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Two contacts appear",
+        "A warning flashes",
+        "The gauge goes dark"
+      ],
+      "handoff": "Two brass pins remain on the right."
+    },
+    {
+      "seconds": 3,
+      "scene": "Lin Yao removes the only power cell from her bike.",
+      "camera": "Follow the gloved hand and contacts.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Her thumb releases the latch",
+        "The cell moves axially before lifting",
+        "Her hand withdraws left"
+      ],
+      "handoff": "The turquoise cylinder is in her palm."
+    },
+    {
+      "seconds": 2,
+      "scene": "Clutching the cell, she hesitates and looks up.",
+      "camera": "Low angle close-up. Keep the cell at lower left.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Lightning crosses her cheek",
+        "Her gaze moves to the tower",
+        "Her fingers close"
+      ],
+      "handoff": "She faces upper right. Orange scarf points left."
+    },
+    {
+      "seconds": 1,
+      "scene": "The motor cuts out. She crouches on the saddle.",
+      "camera": "Side view including both boot soles and the seat.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Her feet plant",
+        "Knees compress and free arm swings back",
+        "She pushes through her toes"
+      ],
+      "handoff": "Toes just leaving the saddle."
+    },
+    {
+      "seconds": 2,
+      "scene": "She leaps for the beacon while the powerless bike drops away.",
+      "camera": "Pan right across the open gap.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Her back leg extends",
+        "She reaches across a ballistic arc, free arm balancing",
+        "Her wrist turns to the socket"
+      ],
+      "handoff": "The cell aligns with two contacts."
+    },
+    {
+      "seconds": 2.25,
+      "scene": "The cell slots into a brass housing. The latch clicks shut.",
+      "camera": "Macro. A small jolt on impact.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Pins align",
+        "Cylinder slides horizontally",
+        "An electrical arc fills the screen"
+      ],
+      "handoff": "Warm white fills the shot."
+    },
+    {
+      "seconds": 2.75,
+      "scene": "The beacon ignites. A golden shaft guides the ferry out of the storm.",
+      "camera": "Pull back from the lens to the route.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "White contracts to the filament",
+        "The beam parts the clouds and other lights answer",
+        "The ferry enters safe air"
+      ],
+      "handoff": "Light at upper right, ship at lower left."
+    },
+    {
+      "seconds": 3,
+      "scene": "Without her bike Lin Yao tumbles. Her hand closes on thin air.",
+      "camera": "Follow her descent as the tower races up.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "She tips onto her back",
+        "Her arms open, scarf trailing up",
+        "She accelerates out of view"
+      ],
+      "handoff": "She disappears at the bottom edge."
+    },
+    {
+      "seconds": 3.25,
+      "scene": "The ferry deploys a rescue net just beneath her.",
+      "camera": "Track the ship from below, leaving vertical space.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "The arms spread",
+        "She tucks and falls into the net, which sags under her weight",
+        "A damped rebound leaves her sitting"
+      ],
+      "handoff": "She looks up at the porthole."
+    },
+    {
+      "seconds": 3,
+      "scene": "A young passenger holds up a glowing star lantern.",
+      "camera": "Look into the cabin through a brass porthole.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "A sailor and grandmother turn",
+        "The boy rises and lifts his arm",
+        "The light falls on three smiling faces"
+      ],
+      "handoff": "Gold star in the centre."
+    },
+    {
+      "seconds": 2.75,
+      "scene": "She looks up, dusty and tearful, and smiles.",
+      "camera": "Eye level, the city emerging in the background.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "She braces herself with one hand",
+        "A tear catches the light as she blinks",
+        "Her shoulders relax"
+      ],
+      "handoff": "Warm orange light on her face."
+    },
+    {
+      "seconds": 3.25,
+      "scene": "After midnight she returns to the desk and takes up a pen.",
+      "camera": "Medium view with clock and lamp on the left.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "She leans over the sheet",
+        "The nib moves",
+        "Her hand lifts between lines"
+      ],
+      "handoff": "The gold nib touches the page."
+    },
+    {
+      "seconds": 3.5,
+      "scene": "She writes the sentence that saved them and stamps the letter.",
+      "camera": "Overhead. Reuse the same paper as at the start.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "Her glove guides the pen from left to right",
+        "The pen lifts and the stamp lands",
+        "A red postmark appears"
+      ],
+      "handoff": "The top of the sheet leaves the frame."
+    },
+    {
+      "seconds": 2.75,
+      "scene": "She mails the letter to herself four minutes ago.",
+      "camera": "Repeat the initial setup in reverse.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "The seal is close",
+        "The envelope rotates away through the ring",
+        "Its seal becomes a speck of light"
+      ],
+      "handoff": "The speck expands to warm white."
+    },
+    {
+      "seconds": 3,
+      "scene": "Clouds clear as the ferry sails safely past the lilac planet.",
+      "camera": "Establish the route again with space for the title.",
+      "framing": "",
+      "physics": "",
+      "beats": [
+        "A city emerges from white",
+        "The cabin lights glide across",
+        "Starlight recedes"
+      ],
+      "handoff": "A soft fade to deep purple."
+    }
+  ],
+  "subtitles": [
+    [
+      0.45,
+      3.12,
+      "Just before midnight, I got a letter from tomorrow."
+    ],
+    [
+      3.53,
+      6.08,
+      "The name on the envelope was mine."
+    ],
+    [
+      6.71,
+      10.3,
+      "To me, last night. Keep the last beacon burning."
+    ],
+    [
+      10.85,
+      13.8,
+      "The storm hit. One by one, the beacons went dark."
+    ],
+    [
+      14.15,
+      17.28,
+      "“Mayday! Last ferry out. Thirty-seven souls aboard.”"
+    ],
+    [
+      17.95,
+      20.9,
+      "“We can’t find our way home in the dark.”"
+    ],
+    [
+      24.5,
+      27.5,
+      "The last beacon lay in the eye of the storm."
+    ],
+    [
+      31.85,
+      34.25,
+      "Its power cell was empty."
+    ],
+    [
+      34.72,
+      37.32,
+      "Only one cell would fit. The one in my bike."
+    ],
+    [
+      38.04,
+      39.92,
+      "How would I get back?"
+    ],
+    [
+      47.88,
+      50.22,
+      "I didn’t stop to think."
+    ],
+    [
+      51.75,
+      53.6,
+      "“We’ve got you, courier!”"
+    ],
+    [
+      54.12,
+      56.56,
+      "Someone had kept a light on for me, too."
+    ],
+    [
+      59.81,
+      62.47,
+      "After midnight, I knew who to write to."
+    ],
+    [
+      62.94,
+      66.03,
+      "Keep the last beacon burning.   — Lin Yao, 00:03"
+    ],
+    [
+      66.27,
+      68.88,
+      "To myself, four minutes ago."
+    ],
+    [
+      69.47,
+      71.66,
+      "Yesterday’s Post"
+    ]
+  ]
+}

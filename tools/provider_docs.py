@@ -15,12 +15,14 @@ An adapter is a specific endpoint and capability set. Several belong to the same
 
 ## Video
 
-Every route supports a text prompt. **First** accepts an opening image as a local PNG/JPEG under 10 MiB or an HTTPS URL. **First + ref** accepts either an opening frame or an appearance reference, one at a time. **URL** requires an HTTPS opening frame. **Local** requires a local opening frame. A dash means this adapter only sends text.
+Each route accepts a text prompt. **First** accepts an opening PNG/JPEG under 10 MiB or an HTTPS URL. **URL** and **Local** restrict the opening frame to that input type. **Refs** accepts up to three character pictures plus an optional style image. **Subject** takes one picture of one subject. Choose either an opening frame or references. A dash means this adapter sends text only.
+
+所有画风都能自定义角色。`--anchor` 写文字设定，`--character` 指定角色图片，`--reference` 指定画风图，`--first` 只用于真正的开场画面。参阅[角色卡与模型限制](characters.md)。图像参考不能保证跨镜完全一致。
 
 | Route | API and official docs | Seconds | Ratios | Image | Credential |
 |---|---|---|---|---|---|
 """
-media={'':'—','first':'First','both':'First + ref','url':'URL','local':'Local'}
+media={'':'—','first':'First','both':'First or Refs','url':'URL','local':'Local or Subject','ref':'Refs','ref-local':'Local Refs'}
 def table():
     rows=[head.rstrip()]
     for key,r in ROUTES.items():
@@ -28,6 +30,12 @@ def table():
         times=f'{ds[0]}–{ds[-1]}' if len(ds)>4 else ', '.join(map(str,ds))
         rows.append(f'| `{key}` | [{r.name}]({r.doc}) | {times} | {" · ".join(r.ratios)} | {media[r.media]} | `{r.key}` |')
     rows.append("""
+### Character references
+
+- `happywan`, `happywan-prime`, `kling-omni`, `kling-4-omni`, `seedance` and `seedance-2.5` accept named character images and a separate drawing style guide. For ordinary Kling first-frame animation use `kling`. Model Studio's `kling-cn` and `kling-v4` first frames use HTTPS URLs. See [Kling image inputs](https://kling.ai/document-api/api/video/3-0-omni/image-to-video) and [Seedance image roles](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh). Keep real human likeness restrictions and account requirements in mind.
+- `vidu-turbo` changes to [reference-to-video](https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video) for references. Use 3–16 s, up to 5,000 prompt characters and under 20 MB for the complete request. `gemini-omni` accepts local images. `veo` supports one local subject image for 8 s, with style defined by text. See [Veo subject guidance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/use-reference-images-to-guide-video-generation).
+- All routes below describe this project's implemented subset. Some models may render audio even when the request asks for a silent clip. The client discards that audio before writing the video file.
+
 ### Additional setup
 
 - For HappyWan, Wan, HappyHorse, Kling on Model Studio and Qwen, also set `DASHSCOPE_WORKSPACE_ID`. The default `DASHSCOPE_REGION` is `cn-beijing`. Select a supported region in the official documentation. Use a matching workspace and key. For international Kling use the API credential issued for the linked endpoint, not a website cookie.
@@ -41,7 +49,8 @@ def table():
 ```sh
 python3 scripts/studio.py video B03 "邮差骑着飞车掠过星际航标" --provider happywan --seconds 5 --style-ref art
 python3 scripts/studio.py video B03 "The courier lands on the ferry" --provider kling --seconds 5 --first start.png
-python3 scripts/studio.py video --film film.json --index 1 --provider seedance --reference cast.png
+python3 scripts/studio.py video --film film.json --index 1 --provider seedance --character cast.png --style-ref art
+python3 scripts/studio.py video --film film.json --index 1 --provider kling-4-omni --cast cast.json --style-ref art
 ```
 
 These commands are **previews**. After reviewing the exact scene, model, duration, image, region and cost, append `--submit --out shot01.mp4` to the selected command to send one generation job. To continue polling use the provider and the saved ID. Avoid repeating a submission when its status is uncertain.

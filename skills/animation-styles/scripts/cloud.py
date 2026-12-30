@@ -87,7 +87,7 @@ def check_id(key,task):
 
 def common(key,obj):
     if not isinstance(obj,dict): raise Problem('Expected an API object')
-    if key=='kling' and obj.get('code',0) not in (0,'0'): raise Problem('Kling rejected this operation')
+    if key in ('kling','kling-omni','kling-4-omni') and obj.get('code',0) not in (0,'0'): raise Problem('Kling rejected this operation')
     if key.startswith('pixverse') and obj.get('ErrCode',0) not in (0,'0'): raise Problem('PixVerse rejected this operation')
     if obj.get('error') or obj.get('type')=='error': raise Problem('Provider returned an error')
 
@@ -95,7 +95,7 @@ def common(key,obj):
 def identity(key,obj):
     common(key,obj)
     if ROUTES[key].submit=='ali': result=path(obj,'output','task_id')
-    elif key=='kling': result=path(obj,'data','id')
+    elif key in ('kling','kling-omni','kling-4-omni'): result=path(obj,'data','id')
     elif key.startswith('pixverse'): result=path(obj,'Resp','video_id')
     elif key in ('fal-kling','grok'): result=obj.get('request_id')
     elif key=='veo': result=obj.get('name')
@@ -109,7 +109,7 @@ def query(key,task):
     task=check_id(key,task)
     base=endpoint(key,True)
     if ROUTES[key].submit=='ali': return base[:-len(ALI_PATH)]+'/api/v1/tasks/'+task,None
-    if key=='kling': return KBASE+'/tasks?task_ids='+task,None
+    if key in ('kling','kling-omni','kling-4-omni'): return KBASE+'/tasks?task_ids='+task,None
     if key.startswith('minimax'): return MINIMAX+'/query/video_generation/'+task,None
     if key.startswith('vidu'): return VIDU+'/tasks/'+task+'/creations',None
     if key.startswith('pixverse'): return PIX+'/result/'+task,None
@@ -136,11 +136,11 @@ def evaluate(key,obj,task):
         status=path(record,'task_status')
         known=path(record,'task_id')
         media=path(record,'video_url') or path(record,'results',0,'url')
-    elif key=='kling':
+    elif key in ('kling','kling-omni','kling-4-omni'):
         record=path(obj,'data',0)
         known=path(record,'id')
         status=path(record,'status')
-        media=next((v.get('url') for v in (path(record,'outputs') or []) if v.get('type','video')=='video'),None)
+        media=next((v.get('url') for v in (path(record,'outputs') or []) if isinstance(v,dict) and v.get('type','video')=='video'),None)
     elif key.startswith('seedance'):
         known=obj.get('id')
         media=path(obj,'content','video_url')
@@ -184,15 +184,16 @@ def evaluate(key,obj,task):
     elif key=='gemini-omni':
         known=obj.get('id')
         for step in obj.get('steps',[]):
-            if step.get('type')!='model_output': continue
+            if not isinstance(step,dict) or step.get('type')!='model_output': continue
             for item in step.get('content',[]):
-                if item.get('type')=='video':
+                if isinstance(item,dict) and item.get('type')=='video':
                     media=item.get('data')
                     inline=True
         if media: status='done'
     elif key=='fal-kling':
         known=obj.get('request_id')
-        if str(status).lower()=='completed': return ('fal',None)
+        if known is not None and task and str(known)!=str(task):raise Problem('Task ID mismatch')
+        if str(status).lower()=='completed' and not path(obj,'video','url'): return ('fal',None)
         if path(obj,'video','url'):
             status='done'
             media=path(obj,'video','url')
@@ -232,11 +233,11 @@ def write_media(result,dest):
     return dest
 
 
-def generate(key,out,*,shot=None,first=None,reference=None,task=None,timeout=1200):
+def generate(key,out,*,shot=None,first=None,reference=None,characters=None,task=None,timeout=1200):
     from movie import new_path,ffmpeg,probe
     path_out=new_path(out)
     if not 1<=timeout<=86400: raise ValueError('Use --timeout 1..86400')
-    if task is not None and (shot or first or reference): raise ValueError('Resume takes an ID only')
+    if task is not None and (shot or first or reference or characters): raise ValueError('Resume takes an ID only')
     if not shutil.which('ffprobe'): raise ValueError('Install ffprobe before making a paid request')
     remux=ffmpeg()
     with tempfile.TemporaryDirectory(dir=path_out.parent) as work:
@@ -244,7 +245,7 @@ def generate(key,out,*,shot=None,first=None,reference=None,task=None,timeout=120
         target=Path(work)/'final.mp4'
         result=None
         if task is None:
-            url,body=build(key,shot,first=first,reference=reference,live=True)
+            url,body=build(key,shot,first=first,reference=reference,characters=characters,live=True)
             auth=headers(key,True)
             print("Submitting one external generation to",ROUTES[key].name,file=sys.stderr,flush=True)
             data=request(url,auth,body,timeout=min(timeout,600 if key=='gemini-omni' else 90),large=key=='gemini-omni')

@@ -81,7 +81,7 @@ try {
    assert.equal(await js("$('detailArt').querySelector('img').naturalWidth===1983 || $('detailArt').querySelector('img').decode().then(()=>true)"),true);
    if(i===0)await screen('composer');
    assert.equal(await js("!!$('details').open&&location.hash==='#H01'"),true);
-   assert.equal(await js("$('cloud').click();$('provider').options.length"),26);
+   assert.equal(await js("$('cloud').click();$('provider').options.length"),28);
    assert.equal(await js("$('provider').value='veo';compile();$('limit').textContent.length>0"),true);
    assert.equal(await js("$('provider').value='happywan';compile();$('limit').textContent.length===0"),true);
    assert.equal(await js("$('anchor').value===film.anchor&&$('command').textContent.includes('--index 2')"),true);
@@ -108,6 +108,35 @@ try {
    await js("showStyle('D01');$('agent').click();$('story').value='The wind lifts the blue kite.';compile()");
    if(i===0)await screen('phone-details');
    assert.equal(await js("$('details').scrollWidth<=$('details').clientWidth&&$('prompt').textContent.includes(selected.en_look)"),true);
+   if(i===0){
+     await width(1440,940);
+     await js("showStyle('B03');$('addCast').click();$('story').value='Lin Yao opens a letter.';const fields=document.querySelectorAll('.castName,.traits');fields[0].value='Lin Yao';fields[1].value='Plum bob, brass goggles, orange scarf and tan jacket.';for(const el of fields)el.dispatchEvent(new Event('input'));$('cloud').click();$('provider').value='kling-omni';$('stylePhoto').checked=true;compile()");
+     const pick=async(selector,path)=>{
+       const node=await call('DOM.getDocument');
+       const entry=await call('DOM.querySelector',{nodeId:node.root.nodeId,selector});
+       await call('DOM.setFileInputFiles',{nodeId:entry.nodeId,files:[path]});
+     };
+     await pick('.imageFile',join(root,'skills/animation-styles/assets/films/yesterdays-post.jpg'));
+     await until(()=>js("!!actors[0]?.image"));
+     assert.equal(await js("film.characters[0].name==='Lin Yao'&&!JSON.stringify(film).includes('base64')&&$('command').textContent.includes('--cast cast.json --style-ref')&&$('prompt').textContent.includes('@image_2')"),true);
+     await js("$('saveCard').click();showStyle('H01')");
+     assert.equal(await js("film.style==='H01'&&actors[0].name==='Lin Yao'&&$('prompt').textContent.includes('Lin Yao')&&$('prompt').textContent.includes(selected.en_look)"),true);
+     await screen('cast');
+     await js("$('provider').value='runway';compile()");
+     assert.equal(await js("$('copyCli').disabled&&$('limit').textContent.length>0"),true);
+     await js("$('onlyText').click()");
+     assert.equal(await js("!$('copyCli').disabled&&!$('command').textContent.includes('--cast')"),true);
+     await until(async()=>(await readdir(downloads)).includes('cast.json'));
+     await js("document.querySelector('.remove').click()");
+     assert.equal(await js("actors.length"),0);
+     await pick('#cardFile',join(downloads,'cast.json'));
+     await until(()=>js("actors[0]?.name==='Lin Yao'&&!!actors[0].image"));
+     await width(390,844);
+     await js("$('agent').click();$('members').scrollIntoView({block:'center'})");
+     await screen('phone-cast');
+     assert.equal(await js("$('details').scrollWidth<=$('details').clientWidth"),true);
+     await js("actors=[];refreshCards();compile()");
+   }
    await js("$('details').close();stars.clear();localStorage.removeItem('anime-studio.bookmarks')");
    assert.deepEqual(errors,[]);console.log('PASS',file)
  }

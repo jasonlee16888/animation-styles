@@ -5,7 +5,7 @@ description: "百变动画屋 / Anime Studio. Choose one of 100 illustrated anim
 
 # 百变动画屋 · Anime Studio
 
-Make the requested animation. Use the user's language. Style is an art direction, never a script or a list of permitted subjects. When the user asks for a finished video, deliver a playable file if possible. A prompt, a reference plate or a motion test alone does not meet that request.
+Make the requested animation. Use the user's language. The gallery runs entirely offline. It contains a 72-second B03 film under Watch film / 看样片. Style is an art direction, never a script or a list of permitted subjects. When the user asks for a finished video, deliver a playable file if possible. A prompt, a reference plate or a motion test alone does not meet that request.
 
 All commands below run from this installed skill's directory. Resolve it from this file. Save work under a new directory in the user's project. Use new filenames. Python 3.9+ runs the offline prompt and request previews with the standard library. For local frames install `requirements.txt`. Use FFmpeg with libx264 and ffprobe for video, reference export and inspection.
 
@@ -16,6 +16,8 @@ All commands below run from this installed skill's directory. Resolve it from th
 - For an original subject, author it. Never replace a concept with the nearest preset, or insert a courier, train, butterfly, or catalog example by default. When the user wants the character in a specific plate, retain that design.
 
 ## 2. Define one visual language across the timeline
+
+**The creator owns the casting decision.** Keep the requested characters when changing styles. The gallery supports up to three reusable characters with names, traits and optional images. Load a saved [cast card](references/characters.md) with `--cast cast.json` or use a textual `characters` array. Separate identity, style and opening composition. Do not introduce the subject from a style plate unless requested. For original character artwork, match face, markings, proportions and clothing before animating.
 
 Use `references/styles.json` for the selected record. Read look, palette roles, framing, motion, negative constraints, rendering method and cadence. Inspect both illustrations when visual tools are available.
 
@@ -66,13 +68,19 @@ python3 scripts/studio.py video --provider happywan --resume TASK_ID --out 01.mp
 
 Only perform the second command when the user has authorized that external job and material. Save the task ID immediately. If interrupted, resume or check the provider console. Never blindly resubmit. Review each shot before generating dependent shots. Normalize clips, mix only requested or authorized audio and add legible subtitles when appropriate.
 
+For fractional cuts or a long edit, run `python3 scripts/studio.py prepare --film film.json --provider kling-omni --out shots`. This creates offline per-shot previews and a frame timeline. Check requested seconds and planned edit duration separately. Reuse the same explicit cast and style-image options for each submitted shot. Assemble with `--film film.json` to trim supported clips to the original cuts.
+
 ## 4. Check and deliver
 
 ```sh
 python3 scripts/studio.py captions film.json --out film.srt
 python3 scripts/studio.py assemble 01.mp4 02.mp4 --srt film.srt --width 1280 --out final.mp4
 python3 scripts/studio.py inspect final.mp4
+python3 scripts/studio.py review final.mp4 --film film.json --out review.html
+python3 scripts/studio.py frame final.mp4 --at last --out last.png
 ```
+
+Use `review` with a matching constant-frame-rate edit. It displays two reference plates and three decoded frames per shot. The interior sample uses brightness change. A bright flash or a camera move can displace the performance peak. Check the actual action as well. Use a previous frame only where the same camera setup continues.
 
 Skip captions if there is no written track. The assembler discards source audio unless a replacement track is provided via `--audio`. For subtitles that must always appear, choose `--burn` with a font supporting the script.
 

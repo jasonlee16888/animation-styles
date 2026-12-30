@@ -3,6 +3,7 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 import base64
 import os
+from characters import verify_image
 import re
 from urllib.parse import urlsplit
 
@@ -40,6 +41,7 @@ class Route:
     doc:str
     media:str=''  # first, both, url (https first-frame only)
     limit:int=0
+    cast_mode:str=''  # refs = named characters and optional style. asset = single subject only.
     def public(self):
         return {k:v for k,v in asdict(self).items() if k!='submit'}
 
@@ -51,22 +53,26 @@ def span(lo,hi):
 ROUTES={
     'kling':Route('Kling 3.0 · 可灵','kling-3.0','KLING_API_KEY',KBASE+'/text-to-video/kling-3.0',
         span(3,15),THREE,'https://kling.ai/document-api/api/video/3-0-omni/text-to-video','first',2500),
+    'kling-omni':Route('Kling 3.0 Omni · 可灵','kling-3.0-omni','KLING_API_KEY',KBASE+'/omni-video/kling-3.0-omni',
+        span(3,15),THREE,'https://kling.ai/document-api/api/video/3-0-omni/video-omni','both',2500,'refs'),
+    'kling-4-omni':Route('Kling 4.0 Omni · 可灵','kling-4.0','KLING_API_KEY',KBASE+'/omni-video/kling-4.0',
+        span(3,30),THREE+('21:9',),'https://kling.ai/document-api/api/video/4-0','both',10000,'refs'),
     'happywan':Route('HappyWan','happywan','DASHSCOPE_API_KEY','ali',
-        span(2,45),SIX,ALI_DOC+'happywan-video-generation-api-reference','both',25000),
+        span(2,45),SIX,ALI_DOC+'happywan-video-generation-api-reference','both',25000,'refs'),
     'happywan-prime':Route('HappyWan Prime','happywan-prime','DASHSCOPE_API_KEY','ali',
-        span(2,45),SIX,ALI_DOC+'happywan-video-generation-api-reference','both',25000),
+        span(2,45),SIX,ALI_DOC+'happywan-video-generation-api-reference','both',25000,'refs'),
     'wan':Route('Wan 2.7 · 通义万相','wan2.7-t2v','DASHSCOPE_API_KEY','ali',
         span(2,15),FIVE,ALI_DOC+'text-to-video-api-reference','',1500),
     'happyhorse':Route('HappyHorse 1.1','happyhorse-1.1-t2v','DASHSCOPE_API_KEY','ali',
         span(3,15),SIX,ALI_DOC+'happyhorse-text-to-video-api-reference','',2500),
     'kling-cn':Route('Kling 3.0 · 百炼','kling/kling-v3-video-generation','DASHSCOPE_API_KEY','ali',
-        span(3,15),THREE,ALI_DOC+'kling-video-generation-api-reference/','first',2500),
+        span(3,15),THREE,ALI_DOC+'kling-video-generation-api-reference/','url',2500),
     'kling-v4':Route('Kling 4.0 · 百炼','kling/kling-v4-video-generation','DASHSCOPE_API_KEY','ali',
-        span(3,30),THREE+('21:9',),ALI_DOC+'kling-video-generation-api-reference/','first',2500),
+        span(3,30),THREE+('21:9',),ALI_DOC+'kling-video-generation-api-reference/','url',2500),
     'seedance':Route('Seedance 2.6 · 豆包','doubao-seedance-2-6-261215','ARK_API_KEY',ARK,
-        span(4,30),SIX,'https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh','both'),
+        span(4,30),SIX,'https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh','both',0,'refs'),
     'seedance-2.5':Route('Seedance 2.5','doubao-seedance-2-5-260628','ARK_API_KEY',ARK,
-        span(4,30),SIX,'https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh','both'),
+        span(4,30),SIX,'https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh','both',0,'refs'),
     'minimax':Route('MiniMax H3 · 海螺','MiniMax-H3','MINIMAX_API_KEY',MINIMAX+'/video_generation',
         span(4,15),SIX,'https://platform.minimax.io/docs/api-reference/video-generation-v2-create'),
     'minimax-fast':Route('MiniMax H3 Highspeed','MiniMax-H3-Highspeed','MINIMAX_API_KEY',MINIMAX+'/video_generation',
@@ -74,7 +80,7 @@ ROUTES={
     'vidu':Route('Vidu Q3 Pro','viduq3-pro','VIDU_API_KEY',VIDU+'/text2video',
         span(1,16),FIVE,'https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/text-to-video','',20000),
     'vidu-turbo':Route('Vidu Q3 Turbo','viduq3-turbo','VIDU_API_KEY',VIDU+'/text2video',
-        span(1,16),FIVE,'https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/text-to-video','',20000),
+        span(1,16),FIVE,'https://platform.vidu.cn/docs/api-reference/video-models/vidu-q3/text-to-video','ref',20000,'refs'),
     'pixverse':Route('PixVerse V7','v7','PIXVERSE_API_KEY',PIX+'/text/generate',
         span(3,60),EIGHT,'https://docs.platform.pixverse.ai/text-to-video-generation-13016634e0','',2048),
     'pixverse-v6':Route('PixVerse V6','v6','PIXVERSE_API_KEY',PIX+'/text/generate',
@@ -86,9 +92,9 @@ ROUTES={
     'runway':Route('Runway Gen-4.5','gen4.5','RUNWAYML_API_SECRET',RUNWAY+'/text_to_video',
         span(2,10),PAIR,'https://docs.dev.runwayml.com/api/','first',1000),
     'veo':Route('Veo 3.1 · Vertex AI','veo-3.1-generate-001','GOOGLE_OAUTH_ACCESS_TOKEN','vertex',
-        (4,6,8),PAIR,'https://docs.cloud.google.com/gemini/platform/models/video/generate-videos-from-an-image','local'),
+        (4,6,8),PAIR,'https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/use-reference-images-to-guide-video-generation','local',0,'asset'),
     'gemini-omni':Route('Gemini Omni Flash','gemini-omni-1.2-flash','GEMINI_API_KEY','https://generativelanguage.googleapis.com/v1beta/interactions',
-        span(3,15),PAIR,'https://aistudio.google.com/docs/omni'),
+        span(3,15),PAIR,'https://aistudio.google.com/docs/omni','ref-local',0,'refs'),
     'grok':Route('Grok Imagine Video','grok-imagine-video-1.5','XAI_API_KEY',XAI+'/generations',
         span(1,15),EIGHT,'https://docs.x.ai/developers/model-capabilities/video/generation'),
     'pika':Route('Pika 2.5','pika-2.5','PIKA_API_KEY',PIKA+'/pika/pika-2.5/text-to-video',
@@ -127,62 +133,117 @@ def endpoint(key,live=False):
     return route.submit
 
 
-def picture(value,mode,preview):
-    if not value: return None
-    value=str(value)
-    if '://' in value:
-        u=urlsplit(value)
-        if u.scheme!='https' or not u.hostname or u.username or u.password or any(c.isspace() for c in value):
-            raise ValueError('Use an HTTPS image URL with no credentials, or a local PNG/JPEG')
-        if mode=='local': raise ValueError('This route requires a local image')
-        return '<https image URL>' if preview else value
+def picture(value,mode,preview,provider=''):
+    if value is None: return None
+    if isinstance(value,bytes):
+        buf=value
+    else:
+        value=str(value)
+        if '://' in value:
+            url=urlsplit(value)
+            if url.scheme!='https' or not url.hostname or url.username or url.password or any(c.isspace() for c in value):
+                raise ValueError('Use a credential-free HTTPS image URL, or a local PNG/JPEG')
+            if mode in ('local','ref-local'): raise ValueError('This route requires a local image')
+            return '<https image URL>' if preview else value
+        path=Path(value)
+        if not path.is_file() or not 0<path.stat().st_size<10*1024**2:
+            raise ValueError('Choose a local PNG or JPEG under 10 MiB')
+        buf=path.read_bytes()
     if mode=='url': raise ValueError('This route accepts a public HTTPS image URL only')
-    path=Path(value)
-    if not path.is_file() or not 0<path.stat().st_size<10*1024**2:
-        raise ValueError('Choose a local PNG or JPEG under 10 MiB')
-    from PIL import Image
-    with Image.open(path) as im:
-        if im.format not in ('JPEG','PNG') or im.width*im.height>36000000: raise ValueError('Use PNG or JPEG up to 36 MP')
-        mime=Image.MIME[im.format]
-        im.verify()
-    raw='<local image>' if preview else base64.b64encode(path.read_bytes()).decode('ascii')
+    mime,(width,height)=verify_image(buf)
+    if provider.startswith('kling'): limits=300,8000,2.5
+    elif provider.startswith('seedance'): limits=300,6000,2.5
+    elif provider.startswith('happywan'): limits=240,8000,8
+    elif provider.startswith('vidu'): limits=128,36000000,4
+    else: limits=None
+    if limits:
+        lo,hi,maxratio=limits
+        if min(width,height)<lo or max(width,height)>hi or max(width/height,height/width)>maxratio:
+            raise ValueError(f'{provider} image dimensions rejected ({width}×{height}). Check provider limits.')
+    raw='<local image>' if preview else base64.b64encode(buf).decode('ascii')
     return f'data:{mime};base64,'+raw
 
 
-def build(key,shot,*,first=None,reference=None,live=False):
+def required_seconds(key,with_characters=False,with_style=False):
+    route=ROUTES[key]
+    if with_characters and not route.cast_mode:
+        raise ValueError(f'{key} cannot use character reference images here. Use a textual design, a supported first frame, or choose a reference model.')
+    if with_style and route.cast_mode!='refs':
+        raise ValueError(f'{key} cannot accept a separate style image here.')
+    if with_characters and key=='veo': return (8,)
+    if (with_characters or with_style) and key=='vidu-turbo':return tuple(t for t in route.durations if t>=3)
+    return route.durations
+
+
+def image_refs(key,shot,first,reference,characters,live):
+    route=ROUTES[key]
+    zh=shot.get('language')=='zh'
+    if len(characters)>3:raise ValueError('Use at most three character pictures')
+    if first and (characters or reference):raise ValueError("Keep an opening frame and reference photos in separate requests")
+    if first and route.media not in ('first','url','local','both'):
+        raise ValueError(f'{key} has no opening-frame input here')
+    if len(characters)>1 and route.cast_mode=='asset':
+        raise ValueError('This adapter supports a single character with Veo. Use one image showing that subject.')
+    notes=[]
+    photos=[]
+    def tag(n):
+        if key.startswith('kling'):return '@image_'+str(n)
+        return ('图' if zh else 'Image ')+str(n)
+    for i,entry in enumerate(characters,1):
+        if isinstance(entry,tuple):name,image=entry
+        else:name,image=('',entry)
+        who=name or (f'角色{i}' if zh else f'character {i}')
+        notes.append(f'{tag(i)}对应{who}，保留其长相、轮廓和固有标记。' if zh else
+                     f'{tag(i)} identifies {who}. Preserve their likeness, silhouette and markings.')
+        photos.append(image)
+    if characters:
+        notes.append('按指定画风重绘角色。不照搬参考图的背景、动作或画风。只画本镜需要的角色。' if zh else
+                     'Redraw the cast in the requested style. Ignore their original backgrounds, poses and rendering. Include only the cast needed here.')
+    if reference:
+        t=tag(len(photos)+1)
+        notes.append(f'{t}只提供画风、色彩和材质，不引入该图中的角色、物件或剧情。' if zh else
+                     f'{t} supplies style, colors and materials only. Omit its characters, props and scene.')
+        photos.append(reference)
+    if first: photos.append(first)
+    assets=[picture(img,route.media,not live,key) for img in photos]
+    if key=='vidu-turbo' and live and sum(map(len,assets))>19900000:
+        raise ValueError('Vidu requires a request under 20 MB. Use smaller reference files.')
+    return '\n'.join(notes),assets
+
+
+def build(key,shot,*,first=None,reference=None,characters=None,live=False):
     """Return POST URL and body. The default redacts every media value and never connects."""
     if key not in ROUTES: raise ValueError("Unknown video provider")
+    characters=characters or []
     route=ROUTES[key]
-    if first and reference: raise ValueError("Choose a first frame OR an appearance reference")
-    if reference and route.media!='both': raise ValueError(f"{key} has no reference route here")
-    if first and not route.media: raise ValueError(f"{key} is text-only in this adapter")
+    durations=required_seconds(key,bool(characters),bool(reference))
     model=route.model
     url=endpoint(key,live)
     duration=shot.get('duration')
-    if type(duration) not in (int,float) or duration not in route.durations:
-        raise ValueError(f"{key} supports these whole seconds: "+', '.join(map(str,route.durations)))
+    if type(duration) not in (int,float) or duration not in durations:
+        raise ValueError(f"{key} with these inputs supports whole seconds: "+', '.join(map(str,durations)))
     duration=int(duration)
     ratio=shot.get('ratio')
     if ratio not in route.ratios: raise ValueError(f"{key} supports "+', '.join(route.ratios))
     prompt=shot.get('prompt','')
     avoid=shot.get('avoid',shot.get('avoid_zh',''))
     if not isinstance(prompt,str) or not prompt.strip(): raise ValueError('Missing video prompt')
-    if route.limit and len(prompt)>route.limit and shot.get('compact'):
+    note,images=image_refs(key,shot,first,reference,characters,live)
+    head=note+'\n' if note else ''
+    limit=5000 if key=='vidu-turbo' and images else route.limit
+    if limit and len(head+prompt)>limit and shot.get('compact'):
         prompt=shot['compact']
-    if reference:
-        note=('只借鉴图1的画风与材质。画面内容和动作以文字故事为准。'
-              if shot.get('language')=='zh' else 'Use image 1 for visual style and materials. Follow the written story for content and action.')
-        prompt=note+'\n'+prompt
-    if route.limit and len(prompt)>route.limit:
-        raise ValueError(f"Prompt exceeds {route.limit} characters. Shorten the shot without dropping the style lock.")
-    image=picture(reference or first,route.media,not live)
-    role='reference_image' if reference else 'first_frame'
+    prompt=head+prompt
+    if limit and len(prompt)>limit:
+        raise ValueError(f"Prompt exceeds {limit} characters. Shorten the shot without dropping the style lock.")
+    image=images[0] if images else None
+    role='first_frame' if first else 'reference_image'
     if route.submit=='ali':
         inputs={'prompt':prompt}
         params={'duration':duration,'ratio':ratio,'resolution':'720P'}
-        if image: inputs['media']=[{'type':role,'url':image}]
+        if images: inputs['media']=[{'type':role,'url':photo} for photo in images]
         if key.startswith('happywan'):
-            params.update(reference_task_type='reference' if reference else 'auto',audio=False)
+            params.update(reference_task_type='reference' if (reference or characters) else 'auto',audio=False)
             if first: params['ratio']='adaptive'
         elif key.startswith('kling'):
             params={'duration':duration,'mode':'std'}
@@ -192,6 +253,15 @@ def build(key,shot,*,first=None,reference=None,live=False):
             params['prompt_extend']=False
             if avoid: inputs['negative_prompt']=avoid
         payload={'model':model,'input':inputs,'parameters':params}
+    elif key in ('kling-omni','kling-4-omni'):
+        settings={'resolution':'720p','duration':duration}
+        if key=='kling-omni':settings.update(audio='off',multi_shot=False)
+        if not first:settings['aspect_ratio']=ratio
+        contents=[{'type':'prompt','text':prompt}]
+        for n,photo in enumerate(images,1):
+            if photo.startswith('data:'):photo=photo.split(',',1)[1]
+            contents.append({'type':'first_frame' if first else 'refer_image','url':photo,'id':f'image_{n}'})
+        payload=dict(contents=contents,settings=settings)
     elif key=='kling':
         settings={'resolution':'720p','duration':duration,'audio':'off','multi_shot':False}
         if image:
@@ -203,11 +273,14 @@ def build(key,shot,*,first=None,reference=None,live=False):
             payload={'prompt':prompt,'settings':settings}
     elif key.startswith('seedance') or key.startswith('minimax'):
         content=[{'type':'text','text':prompt}]
-        if image: content.append({'type':'image_url','image_url':{'url':image},'role':role})
+        for photo in images: content.append({'type':'image_url','image_url':{'url':photo},'role':role})
         payload={'model':model,'content':content,'ratio':ratio,'duration':duration,
                  'resolution':'768P' if key.startswith('minimax') else '720p','generate_audio':False}
     elif key.startswith('vidu'):
         payload=dict(model=model,prompt=prompt,duration=duration,aspect_ratio=ratio,resolution='720p',audio=False)
+        if images:
+            url=VIDU+'/reference2video'
+            payload.update(images=images)
     elif key.startswith('pixverse'):
         payload=dict(model=model,prompt=prompt,duration=duration,aspect_ratio=ratio,quality='720p',generate_audio_switch=False)
     elif key=='hunyuan':
@@ -226,12 +299,19 @@ def build(key,shot,*,first=None,reference=None,live=False):
             payload['promptImage']=image
     elif key=='veo':
         instance={'prompt':prompt}
-        if image: instance['image']={'mimeType':image.split(';')[0][5:],'bytesBase64Encoded':image.split(',')[1]}
+        if image:
+            blob={'mimeType':image.split(';')[0][5:],'bytesBase64Encoded':image.split(',',1)[1]}
+            if first:instance['image']=blob
+            else:instance['referenceImages']=[dict(image=blob,referenceType='asset')]
         params=dict(sampleCount=1,durationSeconds=duration,aspectRatio=ratio,resolution='720p',generateAudio=False)
         if avoid: params['negativePrompt']=avoid
         payload={'instances':[instance],'parameters':params}
     elif key=='gemini-omni':
-        payload=dict(model=model,input=prompt,response_format=dict(type='video',aspect_ratio=ratio,
+        content=prompt
+        if images:
+            content=[dict(type='image',mime_type=v.split(';')[0][5:],data=v.split(',',1)[1]) for v in images]
+            content.append(dict(type='text',text=prompt))
+        payload=dict(model=model,input=content,response_format=dict(type='video',aspect_ratio=ratio,
                      duration=f'{duration}s',resolution='720p'))
     elif key=='grok':
         payload=dict(model=model,prompt=prompt,duration=duration,aspect_ratio=ratio,resolution='720p',generate_audio=False)
