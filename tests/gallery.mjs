@@ -226,6 +226,48 @@ try {
        await until(()=>js("location.href==="+JSON.stringify(url+href)+" && document.readyState==='complete' && "+expected))
      }
    }
+   await width(1440,900);
+   await call('Page.navigate',{url:url+'?lang=zh#voices'});
+   await until(()=>js("document.readyState==='complete'&&document.getElementById('voiceLab')?.open&&document.querySelectorAll('#sampleList button').length===100"));
+   await js("$('previewVoice').muted=true;all('#sampleList button')[7].click()");
+   await until(()=>js("$('previewVoice').readyState>=2&&$('previewVoice').duration>0.5"));
+   if(!i)await screen('voices');
+   await js("all('#voiceTabs button')[2].click()");
+   assert.equal(await js("all('#sampleList button').length"),3);
+   await js("all('#voiceTabs button')[1].click();all('#sampleList button')[3].click()");
+   assert.equal(await js("all('#sampleList button').length===5&&$('vID').value==='jf_tebukuro'&&$('vLang').value==='ja-JP'"),true);
+   await until(()=>js("$('previewVoice').readyState>=2&&$('previewVoice').duration>0.5"));
+   await width(390,844);
+   if(!i)await screen('mobile-voices');
+   assert.ok(await js("$('voiceLab').scrollWidth<=$('voiceLab').clientWidth"));
+   await js("$('voiceName').value='小橘';$('vPitch').value=2;$('vApply').click();$('story').value='雨中的猫。';compile();$('editLines').click();$('addLine').click()");
+   await js("const spoken=document.querySelector('[data-line=text]');spoken.value='また明日！';spoken.dispatchEvent(new Event('input'));showStyle('H08')");
+   assert.ok(await js("film.characters[0].voice.pitch===2&&film.shots[0].dialogue[0].speaker==='小橘'&&film.style==='H08'&&!$('json').disabled"));
+   await js("const ren=document.querySelector('.castName');ren.value='柚子';ren.dispatchEvent(new Event('input'));$('narratorVoice').click();$('vProvider').value='azure';$('vProvider').dispatchEvent(new Event('change'));$('vApply').click()");
+   assert.ok(await js("film.narrator.provider==='azure'&&film.shots[0].dialogue[0].speaker==='柚子'&&$('command').textContent.includes('dub --film')"));
+   await js("const saveVoiced=JSON.stringify(film);importFilm(JSON.parse(saveVoiced));$('cloud').click()");
+   assert.deepEqual(await js("film"),await js("JSON.parse(saveVoiced)"));
+   assert.ok(await js("!$('prompt').textContent.includes('また明日')&&$('prompt').textContent.includes('柚子')"));
+   await js("$('details').close();$('dubScreen').muted=true;showDub('ja')");
+   await until(()=>js("$('dubScreen').readyState>=2"));
+   await js("$('dubScreen').currentTime=2.9");
+   await until(()=>js("!$('dubScreen').seeking&&$('dubScreen').readyState>=2"));
+   if(!i)await screen('mobile-dub');
+   assert.ok(await js("$('dubCinema').scrollWidth<=$('dubCinema').clientWidth"));
+   await js("all('#dubButtons button')[2].click()");
+   await until(()=>js("!$('dubScreen').seeking&&$('dubScreen').readyState>=2&&Math.abs($('dubScreen').currentTime-2.9)<.05"));
+   await js("all('#dubButtons button')[1].click();$('dubEdit').click()");
+   assert.ok(await js("film.shots.length===3&&film.shots[0].dialogue[0].subtitle==='小满，救命！'&&film.characters[0].voice.provider==='kokoro-ja'&&!$('json').disabled"));
+   assert.ok(await js("$('details').scrollWidth<=$('details').clientWidth"));
+   if(!i){await screen('mobile-lines');await width(1400,960);await js("openDialogue()");await screen('dialogue')}
+   await js("const kind=document.querySelector('[data-line=kind]');kind.value='thought';kind.dispatchEvent(new Event('change'))");
+   assert.ok(await js("film.shots[0].dialogue[0].kind==='thought'&&!film.shots[0].dialogue[0].visemes&&!$('json').disabled"));
+   await js("const slot=document.querySelector('[data-line=end]');slot.value=2;slot.dispatchEvent(new Event('input'))");
+   assert.ok(await js("$('json').disabled&&!$('errText').hidden"));
+   await js("$('details').close();showDub('story')");
+   await until(()=>js("$('dubScreen').readyState>=2&&$('dubCinema').open"));
+   await js("$('dubEdit').click()");
+   assert.ok(await js("film.narrator.voice==='15'&&film.shots.every(s=>s.dialogue[0].speaker==='@narrator')&&!$('json').disabled"));
    assert.deepEqual(errors,[]);console.log('PASS',file)
  }
  await until(async()=>(await readdir(downloads)).includes('H01-film.json'));

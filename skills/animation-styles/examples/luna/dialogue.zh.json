@@ -1,0 +1,190 @@
+{
+  "style": "B03",
+  "language": "zh",
+  "ratio": "16:9",
+  "title": "一叶归航",
+  "characters": [
+    {
+      "name": "小满",
+      "traits": "白猫，左耳尖只有一块黑斑，额头戴铜框护目镜，穿蓝雨靴。",
+      "voice": {
+        "provider": "kokoro",
+        "model": "kokoro-multi-lang-v1_1",
+        "voice": "26",
+        "language": "zh-CN",
+        "speed": 1,
+        "pitch": 0,
+        "gain_db": 0
+      }
+    },
+    {
+      "name": "点点",
+      "traits": "右翅有三颗黑点的瓢虫，站在队伍最前面。",
+      "voice": {
+        "provider": "kokoro",
+        "model": "kokoro-multi-lang-v1_1",
+        "voice": "58",
+        "language": "zh-CN",
+        "speed": 1,
+        "pitch": 3,
+        "gain_db": 0
+      }
+    }
+  ],
+  "anchor": "同一艘杏色折纸船，右舷画一颗朱砂色五角星。雨沟从左向右汇入庭院水池。",
+  "treatment": "从画面左上方打来暖光。雨水沿纸纤维聚成透明的珠子。",
+  "shots": [
+    {
+      "seconds": 2.5,
+      "scene": "一只纸船卡在落叶下，小满在石阶上踩住脚，侧耳听见水声。",
+      "camera": "右前景的点点在石头上挥手求救，小满从左侧赶来。两张脸同时可见，只有正在说话的一方动嘴。",
+      "beats": [
+        "0–0.5 秒 雨滴落水",
+        "0.5–2 秒 蓝雨靴急停，水花向右",
+        "2–2.5 秒 左耳朝船转动"
+      ],
+      "handoff": "船头朝右，星星朝镜头，右爪刚抬离石阶。",
+      "physics": "",
+      "dialogue": [
+        {
+          "speaker": "点点",
+          "text": "小满，救命！",
+          "start": 0.05,
+          "end": 1.4,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "teeth"],
+            [0.0833, "wide"],
+            [0.1667, "round"],
+            [0.2917, "closed"],
+            [0.375, "open"],
+            [0.5, "small"],
+            [0.5417, "closed"],
+            [0.5833, "teeth"],
+            [0.625, "wide"],
+            [0.6667, "round"],
+            [0.7917, "closed"],
+            [0.875, "wide"],
+            [1.0, "small"],
+            [1.0417, "closed"]
+          ]
+        },
+        {
+          "speaker": "小满",
+          "text": "别慌！",
+          "start": 1.43,
+          "end": 2.49,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "closed"],
+            [0.125, "wide"],
+            [0.2083, "open"],
+            [0.2917, "wide"],
+            [0.375, "small"],
+            [0.4167, "closed"],
+            [0.4583, "round"],
+            [0.5, "open"],
+            [0.625, "round"],
+            [0.7083, "small"],
+            [0.75, "closed"]
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 3,
+      "scene": "小满用右爪勾起落叶，纸船被水流送向池塘。",
+      "camera": "切近小满的脸、爪尖和叶片。随后跟随船头移向点点，点点高兴地跳起。",
+      "beats": [
+        "爪尖接触叶柄",
+        "叶片弯曲，船首弹起",
+        "纸船滑出右侧，叶柄留在爪上"
+      ],
+      "handoff": "船尾刚出画，水圈留在左下角。",
+      "physics": "",
+      "dialogue": [
+        {
+          "speaker": "小满",
+          "text": "看我的！",
+          "start": 0.08,
+          "end": 1.54,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "closed"],
+            [0.0833, "teeth"],
+            [0.1667, "open"],
+            [0.2917, "wide"],
+            [0.375, "small"],
+            [0.4167, "round"],
+            [0.5417, "small"],
+            [0.625, "closed"],
+            [0.6667, "teeth"],
+            [0.7083, "wide"],
+            [0.7917, "open"],
+            [0.875, "small"],
+            [1.0, "closed"]
+          ]
+        },
+        {
+          "speaker": "点点",
+          "text": "动了！",
+          "start": 1.65,
+          "end": 2.99,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "closed"],
+            [0.0417, "round"],
+            [0.1667, "small"],
+            [0.2083, "teeth"],
+            [0.25, "open"],
+            [0.3333, "wide"],
+            [0.4167, "small"],
+            [0.4583, "closed"]
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 2.5,
+      "scene": "纸船顺着水圈漂进池塘，岸边三只湿透的小瓢虫爬上船。",
+      "camera": "小满在左岸微笑挥手，点点和两只伙伴从她身旁依次登船，纸船驶离。",
+      "beats": [
+        "船底擦过岸边石头",
+        "三只瓢虫逐个登船",
+        "船沿微微下沉，稳稳驶向右方"
+      ],
+      "handoff": "纸船驶入倒映着日光的水面。",
+      "physics": "",
+      "dialogue": [
+        {
+          "speaker": "小满",
+          "text": "上船，回家喽！",
+          "start": 0.12,
+          "end": 2.47,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "teeth"],
+            [0.1667, "open"],
+            [0.3333, "wide"],
+            [0.4167, "small"],
+            [0.4583, "teeth"],
+            [0.5, "round"],
+            [0.5417, "open"],
+            [0.6667, "small"],
+            [0.7917, "closed"],
+            [0.875, "round"],
+            [0.9583, "wide"],
+            [1.0833, "closed"],
+            [1.1667, "teeth"],
+            [1.2083, "wide"],
+            [1.25, "open"],
+            [1.375, "teeth"],
+            [1.4167, "round"],
+            [1.5833, "small"],
+            [1.6667, "closed"]
+          ]
+        }
+      ]
+    }
+  ]
+}

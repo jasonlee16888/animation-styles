@@ -89,9 +89,15 @@ python3 scripts/studio.py captions film.json --out text.srt
 python3 scripts/studio.py assemble 001.mp4 002.mp4 --film film.json --width 1280 --fps 24 --srt text.srt --out final.mp4
 ```
 
-Run the final line with one actual input video per shot, in order. Include `--audio mix.wav` for a finished mix. `assemble` uses source visuals, strips source audio and trims each shot to the frame span of the director JSON. The frame rate should match the plan. Use a global `subtitles` array for exact timing in seconds, such as `[[0.2,2.9,"Look up."],[3.1,4.8,"There."]]`. Global subtitles take precedence over per-shot captions. Time intervals must be positive in length, ordered and nonoverlapping.
+Run the final line with one actual input video per shot, in order. Include `--audio mix.wav` for a finished mix. `assemble` uses source visuals, strips source audio by default and trims each shot to the frame span of the director JSON. The frame rate should match the plan. Use a global `subtitles` array for exact timing in seconds, such as `[[0.2,2.9,"Look up."],[3.1,4.8,"There."]]`. Global subtitles take precedence over per-shot captions. Time intervals must be positive in length, ordered and nonoverlapping.
 
 The plan directory contains a `timeline.json`, one reusable shot per numbered JSON and one sanitized request per `.preview.json`. Preview files omit media values. Submit a numbered shot, not its preview. A plan never starts a batch job. Review and authorize each paid take and compare its last frame to the next opening.
+
+## 对白、旁白和口型 · Dialogue and narration
+
+Treat shot descriptions, written captions and spoken lines independently. Add a `voice` to each named speaker and an optional `narrator` to the film. Use shot-level `dialogue` only for words that should be heard. A shot's `narration` field remains a legacy caption. See [dubbing](voices.md) for timing, on-screen mouth cues and native sound.
+
+画内对白要有清楚可见的嘴部和对应的发音动作。画外对白与内心独白沿用角色音色，旁白有单独音色。这三种声音都不带动画面中的嘴型。全片先确定配音时长，再锁定画面节奏。需要压字幕时先检查全部字形。
 
 ## 逐镜验片 · Continuity check
 

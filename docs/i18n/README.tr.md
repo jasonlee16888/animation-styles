@@ -8,6 +8,8 @@
 
 [**Galeriyi aç**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [100 tarzı incele](../../docs/catalog.md) · [Çevrimdışı galeri](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Beceriyi kur](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [1080p indir](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ Japonca · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [108 sesi dinle](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [Çince anlatım](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ Düne Mektup · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Bulutların Üzerinde · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > animation-styles ile H01 katmanlı kâğıt tarzında 8 saniyelik bir animasyon kodla. Beyaz kedi Luna’nın sol kulağının ucu siyah. Alnında pirinç çerçeveli gözlük, ayaklarında mavi çizmeler var. Luna bir yaprağı kaldırıp kâğıt kayığı kurtarıyor. Sırılsıklam üç uğur böceği kayığa biniyor. Kâğıt liflerini, gölgeleri ve Luna’nın ayırt edici özelliklerini bütün planlarda koru. MP4 dosyasını ve düzenlenebilir kaynak kodunu teslim et.
+
+## Her karaktere bir ses seçin · v1.2.0
+
+**[108 sesi dinle](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [Mandarin Çincesi](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [Japonca](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [İngilizce](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [Çince anlatım](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+Sekiz saniyelik aynı sahnede diller arasında geçiş yapın. **Edit this dub** ile replikleri ve çevrilmiş altyazıları ayrı ayrı düzenleyin. Yalnızca ekranda konuşan karakterin ağzı hareket eder. İç ses, dış ses ve anlatım dudakları hareket ettirmez.
+
+Galeride Mandarin Çincesi için 100, Japonca için 5, İngilizce için 3 ses örneği bulunur. Çizim tarzını değiştirseniz de karakterlerin ses ayarları korunur. Projeyi dışa aktarıp yerel sentez, izinli kayıtlar veya 23 bulut bağlantısından birini kullanın. Bulut hizmetleri kimlik bilgileri gerektirir ve ücretli olabilir.
+
+[Dublaj kılavuzu](../../skills/animation-styles/references/voices.md) · [Ses API’leri](../../skills/animation-styles/references/speech-providers.md) · [Üç dilde karşılaştırmayı indir](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## Aynı sahneyi farklı tarzlarda karşılaştırın
 
@@ -80,6 +92,8 @@ Bu komutlar yerel çalışır. Çevrimiçi üretimde kimlik bilgileri ve açık�
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots

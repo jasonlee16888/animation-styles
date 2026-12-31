@@ -1,0 +1,36 @@
+<dialog id="voiceLab" aria-labelledby="voiceTitle">
+ <div class="dnav row"><div class="start"><span class="index">108</span><h2 id="voiceTitle" data-i="voiceTitle"></h2></div>
+ <div class="start"><button class="btn" id="watchDub" data-i="watchDub"></button><button class="mini" data-icon="x" id="voiceClose"></button></div></div>
+ <div id="voiceGrid">
+ <section class="vBrowse">
+ <div id="voiceTabs" class="switch" role="group">
+ <button data-locale="zh">中文 · 100</button><button data-locale="ja">日本語 · 5</button><button data-locale="en">English · 3</button></div>
+ <p id="voiceQuote"></p>
+ <div id="sampleList"></div>
+ <audio id="previewVoice" preload="none" controls></audio>
+ <p class="note" id="sampleStatus" role="status"></p>
+ </section>
+ <section class="voiceEdit">
+ <label><span data-i="target"></span><select id="voiceTarget"></select></label>
+ <label id="voiceNameRow"><span data-i="speakerName"></span><input id="voiceName" maxlength="64"></label>
+ <label><span data-i="vService"></span><select id="vProvider"></select></label>
+ <label><span data-i="vModel"></span><input list="modelList" id="vModel" maxlength="128"><datalist id="modelList"></datalist></label>
+ <div class="voicePair"><label><span data-i="vID"></span><input list="idList" id="vID" maxlength="192" autocomplete="off"><datalist id="idList"></datalist></label>
+ <label><span data-i="vLang"></span><input list="localeList" id="vLang" maxlength="22"><datalist id="localeList"><option>zh-CN</option><option>ja-JP</option><option>en-US</option><option>en-GB</option><option>ko-KR</option><option>fr-FR</option><option>de-DE</option><option>es-ES</option></datalist></label></div>
+ <div class="voiceTriplet">
+ <label><span data-i="vSpeed"></span><input type="number" min=".7" max="1.4" step=".01" id="vSpeed" value="1"></label>
+ <label><span data-i="vPitch"></span><input type="number" min="-6" max="6" step=".1" id="vPitch" value="0"></label>
+ <label><span data-i="vGain"></span><input type="number" min="-18" max="9" step=".1" id="vGain" value="0"></label>
+ </div>
+ <label id="vNotesBox"><span data-i="vNotes"></span><input id="vNotes" maxlength="300"></label>
+ <p class="note" id="vMode"></p>
+ <div id="vError" role="alert"></div>
+ <div class="row"><button class="mini" id="vClear" data-i="vClear"></button><button class="btn red" id="vApply" data-i="vApply"></button></div>
+ </section></div></dialog>
+<dialog id="dubCinema" aria-labelledby="dubTitle">
+ <div class="dnav row"><div class="start"><span class="index">B03</span><h2 id="dubTitle" data-i="dubTitle"></h2></div><button class="mini" id="dubClose" data-icon="x"></button></div>
+ <video id="dubScreen" preload="none" controls playsinline width="960" height="540"></video>
+ <div class="row dubFoot"><div class="switch" id="dubButtons" role="group"><button data-audio="zh">中文</button><button data-audio="ja">日本語</button><button data-audio="en">English</button><button data-audio="story" data-i="narrationVO"></button></div>
+ <div class="start"><button class="mini" id="dubLab" data-i="voiceTitle"></button><button id="dubEdit" class="btn dark" data-i="editDub"></button></div></div>
+ <p class="note" id="dubCredits"></p>
+</dialog>

@@ -8,6 +8,8 @@
 
 [**Ouvrir la galerie**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Voir les 100 styles](../../docs/catalog.md) · [Galerie hors ligne](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Installer le skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Télécharger en 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ Japonais · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Écouter 108 voix](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [Narration en mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ Lettre pour hier · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Au-dessus des nuages · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > Utilise animation-styles pour coder un film de 8 secondes en papier découpé H01. Luna est une chatte blanche à l’oreille gauche tachée de noir, avec des lunettes en laiton sur le front et des bottes bleues. Elle soulève une feuille et libère une barque en papier. Trois coccinelles trempées montent à bord. Garde le grain du papier, les ombres portées et les signes distinctifs de Luna dans chaque plan. Livre le MP4 et le code source modifiable.
+
+## Donner une voix à chaque personnage · v1.2.0
+
+**[Écouter 108 voix](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [Japonais](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Anglais](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [Narration en mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+Passez d’une langue à l’autre sur le même plan de huit secondes. Avec **Edit this dub**, modifiez les répliques et la traduction des sous-titres séparément. Seul le personnage qui parle à l’écran bouge les lèvres. La narration et les pensées restent en voix off.
+
+La galerie propose 100 voix en mandarin, 5 en japonais et 3 en anglais. Le choix reste associé au personnage quand le style change. Exportez le projet pour utiliser la synthèse locale, vos enregistrements ou l’un des 23 connecteurs en ligne. Ces services nécessitent des identifiants et peuvent être payants.
+
+[Guide du doublage](../../skills/animation-styles/references/voices.md) · [API vocales](../../skills/animation-styles/references/speech-providers.md) · [Télécharger les trois versions](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## Comparer les styles sur la même scène
 
@@ -80,6 +92,8 @@ Les commandes ci-dessous restent locales. La génération en ligne exige des ide
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots

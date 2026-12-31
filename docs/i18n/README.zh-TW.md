@@ -8,6 +8,8 @@
 
 [**線上選畫風**](https://jasonlee16888.github.io/animation-styles/) · [瀏覽 100 種畫風](../../docs/catalog.md) · [下載離線畫廊](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [安裝 Skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [下載 1080p 樣片](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ 日語對白 · 8 s](https://jasonlee16888.github.io/animation-styles/#dub-ja) · [試聽 108 種音色](https://jasonlee16888.github.io/animation-styles/#voices) · [純旁白](https://jasonlee16888.github.io/animation-styles/#dub-story)**
+
 </div>
 
 | [▶ 寄往昨天 · 72 s](https://jasonlee16888.github.io/animation-styles/#film) | [▶ 過雲橋 · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > 用百變動畫屋的 H01 層疊紙藝寫一部 8 秒動畫。白貓小滿的左耳尖有塊黑斑，額頭戴著銅框護目鏡，腳穿藍雨靴。她勾起枯葉，讓小紙船脫困，三隻濕透的瓢蟲趁機上船。全片保留紙張纖維、投影和角色特徵。交付 MP4 與可編輯的原始碼。
+
+## 讓角色開口說話 · v1.2.0
+
+**[試聽 108 種音色](https://jasonlee16888.github.io/animation-styles/#voices)** · [中文對白](https://jasonlee16888.github.io/animation-styles/#dub-zh) · [日語對白](https://jasonlee16888.github.io/animation-styles/#dub-ja) · [英語對白](https://jasonlee16888.github.io/animation-styles/#dub-en) · [純旁白](https://jasonlee16888.github.io/animation-styles/#dub-story)
+
+在同一時間點切換三種語言，或改聽中文旁白。載入分鏡後可改台詞、聲音與翻譯字幕。只有畫面中正在說話的角色會動嘴，畫外音、內心獨白與旁白都不會帶動嘴型。
+
+畫廊有 100 種中文、5 種日語與 3 種英語音色。角色換畫風也能保留聲音。可在本機合成、匯入錄音，或使用 23 個雲端介面。網頁提供試聽和匯出，雲端合成須設定金鑰，可能產生費用。
+
+[配音與嘴型指南](../../skills/animation-styles/references/voices.md) · [語音介面](../../skills/animation-styles/references/speech-providers.md) · [下載三語比較影片](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## 同一個動作，不同的畫法
 
@@ -80,6 +92,8 @@ Python 3.9 以上可離線預覽文字請求。要繪製畫面或逐鏡檢查，
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.zh.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.zh.json --provider kling-omni --out luna-shots

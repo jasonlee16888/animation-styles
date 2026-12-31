@@ -27,7 +27,7 @@ def frame_spans(data, fps):
     return spans
 
 
-def prepare(data,provider,out,fps=24,characters=None,reference=None):
+def prepare(data,provider,out,fps=24,characters=None,reference=None,native_audio=False):
     """Produce one redacted dry-run request per shot. No billing or connections."""
     directory=Path(out)
     if os.path.lexists(directory):
@@ -39,6 +39,7 @@ def prepare(data,provider,out,fps=24,characters=None,reference=None):
     layout=dict(style=takes[0]['style_id'],provider=provider,model=settings.model,
                 ratio=takes[0]['ratio'],fps=fps,frames=spans[-1][1],
                 edit_seconds=spans[-1][1]/fps,requested_seconds=0,shots=[])
+    layout['native_audio']=native_audio
     requests={}
     for n,(take,(start,end)) in enumerate(zip(takes,spans),1):
         original=take['duration']
@@ -47,7 +48,7 @@ def prepare(data,provider,out,fps=24,characters=None,reference=None):
             raise ValueError(f'Shot {n} is {original:g}s. Split the action into cuts of at most '
                              f'{max(durations)}s for {provider}, with handoff poses.')
         target=f'{n:03}'
-        take.update(edit_seconds=original,duration=length,provider=provider,
+        take.update(native_audio=native_audio,edit_seconds=original,duration=length,provider=provider,
                     character_images=len(characters or []),style_image=bool(reference))
         if length>original:
             tail=(f'在第 {original:g} 秒完成动作，末态保持至 {length} 秒，只保留自然余动。'
@@ -57,7 +58,7 @@ def prepare(data,provider,out,fps=24,characters=None,reference=None):
             brief=(f'{original:g} 秒完成动作，保持。' if take['language']=='zh' else f'Finish by {original:g}s then hold.')
             take['compact']=join(take['compact'],brief)
         try:
-            url,body=build(provider,take,characters=characters,reference=reference)
+            url,body=build(provider,take,characters=characters,reference=reference,native_audio=native_audio)
         except ValueError as e:
             raise ValueError(f'Shot {n}. {e}') from e
         requests[target+'.json']=take

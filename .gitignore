@@ -13,6 +13,11 @@ output/
 *.part
 *.local.*
 docs/clips/
+*.take
+*.pending
+voices.lock.json
+*.onnx
+*.bin
 *.dat
 *.wav
 *.srt.local

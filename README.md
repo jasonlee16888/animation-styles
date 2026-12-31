@@ -10,6 +10,8 @@
 
 [**Open the gallery**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Browse 100 styles](docs/catalog.md) · [Offline gallery](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Install the skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Download 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ Japanese · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Audition 108 voices](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [Narration](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ Yesterday’s Post · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Across the Clouds · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -29,6 +31,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > Use animation-styles to code an 8-second H01 paper animation. Luna, a white cat with a black tip on her left ear, brass goggles and blue boots, frees a paper boat. Three wet ladybugs climb aboard. Keep the paper fibers, cast shadows and character markings consistent. Deliver an MP4 and editable source.
+
+## Give each character a voice · v1.2.0
+
+**[Audition 108 voices](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [Japanese](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [English](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [Narration](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+Play the same eight seconds with Mandarin, Japanese or English dialogue, then try Mandarin narration. Use **Edit this dub** to change a line or cast a new voice. Only the visible speaker moves their mouth. A separate caption can translate the dialogue.
+
+The gallery includes 100 Mandarin, 5 Japanese and 3 English voice samples. Keep each character’s voice across all 100 styles. Render locally, use authorized recordings or choose one of 23 cloud adapters. The gallery previews audio and exports the plan. Cloud generation requires credentials and may incur charges.
+
+[Dubbing guide](skills/animation-styles/references/voices.md) · [Speech APIs](skills/animation-styles/references/speech-providers.md) · [Download the three dubs](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## Compare one scene in different styles
 
@@ -82,6 +94,8 @@ These commands do not submit a job. Live generation needs credentials and explic
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots

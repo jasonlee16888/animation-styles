@@ -8,6 +8,8 @@
 
 [**ギャラリーを開く**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [100種類の画風を見る](../../docs/catalog.md) · [オフライン画廊](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [スキルをインストール](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [1080p 版](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ 日本語 · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [108の声を試聴](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [中国語のナレーション](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ 昨日への手紙 · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ 雲の橋を越えて · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > animation-styles の H01 を使い、切り絵を重ねた8秒のアニメをコードで作ってください。白猫のルナは左耳の先だけが黒く、額に真鍮のゴーグル、足に青い長靴。ルナが落ち葉を持ち上げると紙の舟が動き出し、濡れたテントウムシが3匹乗り込みます。紙の繊維、影、ルナの特徴を最後まで統一し、MP4 と編集用のソースを納品してください。
+
+## キャラクターごとに声を設定 · v1.2.0
+
+**[108の声を試聴](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [中国語](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [日本語](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [英語](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [中国語のナレーション](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+8秒間の同じ場面で音声を切り替えられます。日本語版は中国語字幕付きです。「Edit this dub」で台詞と翻訳字幕を別々に編集できます。口が動くのは画面内で話しているキャラクターだけです。心の声やナレーションでは口を動かしません。
+
+中国語100種、日本語5種、英語3種の声を試聴できます。画風を変えても役ごとの声の設定は残ります。ローカル音声合成、録音済みの台詞、23のクラウドAPIに対応。ブラウザーで試聴し、設定を書き出します。クラウドでの生成には認証情報が必要で、料金が発生する場合があります。
+
+[吹き替えと口の動き](../../skills/animation-styles/references/voices.md) · [音声合成API](../../skills/animation-styles/references/speech-providers.md) · [3言語の比較動画](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## 同じ動きを違う画風で比べる
 
@@ -80,6 +92,8 @@ Python 3.9 以降でテキストのリクエストをオフラインで確認で
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots

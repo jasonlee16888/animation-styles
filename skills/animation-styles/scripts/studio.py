@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Anime Studio · 百变动画屋 — direct a film, draft bespoke code, render locally or call a video service."""
 import argparse
+import dubbing
 import json
 import os
 from pathlib import Path
@@ -41,7 +42,15 @@ def language(text,requested):
 
 def attach_cast(data,args):
     card=getattr(args,'card_entries',None)
-    if card:data=dict(data,characters=cast_text(card))
+    if card:
+        cast=cast_text(card)
+        roster=dubbing.voices(data,card)
+        missing=set(roster)-{e.get('name') for e in cast}-{'@narrator'}
+        if missing:
+            raise ValueError('The card would remove speaking characters. Match the film cast first.')
+        for member in cast:
+            if member.get('name') in roster: member['voice']=roster[member['name']]
+        data=dict(data,characters=cast)
     return data
 
 
@@ -102,7 +111,7 @@ def do_video(args):
         if any([args.first,args.reference,args.style_ref,args.style,args.scene,args.film,args.shot,args.index,args.cast,args.character]):
             raise ValueError('Resume only needs --provider, --resume and --out')
         if not args.out: raise ValueError("Choose --out FILE.mp4")
-        print(generate(args.provider,args.out,task=args.resume,timeout=args.timeout))
+        print(generate(args.provider,args.out,task=args.resume,timeout=args.timeout,native_audio=args.native_audio))
         return
     shot=choose_shot(args)
     key=args.provider
@@ -124,11 +133,11 @@ def do_video(args):
             ref=reference(one(shot['style_id']),Path(tmp)/'reference.png',args.style_ref=='proof')
         if args.submit:
             if not args.out: raise ValueError('Choose --out FILE.mp4')
-            print(generate(key,args.out,shot=shot,first=args.first,reference=ref,characters=cast,timeout=args.timeout))
+            print(generate(key,args.out,shot=shot,first=args.first,reference=ref,characters=cast,timeout=args.timeout,native_audio=args.native_audio))
         else:
             if args.out and args.out.suffix.lower()!='.json':
                 raise ValueError("Offline preview saves .json only. Paid generation requires --submit and a new .mp4 file.")
-            url,body=build(key,shot,first=args.first,reference=ref,characters=cast)
+            url,body=build(key,shot,first=args.first,reference=ref,characters=cast,native_audio=args.native_audio)
             dump({'preview':True,'provider':key,'key_variable':ROUTES[key].key,'url':url,'body':body},args.out)
 
 
@@ -187,6 +196,7 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='command',required=True)
     def add(name,help_text):
         return sub.add_parser(name,help=help_text,allow_abbrev=False)
+    dubbing.parser(add)
     p=add('doctor','Check local assets and render dependencies offline')
     p.add_argument('--json',action='store_true')
     p=add('providers','List video and writing providers. Offline.')
@@ -198,6 +208,7 @@ def main(argv=None):
     p=add('cast','Create a reusable local cast card with optional still pictures')
     p.add_argument('--name',action='append',required=True)
     p.add_argument('--traits',action='append',default=[])
+    p.add_argument('--voice',action='append',default=[],help='Optional PROVIDER:VOICE_ID per name, in order')
     p.add_argument('--image',action='append',default=[])
     p.add_argument('--out',type=Path,required=True)
     p=add('brief','Create detailed prompts for agents, video, custom Python, or vector storyboards')
@@ -216,6 +227,7 @@ def main(argv=None):
     p.add_argument('--index',type=int)
     p.add_argument('--timeout',type=int,default=1200)
     card_options(p)
+    p.add_argument('--native-audio',action='store_true',help='Opt in to provider audio and share spoken text on supported video routes')
     image=p.add_mutually_exclusive_group()
     image.add_argument('--first',help='First-frame PNG, JPEG or HTTPS URL for a compatible provider')
     image.add_argument('--reference',help='Appearance-reference image from this project')
@@ -236,6 +248,7 @@ def main(argv=None):
     p=add('prepare','Plan a full edit for one provider, padding fractional shot lengths. Offline.')
     p.add_argument('--film',type=Path,required=True)
     card_options(p)
+    p.add_argument('--native-audio',action='store_true',help='Opt in to provider audio and share spoken text on supported video routes')
     opts=p.add_mutually_exclusive_group()
     opts.add_argument('--reference',help='Your style guide PNG/JPEG or HTTPS URL')
     opts.add_argument('--style-ref',choices=('art','proof'))
@@ -247,9 +260,12 @@ def main(argv=None):
     p.add_argument('--film',type=Path,help='Conform each clip to the cut points and aspect of this director JSON')
     p.add_argument('--ratio',default='16:9')
     resolution(p)
-    p.add_argument('--audio',type=Path)
+    sound=p.add_mutually_exclusive_group()
+    sound.add_argument('--audio',type=Path)
+    sound.add_argument('--keep-audio',action='store_true',help='Keep sound from each input clip')
     p.add_argument('--srt',type=Path)
     p.add_argument('--burn',action='store_true')
+    p.add_argument('--subtitle-font',help='Font family for --burn')
     p.add_argument('--out',type=Path,required=True)
     p=add('captions','Write a UTF-8 SRT from caption or narration fields in film JSON')
     p.add_argument('film',type=Path)
@@ -266,22 +282,25 @@ def main(argv=None):
     p.add_argument('video',type=Path)
     args=parser.parse_args(argv)
     args.card_entries=read_card(args.cast) if getattr(args,'cast',None) else []
-    if args.command=='doctor':
+    if args.command in ('dub','voices'):
+        dubbing.cli(args,read_json,dump)
+    elif args.command=='doctor':
         from check_setup import report,summary
         info=report()
         if args.json: dump(info)
         else: print('\n'.join(summary(info)))
     elif args.command=='cast':
-        print(save_card(args.name,args.traits,args.image,args.out))
+        print(save_card(args.name,args.traits,args.image,args.out,args.voice))
     elif args.command=='providers':
         if args.json:
-            dump({'video':{k:s.public() for k,s in ROUTES.items()},'writers':{k:v[0] for k,v in WRITERS.items()}})
+            dump({'video':{k:s.public() for k,s in ROUTES.items()},'writers':{k:v[0] for k,v in WRITERS.items()},'speech':{k:r.public() for k,r in dubbing.ROUTES.items()}})
         else:
             for k,s in ROUTES.items():
                 d=s.durations
                 times=f'{d[0]}–{d[-1]}' if len(d)>4 else ','.join(map(str,d))
                 print(f"{k:20} {s.name:28} {times+'s':10} {s.media or 'text':6} {s.key}")
             print('Writing models  '+', '.join(WRITERS))
+            print('Speech routes   '+', '.join(dubbing.ROUTES))
     elif args.command=='reference':
         print(reference(one(args.style),args.out,args.proof))
     elif args.command=='brief':
@@ -315,12 +334,12 @@ def main(argv=None):
             ref=args.reference
             if args.style_ref:
                 ref=reference(one(data['style']),Path(tmp)/'reference.png',args.style_ref=='proof')
-            plan=prepare(data,args.provider,args.out,args.fps,images,ref)
+            plan=prepare(data,args.provider,args.out,args.fps,images,ref,native_audio=args.native_audio)
         print(f"Offline plan · {len(plan['shots'])} shots · {plan['edit_seconds']:g}s edit · "
               f"{plan['requested_seconds']}s to request · {args.out/'timeline.json'}")
     elif args.command=='assemble':
         from movie import assemble
-        print(assemble(args.clips,args.out,audio=args.audio,srt=args.srt,burn=args.burn,width=args.width,ratio=args.ratio,fps=args.fps,film_data=read_json(args.film) if args.film else None))
+        print(assemble(args.clips,args.out,audio=args.audio,keep_audio=args.keep_audio,subtitle_font=args.subtitle_font,srt=args.srt,burn=args.burn,width=args.width,ratio=args.ratio,fps=args.fps,film_data=read_json(args.film) if args.film else None))
     elif args.command=='review':
         from review import review
         print(review(args.video,read_json(args.film),args.out))

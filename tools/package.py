@@ -17,7 +17,7 @@ def bundle(out,sources):
             if source.is_symlink() or not source.is_file():raise ValueError(source.name)
             entry=ZipInfo(name)
             entry.external_attr=(0o100644 << 16)
-            entry.compress_type=ZIP_STORED if source.suffix in ('.png','.jpg','.mp4','.flac') else ZIP_DEFLATED
+            entry.compress_type=ZIP_STORED if source.suffix in ('.png','.jpg','.mp4','.mp3','.flac') else ZIP_DEFLATED
             dest.writestr(entry,source.read_bytes())
     with ZipFile(out) as archive:
         if archive.testzip() is not None:raise ValueError('Release archive validation failed')

@@ -96,8 +96,9 @@ def captions(data,path):
     with Path(path).open('x',encoding='utf-8') as f: f.write(''.join(rows).rstrip()+'\n')
 
 
-def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',fps=24,film_data=None):
+def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',fps=24,film_data=None,keep_audio=False,subtitle_font=None):
     """Normalize dimensions and timebases together. A new soundtrack replaces all original sound."""
+    if keep_audio and audio: raise ValueError('Choose --audio or --keep-audio')
     path=new_path(out)
     if not 1<=len(clips)<=120 or not 1<=fps<=120: raise ValueError("Use 1 to 120 clips and 1 to 120 fps")
     spans=None
@@ -108,6 +109,7 @@ def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',f
         if len(clips)!=len(rows): raise ValueError("Pass one clip per shot, in story order")
         ratio=rows[0]['ratio']
         spans=frame_spans(film_data,fps)
+    if subtitle_font and not burn: raise ValueError('Use --subtitle-font with --burn')
     if burn and not srt: raise ValueError("Use --srt with --burn")
     w,h=dimensions(width,ratio)
     cmd=ffmpeg()
@@ -128,9 +130,18 @@ def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',f
         else:
             total+=length
         cmd.extend(['-protocol_whitelist','file,pipe','-i',str(Path(clip).absolute())])
-        filters.append(f'[{j}:v:0]setpts=PTS-STARTPTS,scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps}{conform},format=yuv420p,setpts=N/({fps}*TB)[v{j}]')
+        filters.append(f'[{j}:v:0]setpts=PTS-STARTPTS,scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps}{conform},format=yuv420p,settb=1/{fps},setpts=N[v{j}]')
+        if keep_audio:
+            if not any(s['codec_type']=='audio' for s in info['streams']):
+                raise ValueError(f'Clip {j+1} has no audio stream')
+            samples=(round(spans[j][1]*48000/fps)-round(spans[j][0]*48000/fps)
+                     if spans else round(round(length*fps)*48000/fps))
+            filters.append(f'[{j}:a:0]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,'
+                           f'apad,atrim=end_sample={samples},asetpts=N/SR/TB[a{j}]')
     n=len(clips)
-    filters.append(''.join(f'[v{j}]' for j in range(n))+f'concat=n={n}:v=1:a=0[film]')
+    filters.append(''.join(f'[v{j}]' for j in range(n))+f'concat=n={n}:v=1:a=0,settb=1/{fps},setpts=N[film]')
+    if keep_audio:
+        filters.append(''.join(f'[a{j}]' for j in range(n))+f'concat=n={n}:v=0:a=1[native]')
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         target=Path(tmp)/'output.mp4'
         streams=['-map','[film]']
@@ -141,6 +152,7 @@ def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',f
                 raise ValueError("Narration is longer than the video. Adjust shot lengths first.")
             cmd.extend(['-protocol_whitelist','file,pipe','-i',str(Path(audio).absolute())])
             streams.extend(['-map',f'{n}:a:0','-c:a','aac','-b:a','192k','-af',f'apad,atrim=end={total:.8f}'])
+        elif keep_audio: streams.extend(['-map','[native]','-c:a','aac','-b:a','192k'])
         else: streams.append('-an')
         if srt:
             if Path(srt).suffix.lower()!='.srt': raise ValueError("Expected a UTF-8 SRT file")
@@ -148,14 +160,13 @@ def assemble(clips,out,*,audio=None,srt=None,burn=False,width=960,ratio='16:9',f
             if '-->' not in raw: raise ValueError("Invalid SRT")
             (Path(tmp)/'text.srt').write_text(raw,encoding='utf-8')
             if burn:
-                enc=subprocess.check_output(['ffmpeg','-hide_banner','-filters'],stderr=subprocess.STDOUT,text=True)
-                if ' subtitles ' not in enc: raise ValueError('Burned captions need FFmpeg with libass. Use soft subtitles or a build with libass.')
-                filters.append("[film]subtitles=text.srt:force_style='FontSize=20,Outline=1,MarginV=22'[subbed]")
+                from subtitle_fonts import font_for, subtitle_filter
+                filters.append('[film]'+subtitle_filter('text.srt',font_for(raw,subtitle_font))+'[subbed]')
                 streams[1]='[subbed]'
             else:
                 cmd.extend(['-f','srt','-i','text.srt'])
                 streams.extend(['-map',f'{n+int(bool(audio))}:s:0','-c:s','mov_text','-disposition:s:0','default'])
-        cmd+=['-filter_complex',';'.join(filters),*streams,'-c:v','libx264','-crf','17',
+        cmd+=['-filter_complex',';'.join(filters),*streams,'-r',str(fps),'-c:v','libx264','-crf','17',
               '-pix_fmt','yuv420p','-movflags','+faststart',str(target)]
         subprocess.run(cmd,check=True,cwd=tmp)
         os.link(target,path)

@@ -211,9 +211,39 @@ def image_refs(key,shot,first,reference,characters,live):
     return '\n'.join(notes),assets
 
 
-def build(key,shot,*,first=None,reference=None,characters=None,live=False):
+NATIVE_AUDIO=frozenset(('happywan','happywan-prime','seedance','seedance-2.5','minimax','minimax-fast'))
+
+
+def _native(shot):
+    from dubbing import line_specs
+    zh=shot.get('language')=='zh'
+    lines=list(line_specs(dict(seconds=shot.get('edit_seconds',shot['duration']),dialogue=shot.get('dialogue',[]))))
+    cue=('同期环境音和动作音效，无配乐。' if zh else 'Generate diegetic ambience and action sounds. No music.')
+    if lines:
+        cue+=('仅按以下时间说出原文，不朗读人名和时间。' if zh
+              else 'Speak only the given text in its original language. Do not read speaker labels or timestamps.')
+        for row in lines:
+            label={'onscreen':'画内对白','offscreen':'画外对白','thought':'内心独白','narration':'旁白'}[row['kind']] if zh else row['kind']
+            cue+=f"\n{row['start']:g}–{row['end']:g}s  {label}  {row['speaker']}  «{row['text']}»"
+    else:
+        cue+=('不说话。' if zh else 'No speech.')
+    result=dict(shot)
+    for field,silent in [('prompt','静音，不生成音乐。' if zh else 'Silent video without music.'),
+                         ('compact','全片同画风，静音。' if zh else 'Same style. Silent.')]:
+        text=shot.get(field)
+        if not text: continue
+        before,sep,after=text.rpartition('\n'+silent)
+        result[field]=(before+after if sep else text)+'\n'+cue
+    return result
+
+
+def build(key,shot,*,first=None,reference=None,characters=None,live=False,native_audio=False):
     """Return POST URL and body. The default redacts every media value and never connects."""
     if key not in ROUTES: raise ValueError("Unknown video provider")
+    if native_audio and key not in NATIVE_AUDIO:
+        raise ValueError('Native audio is not configured for this route. Dub the final edit separately.')
+    if 'native_audio' in shot and shot['native_audio'] is not native_audio:
+        raise ValueError('Match the prepared --native-audio setting. Rebuild the plan to switch modes.')
     characters=characters or []
     route=ROUTES[key]
     durations=required_seconds(key,bool(characters),bool(reference))
@@ -225,6 +255,7 @@ def build(key,shot,*,first=None,reference=None,characters=None,live=False):
     duration=int(duration)
     ratio=shot.get('ratio')
     if ratio not in route.ratios: raise ValueError(f"{key} supports "+', '.join(route.ratios))
+    if native_audio: shot=_native(shot)
     prompt=shot.get('prompt','')
     avoid=shot.get('avoid',shot.get('avoid_zh',''))
     if not isinstance(prompt,str) or not prompt.strip(): raise ValueError('Missing video prompt')
@@ -243,7 +274,7 @@ def build(key,shot,*,first=None,reference=None,characters=None,live=False):
         params={'duration':duration,'ratio':ratio,'resolution':'720P'}
         if images: inputs['media']=[{'type':role,'url':photo} for photo in images]
         if key.startswith('happywan'):
-            params.update(reference_task_type='reference' if (reference or characters) else 'auto',audio=False)
+            params.update(reference_task_type='reference' if (reference or characters) else 'auto',audio=native_audio)
             if first: params['ratio']='adaptive'
         elif key.startswith('kling'):
             params={'duration':duration,'mode':'std'}
@@ -275,7 +306,7 @@ def build(key,shot,*,first=None,reference=None,characters=None,live=False):
         content=[{'type':'text','text':prompt}]
         for photo in images: content.append({'type':'image_url','image_url':{'url':photo},'role':role})
         payload={'model':model,'content':content,'ratio':ratio,'duration':duration,
-                 'resolution':'768P' if key.startswith('minimax') else '720p','generate_audio':False}
+                 'resolution':'768P' if key.startswith('minimax') else '720p','generate_audio':native_audio}
     elif key.startswith('vidu'):
         payload=dict(model=model,prompt=prompt,duration=duration,aspect_ratio=ratio,resolution='720p',audio=False)
         if images:

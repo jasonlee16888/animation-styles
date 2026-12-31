@@ -28,6 +28,9 @@ def texture(w,h,finish,seed):
 class Stage:
     def __init__(self,style,width=960,height=540,logical=(960,540)):
         self.style=style
+        self.speaking={}
+        self.visemes={}
+        self.voiced=False
         self.cfg=style['render']
         self.ink,self.dark,self.base,self.light,self.accent=[ImageColor.getrgb(s) for s in style["palette"]]
         self.mode=self.cfg['finish']

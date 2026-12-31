@@ -456,7 +456,35 @@ def lens(g,x,y,s,angle,t):
     p.oval(-24,17,2.4,2.3,'ink')
 
 
-def face(g,t,turn):
+def speak(g,value,shape,scale=1):
+    """A held consonant, smile, open vowel, pursed O or small rounded opening."""
+    if value<.05 or shape=='closed':return
+    half,drop={
+        'teeth':(15,6),'wide':(18,13),'open':(15.5,26),
+        'round':(10.2,23),'small':(8.6,13)
+    }.get(shape,(14,19))
+    half*=scale
+    drop*=scale
+    a=g.at(0,0)
+    w=half*(.78+.22*value)
+    h=drop*(.32+.68*value)
+    if shape in ('round','small'):
+        a.oval(0,h*.45,w*.88,h*.54,'ink',1.3)
+        if value>.22:a.oval(.2,h*.68,w*.47,max(.8,h*.155),'coral')
+    else:
+        a.p(path((-w,0),(-w*.36,-2,w*.48,-1,w,0),
+                 (w*.75,h*1.11,-w*.64,h*1.35,-w,0)),'ink',1.8)
+        if shape=='teeth':
+            a.p(path((-w*.77,.35),(-w*.35,-.8,w*.38,-.5,w*.77,.3),
+                     (w*.44,h*.72,-w*.48,h*.75,-w*.77,.35)),'pale')
+        if h>7:
+            a.p(path((-w*.54,h*.52),(-w*.2,h*.29,w*.46,h*.35,w*.54,h*.55),
+                     (w*.33,h,-w*.29,h*.97,-w*.54,h*.52)),'coral')
+        if h>11 and shape=='open':
+            a.p([(-w*.78,.3),(-w*.48,.3),(-w*.61,4)],'pale')
+
+
+def face(g,t,turn,talk=0,shape='open'):
     # The left ear of the performer stays on screen right throughout the cut.
     flick=sin(16*t)*exp(-4*max(t-1.84,0))*ease(t,1.76,1.94)
     ear(g,-69,-48,-.47+.06*sin(6*t),False)
@@ -485,6 +513,7 @@ def face(g,t,turn):
     b.oval(17,41,19,11,'pale')
     b.p(path((8,30),(8,24,26,24,26,30),(22,36,18,39,15,37)), 'red',1.6)
     b.oval(14,29,2,1.1,'pale')
+    speak(b.at(17,41,1,-.032),talk,shape)
     b.line(path((17,36),(14,46,7,45,4,40)),'ink',2.4)
     b.line(path((17,36),(22,45,28,43,29,39)),'ink',2.2)
     for i in range(3):
@@ -533,7 +562,8 @@ def paw(g,x,y,roll,curl):
         b.line([(v-i*4-3,11+i*4-5*curl),(v-i*4,12+i*4-5*curl)],'shade',2)
 
 
-def luna(g,t):
+def luna(g,t,talk=0,shape='open',wave=None):
+    if wave is not None:t=1.68
     tick=floor(t*(8 if g.pixel or g.paper else 12))/(8 if g.pixel or g.paper else 12)
     reach=ease(tick,1.82,2.9)
     up=ease(tick,3.08,4.24)
@@ -557,8 +587,9 @@ def luna(g,t):
         limb(g,(lx,y+11),((fx+lx)*.5+9,y+36),(fx,fy-26),34,'fur')
         boot(g,fx,fy,-.26*sin(tau*f))
     # The far paw balances the reaching arm.
-    limb(p,(39,-37),(69,3),(75,24),31,'fur')
-    paw(p,75,23,.6,1)
+    if wave is None:
+        limb(p,(39,-37),(69,3),(75,24),31,'fur')
+        paw(p,75,23,.6,1)
     p.p(path((-41,-61),(21,-75,54,-50,60,-21),(67,25,54,48,22,51),
              (-14,59,-64,50,-62,17),(-59,-30,-48,-44,-41,-61)),'shade',3,5)
     p.oval(-1,2,51,46,'fur')
@@ -574,8 +605,19 @@ def luna(g,t):
     p.oval(23,-23,10,9,'gold',1)
     p.p(star(23,-23,6),'leaf')
     roll=-.05+.12*ease(tick,.28,1.63)+.14*reach-.06*up+.035*sin(7*tick)
-    head=g.at(x+11+24*reach,y-119+10*reach,1.04,roll)
-    face(head,tick,.72+reach*.12)
+    head=g.at(x+11+24*reach,y-119+10*reach-talk*2,1.04,roll+.016*talk)
+    if wave is not None:
+        head=g.at(x+11,y-119+6*sin(wave*4.5)-talk*2,1.07,.1+.09*sin(wave*5.3))
+    face(head,tick,.72+reach*.12,talk,shape)
+    if wave is not None:
+        a=.56*sin(wave*8.3)
+        elbow=(x+85,y-3)
+        palm=(elbow[0]+31*cos(a)+24*sin(a),elbow[1]-48*cos(a)+5*sin(a))
+        limb(g,(x-32,y-25),(x-68,y+7),(x-39,y+30),30,'fur')
+        paw(g,x-39,y+30,.8,1)
+        limb(g,(x+36,y-25),elbow,palm,30,'fur')
+        paw(g,*palm,-1.24+a,0)
+        return
     px,py=grip(t)
     start=(x-40,y-31)
     elbow=(x-28+81*reach,y+17+21*reach-49*up)
@@ -616,7 +658,7 @@ def leaf(g,t):
                 g.line(arc(531+j*45,424,51*z,6*z,.2,5.8),'rim',1.2)
 
 
-def boat(g,x,y,s,tilt,riders,phase):
+def boat(g,x,y,s,tilt,riders,phase,voiced=False):
     boat_reflection(g,x,y,s,tilt,phase)
     for j in (0,1,2):
         width=s*(94+15*j+8*sin(phase*4+j*.7))
@@ -627,7 +669,8 @@ def boat(g,x,y,s,tilt,riders,phase):
     b.p([(14,-104),(60,-42),(28,-28)],'gold',1)
     b.p([(-106,-57),(-23,-50),(-71,-19)],'coral',1)
     for rx,ry,k,j in riders:
-        lady(b,rx,ry,k,j,phase)
+        if voiced:dot(b,rx,ry+10,.37,j,phase)
+        else:lady(b,rx,ry,k,j,phase)
     b.p([(-110,-62),(0,-36),(109,-70),(62,-3),(-69,0)],'inner',2.3,5)
     b.p([(-110,-62),(0,-36),(-67,-3)],'gold',1.3)
     b.p([(0,-36),(109,-70),(62,-3)],'pale',1.2)
@@ -665,11 +708,74 @@ def lady(g,x,y,s,j,t):
         a.oval(11+6*k,-16,1.3,1.7,'ink')
 
 
+def dot(g,x,y,scale,j,t,talk=0,shape='closed'):
+    """Ladybug speaking toward screen left. Separate shell, hands, jaw and antennae."""
+    tt=t-j*.15
+    cheer=ease(tt,3.79,4.24)
+    lean=-.08+.047*sin(8*tt)+.09*cheer
+    bob=1.7*cos(8.4*tt)
+    a=g.at(x,y,scale)
+    for k in (-1,1):
+        x0=k*20
+        a.line([(x0*.8,-24),(x0+3,-10),(x0-2,-3)],'ink',5)
+        a.oval(x0-6,-3,10,4,'ink')
+    b=a.at(0,-35+bob,1,lean)
+    # Three markings identify the lead insect even at wide scale.
+    b.oval(19,-2,39,34,'red',3,3)
+    b.p(path((-1,-27),(19,-45,57,-23,57,0),(48,-22,20,-22,-1,-12)),'coral')
+    for px,py,r in [(21,-21,7.2),(44,-3,8),(28,15,6.6)][:3-j]:
+        b.oval(px,py,r,r-.2,'ink')
+    b.line(path((15,-33),(30,-30,42,-18,47,-13)),'inner',2.4)
+    b.oval(-10,3,29,28,'ink')
+    b.oval(-13,11,22,15,'gold',1.7)
+    b.line([(-30,13),(6,14)],'brass',3)
+    # Hand beats react to the call, then settle on the gunwale.
+    for side in (-1,1):
+        shoulder=(-10+side*15,4)
+        raised=(t<1.44 or 4.02<t<5.16)
+        vy=(-52+9*sin(tt*18+side)) if raised else -4+5*sin(tt*9+side)
+        tip=(-12+side*(49 if raised else 36),vy)
+        b.line([shoulder,(-14+side*35,vy*.38+9),tip],'ink',5)
+        b.oval(*tip,7.6,8.3,'pale',1.8,1)
+        b.oval(tip[0]-3*side,tip[1]+3,4.4,3.9,'fur',.8)
+    h=b.at(-12,-23-talk*1.8,1,-.055+.055*sin(7*tt))
+    for side in (-1,1):
+        end=(side*(25+5*sin(10*tt+side)),-58+3*cos(11*tt+side))
+        h.line(path((side*12,-28),(side*16,-48,side*18,-59,*end)),'ink',2.9)
+        h.oval(*end,4.5,5,'gold',1.6)
+    h.oval(0,0,40,36,'ink',2.2,3)
+    h.oval(-3,4,34,28,'pale')
+    h.p(path((-15,-20),(-5,-15,1,-14,8,-22),(3,-10,-4,-11,-15,-20)),'ink')
+    blink=max(0,1-abs((tt-1.56)%3.31-1.68)*9)
+    for side in (-1,1):
+        xx=-6+side*14
+        h.oval(xx,2,7.3,max(1.2,10.6*(1-blink)),'ink')
+        if blink<.5:
+            h.oval(xx-2,-1,2.6,3.4,'rim')
+            h.oval(xx+3,6,1.2,1.3,'foam')
+        h.line([(xx-6,-11-side*3*(1-cheer)),(xx+5,-11+side*3*(1-cheer))],'ink',1.9)
+        h.oval(-4+side*25,12,5,2.8,'inner')
+    if talk>.05:speak(h.at(-6,12),talk,shape,.67)
+    else:h.line(path((-14,15),(-10,17+6*cheer,-4,18+6*cheer,2,14)),'ink',2.3)
+    if tt<1.3:
+        h.oval(17,12+10*((tt*2.5)%1),3.2,4.4,'foam',1)
+
+
+def voice_pose(stage,names):
+    for key in names:
+        if key in stage.speaking:
+            return stage.speaking[key],stage.visemes.get(key,'open')
+    return 0,'closed'
+
+
 def draw(stage,t):
     sid=stage.style['id']
     if sid not in SWATCH:
         raise ValueError('The Luna example has three sets: H01, B03 and H08')
     w,h=stage.size
+    voiced=getattr(stage,'voiced',False)
+    cat=voice_pose(stage,('小满','ルナ','Luna'))
+    bug=voice_pose(stage,('点点','テン','Dot'))
     tick=floor(t*(12 if sid=='B03' else 8))/(12 if sid=='B03' else 8)
     if sid=='H08':t=tick
     # Only the procedurally drawn horizon is cached. All actors are rebuilt from their poses.
@@ -682,7 +788,12 @@ def draw(stage,t):
     skytraffic(g,t)
     if t<5.5:
         # A cut brings the viewer close enough to read the paw/leaf contact.
-        if t>=2.5:
+        if voiced and t>=2.5:
+            # Keep the muzzle and the leaf in frame together, then follow the boat.
+            u=ease(t,3.69,5.26)
+            cam=g.at(455,247,1.33+.21*u).at(-476-154*u,-266-38*u)
+            water(cam,t)
+        elif t>=2.5:
             u=ease(t,3.74,5.5)
             # Centre the close-up on the contact, then follow the bow.
             cam=g.at(480,268,2.33-.26*u,.025*sin(t*4) if g.space else 0)
@@ -703,7 +814,7 @@ def draw(stage,t):
         stage.im.level=119
         leaf(cam,t)
         stage.im.level=172
-        luna(cam,t)
+        luna(cam,t,*cat)
         if t<2.5:
             splash(cam,372,390,t-.53)
             splash(cam,317,391,t-1.2)
@@ -711,6 +822,18 @@ def draw(stage,t):
             bloom(cam,99,392,1.06,.19)
             bloom(cam,139,411,.74,-.3)
             branch(cam,957,579,.21+.026*sin(t*2.6),1.22,'dark')
+        if voiced:
+            stage.im.level=188
+            sx=813-39*ease(t,0,2.5) if t<2.5 else 825-28*ease(t,4.57,5.5)
+            dy=34*sin(pi*ease(t,4.13,4.64)) if 4.13<t<4.64 else 0
+            stone(g,sx-82,363,314,146)
+            bloom(g,sx+103,364,1.24,.42)
+            dot(g,sx,391-dy,1.43 if t<2.5 else 1.53,0,t,*bug)
+            if t>4:
+                for j in range(3):
+                    a=(t-4.03-.08*j)
+                    if 0<a<1:
+                        g.glint(sx-79-j*18,282-50*a-j*12,8*sin(a*pi),'gold')
     else:
         tt=t-5.5
         water(g,t)
@@ -718,6 +841,9 @@ def draw(stage,t):
         y=403+3*sin(7*t)
         riders=[]
         stage.im.level=70
+        if voiced:
+            stone(g,-80,344,337,126)
+            luna(g.at(-171,22,.89),t,*cat,wave=tt)
         for j in range(3):
             a=.58+j*.37
             u=min(1,max(0,(tt-a)/.33))
@@ -727,22 +853,25 @@ def draw(stage,t):
                 sx=277-38*j
                 fx=sx+(x+dx*1.26-sx)*u
                 fy=(396-3*j)*(1-u)+(y-55)*u-114*sin(pi*u)
-                lady(g,fx,fy,1.37,j,t)
+                if voiced:dot(g,fx,fy,.48,j,t)
+                else:lady(g,fx,fy,1.37,j,t)
             else:
                 v=tt-a-.33
                 y+=2.7+6*sin(16*v)*exp(-5*v)
                 riders.append((dx,-42-8*abs(dx)/44+1.1*cos(v*7),1.09,j))
-        boat(g,x,y,1.27,.044*sin(tt*7),riders,t)
+        boat(g,x,y,1.27,.044*sin(tt*7),riders,t,voiced)
         stage.im.level=131
-        stone(g,-70,387,328,102)
+        stone(g,-70,399 if voiced else 387,328,102)
         stone(g,178,399,130,56)
         for j in range(3):
             a=.58+j*.37
             if tt<a:
                 sx=259-38*j+18*ease(tt,.2,a)
-                lady(g,sx,396-3*j,1.37,j,t)
-        branch(g,38,558,-.2,1.33,'dark')
-        bloom(g,123,384,1.2,-.13)
+                if voiced:dot(g,sx,396-3*j,.48,j,t)
+                else:lady(g,sx,396-3*j,1.37,j,t)
+        if not voiced:branch(g,38,558,-.2,1.33,'dark')
+        else:branch(g,-26,551,-.19,.73,'dark')
+        if not voiced:bloom(g,123,384,1.2,-.13)
         bloom(g,68,358,.84,.2)
         branch(g,946,548,.27,1.1,'dark')
     if g.paper:relief(stage.im,heights,w/960)
@@ -776,7 +905,7 @@ def papergrain(size):
     y,x=rng.standard_normal((2,h,w),dtype=np.float32)
     fibers=np.roll(x,1,axis=1)+np.roll(x,2,axis=0)+np.roll(x,(-1,1),axis=(0,1))+np.roll(x,(2,-1),axis=(0,1))
     base=(128+y*2.5+x*2.8+fibers*2.4).clip(0,255).astype('uint8')
-    im=Image.fromarray(base,'L')
+    im=Image.fromarray(base)
     r=Random(33)
     pen=ImageDraw.Draw(im)
     for _ in range(w*4):

@@ -49,11 +49,13 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 #cinema video{max-height:calc(94dvh - 210px)}
 @media(max-width:720px){#reels{padding:10px;gap:6px}#reels .switch{width:100%}#reels button{height:33px;flex:1;font-size:12px;padding-inline:4px}#reels [data-look]{white-space:normal;line-height:1.18}
 #cinema video{max-height:calc(94dvh - 245px);min-height:155px}#cinema .row:last-child .operations button{font-size:13px}}
+/*VOICES.css*/
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" fill="#bd3f28" rx="10"/><path d="M7 17 20 7l13 10v15H7Z" fill="#fff9e8"/><path d="m17 16 10 6.5L17 29Z" fill="#bd3f28"/></symbol>
 <symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.4 15.5 12 10 15.6Z" fill="currentColor" stroke-width="1"/></symbol>
 <symbol id="fav" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/></symbol>
 <symbol id="squares" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
@@ -69,7 +71,7 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <nav class="nav">
 <a class="brand" href="#top"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><span data-i="brand">百变动画屋</span></a>
 <div class="start">
-<button class="mini" id="watch"></button>
+<button class="mini" id="watch"></button><button class="mini" id="voiceNav"></button>
 <button id="saved" class="bookmark mini" aria-pressed="false"></button>
 <a class="mini" id="repoLink" href="https://github.com/jasonlee16888/animation-styles" rel="noopener noreferrer" target="_blank" aria-label="GitHub"></a>
 <button class="lang btn" id="lang">EN</button>
@@ -81,10 +83,11 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <div class="tip" id="info" hidden><b>01 — 100</b><span data-i="tip"></span></div>
 <main id="catalog"></main>
 <footer class="end"><span data-i="foot"></span><a href="#top" data-i="up"></a></footer></div>
+/*VOICES.html*/
 <dialog id="cinema" aria-labelledby="movieName">
 <div class="dnav row"><div class="start"><span id="cinemaStyle" class="index">B03</span><h2 id="movieName" data-i="movie"></h2></div><button class="mini" id="leave" data-icon="x"></button></div>
 <div id="reels"><div class="switch" role="group" id="modeButtons">
-<button id="fullFilm" data-i="longFilm" aria-pressed="true"></button><button id="shortFilm" data-i="keepCast" aria-pressed="false"></button>
+<button id="fullFilm" data-i="longFilm" aria-pressed="true"></button><button id="shortFilm" data-i="keepCast" aria-pressed="false"></button><button id="tryDub" data-i="watchDub"></button>
 </div><div class="switch" role="group" id="tryStyles" hidden>
 <button data-look="H01"></button><button data-look="B03"></button><button data-look="H08"></button></div></div>
 <video id="screen" playsinline controls preload="none" width="1280" height="720"></video>
@@ -120,6 +123,9 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <div id="notesPanel">
 <p class="note" data-i="shotTips"></p>
 <label><span data-i="editShot"></span><select id="shotIndex"></select></label>
+<div id="dialoguePanel">
+<div class="row"><strong data-i="timedLines"></strong><div class="start"><button id="lineSettings" data-i="vAssign"></button><button id="addLine" data-i="addLine"></button></div></div>
+<p class="note" data-i="linesTip"></p><div id="dialogueRows"></div></div>
 <div class="subpair">
 <label><span data-i="lens"></span><input id="shotCamera" type="text" maxlength="1200" data-k="camera"></label>
 <label><span data-i="block"></span><input id="shotFraming" type="text" maxlength="1200" data-k="framing"></label>
@@ -142,7 +148,8 @@ dialog{border:0;padding:0;background:var(--paper);color:inherit;box-shadow:0 30p
 <div class="castops"><button id="addCast" data-i="addCast"></button>
 <button id="loadCard" data-i="loadCard"></button><button id="saveCard" data-i="saveCard" disabled></button></div></div>
 <input type="file" accept="application/json,.json" id="cardFile" hidden>
-<div id="members"></div><p class="note" id="castTip" data-i="castTip"></p>
+<div id="members"></div>
+<div class="voiceActions"><button id="narratorVoice"></button><button id="editLines" data-i="vEdit"></button></div><p class="note" id="castTip" data-i="castTip"></p>
 <div class="castops" id="restoreBar" hidden><button onclick="restoreCast()" data-i="undoCard"></button></div>
 </section>
 <label><span data-i="anchor"></span><input type="text" id="anchor" maxlength="800"></label>
@@ -316,6 +323,7 @@ function distinct(list,eng){
  return names.length===new Set(names).size
 }
 function refreshCards(){
+ paintLines();
  $('addCast').disabled=actors.length>=3;
  $('restoreBar').hidden=!prior;
  put('castTip',T(actors.length?'castLocal':'castTip'));
@@ -327,7 +335,14 @@ function refreshCards(){
   for(const [el,key,hint] of [['castName','name','castPH'],['traits','traits','traitsPH']]){
    const input=q(el);
    input.placeholder=T(hint);input.value=item[key];label(input,(i+1)+' · '+T(hint));
-   input.oninput=()=>{item[key]=input.value;compile()}
+   input.oninput=()=>{
+    if(key==='name'){
+      const old=item.name.trim()||input.dataset.previous||'';
+      if(old)input.dataset.previous=old;
+      changeName(old,input.value.trim())
+    }
+    item[key]=input.value;if(key==='name')paintLines();compile()
+   }
   }
   if(item.image){
    const img=document.createElement('img');img.src=item.image;img.alt=item.name||T('addPhoto');face.append(img);
@@ -345,7 +360,12 @@ function refreshCards(){
    }catch{toast(T('badImage'))}finally{file.value=''}
   };
   remove.innerHTML=icon('x');label(remove,T('dropRole')+' '+(i+1));
-  remove.onclick=()=>{actors.splice(i,1);refreshCards();compile()};
+  remove.onclick=()=>{
+   if(notes.some(n=>n.dialogue?.some(l=>l.speaker===item.name.trim()))){toast(T('vUsed'));return}
+   actors.splice(i,1);refreshCards();compile()
+  };
+  const voiceBtn=document.createElement('button');voiceBtn.className='pickVoice';
+  voiceBtn.textContent=voiceSummary(item.voice);voiceBtn.onclick=()=>openVoices(i);q('casting').append(voiceBtn);
   $('members').append(root)
  }
 }
@@ -376,9 +396,10 @@ $('cardFile').onchange=async e=>{
   for(const member of list){
    const {name='',traits='',image}=member;
    if(typeof name!=='string'||typeof traits!=='string'||name.length>64||traits.length>800||(!name.trim()&&!traits.trim()&&!image))throw Error();
-   const one={name,traits};if(image)one.image=await validArt(image);next.push(one)
+   const one={name,traits};if('voice' in member){if(!name.trim())throw Error();one.voice=validVoice(member.voice)}if(image)one.image=await validArt(image);next.push(one)
   }
   if(!distinct(next,en))throw Error();
+  for(const m of next){const old=actors.find(a=>a.name===m.name);if(JSON.stringify(old?.voice)!==JSON.stringify(m.voice))clearPoses(m.name.trim())}
   prior=actors.length?actors:null;actors=next;refreshCards();compile()
  }catch{toast(T('badCard'))}finally{e.target.value=''}
 };
@@ -430,6 +451,7 @@ function parseStory(){
  })
 }
 function fillNotes(){
+ paintLines();
  const v=notes[Number($('shotIndex').value)]||{};
  for(const field of noteFields){
   const key=field.dataset.k;
@@ -462,7 +484,7 @@ function syncNotes(rows){
    const i=Math.min(Math.max(menu.selectedIndex,0),items.length-1);
    menu.replaceChildren(...items.map((s,i)=>new Option(s,String(i))));
    menu.selectedIndex=i;lastMenu=key;
-   if(changed)fillNotes()
+   if(changed)fillNotes();else paintLines()
  }
  $('notesPanel').hidden=!rows.length;
 }
@@ -495,11 +517,11 @@ function checkTrack(track,total){
 const restoreFields=['story','duration','plang','ratio','anchor','treatment','negative','camera','trackText','rate','scale'];
 function snapshotProject(){
  return {id:selected?.id||'B03',values:Object.fromEntries(restoreFields.map(k=>[k,$(k).value])),
-         title:titleText,actors,prior,notes,lines:lastLines,track:!$('timedText').hidden,which:$('shotIndex').selectedIndex}
+         title:titleText,actors,prior,notes,narrator,lines:lastLines,track:!$('timedText').hidden,which:$('shotIndex').selectedIndex}
 }
 function applyProject(p){
  for(const [key,value] of Object.entries(p.values))$(key).value=value;
- titleText=p.title;actors=p.actors;prior=p.prior;notes=p.notes;lastLines=p.lines;lastMenu='';
+ titleText=p.title;narrator=p.narrator||null;actors=p.actors;prior=p.prior;notes=p.notes;lastLines=p.lines;lastMenu='';
  $('timedText').hidden=!p.track;
  $('restoreProject').hidden=!beforeLoad;
  refreshCards();showStyle(p.id);$('shotIndex').selectedIndex=p.which;fillNotes()
@@ -507,26 +529,28 @@ function applyProject(p){
 function importFilm(obj){
  const {style,language='zh',shots,ratio='16:9',anchor='',negative='',treatment='',title='',characters=[],subtitles=[]}=obj;
  const allowed=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).every(k=>keys.includes(k));
- if(!allowed(obj,['style','language','shots','ratio','anchor','negative','treatment','title','characters','subtitles'])||
+ if(!allowed(obj,['style','language','shots','ratio','anchor','negative','treatment','title','characters','subtitles','narrator'])||
     !data.styles.some(s=>s.id===style)||!['zh','en'].includes(language)||!Array.from($('ratio').options).some(o=>o.value===ratio)||
     [anchor,negative,treatment,title].some(v=>typeof v!=='string'||v.length>5000)||!Array.isArray(shots)||!shots.length||shots.length>120||
     !Array.isArray(characters)||characters.length>3)throw Error();
  const cast=characters.map(member=>{
-  if(!allowed(member,['name','traits']))throw Error();
+  if(!allowed(member,['name','traits','voice']))throw Error();
   const {name='',traits=''}=member;
   if(typeof name!=='string'||typeof traits!=='string'||name.length>64||traits.length>800)throw Error();
-  return {name,traits}
+  return {name,traits,...('voice' in member?{voice:validVoice(member.voice)}:{})}
  });
  if(!distinct(cast,language==='en'))throw Error();
  const keys=noteFields.map(el=>el.dataset.k);
  let total=0;
  const extra=shots.map(s=>{
-   if(!allowed(s,['seconds','scene',...keys])||!Number.isFinite(s.seconds)||s.seconds<.05||s.seconds>3600||
+   if(!allowed(s,['seconds','scene','dialogue',...keys])||!Number.isFinite(s.seconds)||s.seconds<.05||s.seconds>3600||
       typeof s.scene!=='string'||!s.scene.trim()||/[\r\n]|\|\|/.test(s.scene))throw Error();
    total+=s.seconds;
    const {scene,seconds,...note}=s;
    for(const [k,v] of Object.entries(note)){
-    if(k==='beats'){
+    if(k==='dialogue'){
+      if(!rowValid(v,seconds))throw Error();note.dialogue=v.map(l=>({...l,start:l.start??0,end:l.end??seconds}))
+    }else if(k==='beats'){
       if(!Array.isArray(v)||!v.length||v.length>12||v.some(t=>typeof t!=='string'||!t.trim()||/[\r\n]/.test(t)))throw Error()
     }else if(typeof v!=='string'||/[\r\n]/.test(v))throw Error()
    }
@@ -536,10 +560,11 @@ function importFilm(obj){
  const same=shots.every(s=>s.seconds===shots[0].seconds)&&!shots.some(s=>/^[\[【]\s*[\d.]/.test(s.scene));
  const story=shots.map(s=>(same?'':'['+s.seconds+'s] ')+s.scene.trim()).join('\n');
  if(story.length>$('story').maxLength||[anchor,treatment,negative].some(t=>/[\r\n]/.test(t)))throw Error();
+ const nextNarrator='narrator' in obj?validVoice(obj.narrator):null;
  beforeLoad=snapshotProject();
  applyProject({id:style,title,notes:extra,lines:shots.map(s=>s.scene.trim()),track:!!trackText,which:0,
    values:{story,trackText,duration:same?shots[0].seconds:5,ratio,plang:language,anchor,treatment,negative,camera:''},
-   actors:cast,prior:null})
+   actors:cast,prior:null,narrator:nextNarrator})
 }
 $('restoreProject').onclick=()=>{if(beforeLoad){const p=beforeLoad;beforeLoad=null;applyProject(p)}};
 $('loadProject').onclick=()=>$('projectFile').click();
@@ -570,7 +595,10 @@ function compile(){
  const shots=rows.map(({scene,seconds},i)=>({scene,seconds,...notes[i],camera:notes[i].camera||camera}));
  film={style:s.id,language:eng?'en':'zh',ratio,anchor,treatment,negative,shots};
  if(titleText)film.title=titleText;
- if(list.length)film.characters=list.map(x=>({name:x.name.trim(),traits:x.traits.trim()}));
+ if(list.length)film.characters=list.map(x=>({name:x.name.trim(),traits:x.traits.trim(),...(x.voice?{voice:x.voice}:{})}));
+ if(narrator)film.narrator=narrator;
+ const lineCount=shots.reduce((a,b)=>a+(b.dialogue?.length||0),0);
+ err=err||inspectLines(shots,list,narrator);
  if($('trackText').value.trim()){
   try{film.subtitles=checkTrack(linesOf($('trackText').value).map(t=>JSON.parse(t)),total)}
   catch{err=err||T('badTrack')}
@@ -588,7 +616,7 @@ function compile(){
  const width=2*Math.round(scale*rw/Math.min(rw,rh)/2),height=2*Math.round(width*rh/rw/2);
  const stats=rows.length+(en&&rows.length===1?' shot':T('shot'))+'  ·  '+(valid?total:0)+'s';
  put('stats',stats+'  ·  '+ratio);
- put('schedule',stats+(valid&&padding&&!media.conflict?'  ·  '+(en?'request ':'请求 ')+requested+'s':''));
+ put('schedule',stats+(lineCount?'  ·  '+lineCount+' '+T('vLines'):'')+(valid&&padding&&!media.conflict?'  ·  '+(en?'request ':'请求 ')+requested+'s':''));
  $('copyAll').disabled=!valid||!!media.conflict;$('json').disabled=!valid||!distinct(list,eng);
  let help=cloud?T('vhint')+' '+r.name+'  ·  '+options:T('hint');
  if(cloud&&r.cast_mode==='refs')help+=en?' This route can also take a style reference.':' 这个接口也能接收风格参考图。';
@@ -601,6 +629,20 @@ function compile(){
    commands=[cmd+' --width '+width+' --fps '+fps]
  }else commands=rows.map((line,i)=>command+'video --film '+file+' --index '+(i+1)+' --provider '+provider+media.cmd);
  if(padding&&!media.conflict)commands=[command+'prepare --film '+file+' --provider '+provider+media.cmd+' --fps '+fps+' --out shots'];
+ if(lineCount){
+   const dub=command+'dub --film '+file+' --fps '+fps;
+   commands.push(dub+' --out dub-plan.json');
+   const routes=shots.flatMap(s=>s.dialogue||[]).map(l=>data.speech[speakerVoice(l.speaker)?.provider]?.mode);
+   if(!routes.includes('cloud')){
+     const local=dub+' --render'+(routes.includes('recorded')?' --recordings recordings':'');
+     if(!cloud&&engine==='Python / Pillow'){
+       commands.push(local+' --out sound');
+       commands.push('python3 scripts/render.py '+s.id+' --scene scene.py --mouth sound/mouth.json --seconds '+total+' --width '+width+' --fps '+fps+' --out picture.mp4');
+       commands.push(local+' --takes sound/takes --video picture.mp4 --out mix')
+     }else commands.push(local+' --out mix --video picture.mp4')
+   }
+   put('hint',help+' '+(en?'Use the voice guide to animate mouths before the final mix. Dubbing an existing video replaces the soundtrack.':'先用配音节奏绘制画内角色的口型。给现有视频配音会替换原音轨，画面保持不变。'))
+ }
  const reason=media.conflict||(!fits?T('badApi')+' '+options:'');
  put('command',reason||(valid?commands.join('\n'):err||T('blank')));$('copyCli').disabled=!valid||!!reason;
  put('limit',reason||(valid&&padding?T('pad'):''));
@@ -632,11 +674,12 @@ function compile(){
    const heading=cloud?'#'+(i+1)+' · '+(fits?requests[i]:seconds)+'s · '+ratio:String(i+1).padStart(2,'0')+'  /  '+start+'–'+pretty(clock)+'s';
    const last=shots[i-1]?.handoff,previous=last?((zh?'衔接上镜末态，':'Continue from the previous end state. ')+last):'';
    const tail=cloud&&fits&&requests[i]>seconds?(zh?'在第 '+seconds+' 秒完成动作，末态保持至 '+requests[i]+' 秒，只保留自然余动。':'Finish at '+seconds+'s. Hold that pose with natural follow-through until '+requests[i]+'s.'):'';
-   const body=join(media.refs,scene,cloud?lock:'',framing,move,physiology,timing,previous,one.handoff,terms.length?(zh?'避免出现':'Avoid ')+terms.join(zh?'、':', ')+(zh?'。':'.'):'',tail,cloud?(zh?'静音，不生成音乐。':'Silent video without music.'):'');
+   const body=join(media.refs,scene,performanceCue(one.dialogue,zh),cloud?lock:'',framing,move,physiology,timing,previous,one.handoff,terms.length?(zh?'避免出现':'Avoid ')+terms.join(zh?'、':', ')+(zh?'。':'.'):'',tail,cloud?(zh?'静音，不生成音乐。':'Silent video without music.'):'');
    if(cloud&&r.limit&&body.length>r.limit)long=true;
    out.push(heading+'\n'+body)
  });
  if(!cloud){
+   if(lineCount)out.push(zh?'画面导出后，按分镜中的 dialogue 配音。沿用每个角色的音色，台词仅用于配音。用 mouth.json 的开合幅度驱动可见角色的嘴部。':'Dub the finished picture from dialogue. Reuse one voice per speaker and use mouth.json for mouth motion.');
    const track=film.subtitles||shots.map((b,j)=>[j+1,b.caption||b.narration]).filter(b=>b[1]);
    if(track.length)out.push((zh?'另行排版字幕，不合成配音。':'Typeset the following subtitles separately, without speech.')+'\n'+JSON.stringify(track));
    out.push(zh?'逐段核对首帧、动作峰值、切点前后和收尾。检查造型、配色、主光、材质与动作是否连续，修复漂移后导出，再验证时长和画幅。':'Inspect the opening, action peaks, both sides of each cut and the ending. Correct any changes in design, color, light, surface or motion. Verify the final duration and dimensions.')
@@ -690,6 +733,7 @@ async function exportArt(){
  }
 }
 function localize(){
+ initVoices();
  document.documentElement.lang=en?'en':'zh-CN';document.title=T('brand')+' · 100 '+T('heading');
  for(const e of all('[data-i]'))e.textContent=T(e.dataset.i);
  for(const e of all('[data-icon]'))e.innerHTML=icon(e.dataset.icon);
@@ -718,7 +762,7 @@ $('back').onclick=()=>step(-1);$('forth').onclick=()=>step(1);
 $('details').addEventListener('close',()=>{if(location.hash==='#'+selected?.id)history.replaceState(null,'',location.href.split('#')[0])});
 $('details').addEventListener('click',e=>{if(e.target!==$('details'))return;const r=$('details').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('details').close()});
 document.addEventListener('keydown',e=>{
- if($('cinema').open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if($('cinema').open||$('voiceLab').open||$('dubCinema').open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  if($('details').open){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}
  else if(e.key==='/'){e.preventDefault();$('query').focus()}
 });
@@ -784,8 +828,12 @@ $('cinema').addEventListener('close',()=>{
 });
 $('cinema').onclick=e=>{if(e.target!==$('cinema'))return;const r=$('cinema').getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)$('cinema').close()};
 $('takeLook').onclick=()=>{$('cinema').close();showStyle(playingLook||'B03')};
+/*VOICES.js*/
 function hash(){
  const id=location.hash.slice(1).toUpperCase();
+ if(id==='VOICES'){openVoices();return}
+ if(/^DUB-(JA|ZH|EN|STORY)$/.test(id)){showDub(id.slice(4).toLowerCase());return}
+ if($('voiceLab').open)$('voiceLab').close();if($('dubCinema').open)$('dubCinema').close();
  if(id==='FILM'){openFilm();return}
  if(/^LUNA-(H01|B03|H08)$/.test(id)){openFilm(false,id.slice(5));return}
  if($('cinema').open)$('cinema').close();

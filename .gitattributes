@@ -2,6 +2,7 @@
 *.jpg binary
 *.png binary
 *.mp4 binary
+*.mp3 binary
 *.gif binary
 *.webp binary
 docs/styles/*.md linguist-generated=true

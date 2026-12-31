@@ -8,6 +8,8 @@
 
 [**갤러리 열기**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [화풍 100가지](../../docs/catalog.md) · [오프라인 갤러리](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [스킬 설치](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [1080p 다운로드](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ 일본어 · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [목소리 108개 듣기](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [중국어 내레이션](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ 어제로 보낸 편지 · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ 구름다리를 건너 · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > animation-styles의 H01 종이 오리기 화풍으로 8초짜리 애니메이션을 코딩해 줘. 흰 고양이 루나는 왼쪽 귀 끝이 검고 이마에 황동 고글을 썼어. 파란 장화를 신은 루나가 낙엽을 들춰 종이배를 풀어 주면 물에 젖은 무당벌레 세 마리가 올라타. 종이의 결, 그림자와 루나의 특징을 끝까지 유지해 줘. MP4와 편집 가능한 소스 코드를 전달해 줘.
+
+## 캐릭터마다 목소리 정하기 · v1.2.0
+
+**[목소리 108개 듣기](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [중국어](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [일본어](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [영어](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [중국어 내레이션](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+같은 8초 장면에서 언어를 바꾸거나 내레이션을 들어 보세요. **Edit this dub**에서 대사와 번역 자막을 따로 수정할 수 있습니다. 화면 안에서 말하는 인물만 입을 움직이며, 속마음과 내레이션에는 입 모양이 적용되지 않습니다.
+
+중국어 100개, 일본어 5개, 영어 3개 음색을 미리 들을 수 있습니다. 화풍을 바꿔도 캐릭터의 음성 설정은 유지됩니다. 로컬 합성, 녹음 파일, 클라우드 어댑터 23개를 지원합니다. 웹에서는 미리 듣고 설정을 내보냅니다. 클라우드 합성에는 인증이 필요하며 요금이 발생할 수 있습니다.
+
+[더빙과 입 모양 안내](../../skills/animation-styles/references/voices.md) · [음성 API](../../skills/animation-styles/references/speech-providers.md) · [3개 언어 비교 영상](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## 한 장면을 여러 화풍으로 비교하기
 
@@ -80,6 +92,8 @@ Python 3.9 이상에서 텍스트 요청을 오프라인으로 미리 볼 수 �
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots

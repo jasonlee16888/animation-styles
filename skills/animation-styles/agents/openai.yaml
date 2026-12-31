@@ -1,4 +1,4 @@
 interface:
   display_name: "百变动画屋"
-  short_description: "从 100 种画风中选风格，用代码或 AI 视频模型制作动画短片"
-  default_prompt: "用 $animation-styles 为海边奇遇挑一种画风，用代码制作一段 6 秒动画。"
+  short_description: "100 种画风，代码或视频模型制作动画，支持多角色配音与旁白"
+  default_prompt: "用 $animation-styles 为海边奇遇挑一种画风，做一部 8 秒动画。两个角色各用固定的日语音色，配中文字幕，画内对白做口型。"

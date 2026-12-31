@@ -44,6 +44,11 @@ def as_card(raw):
     result=[]
     for entry in entries:
         item={k:entry.get(k,'').strip() for k in ('name','traits')}
+        if 'voice' in entry:
+            from voices import profile
+            if not item['name']:raise ValueError('Name each speaking character')
+            profile(entry['voice'])
+            item['voice']=entry['voice']
         data=entry.get('image')
         if data:
             if not isinstance(data,str): raise ValueError('Character images must be embedded PNG or JPEG')
@@ -84,7 +89,7 @@ def read_card(path):
 
 
 def cues(entries):
-    return [dict(name=e['name'],traits=e['traits']) for e in entries]
+    return [{k:e[k] for k in ('name','traits','voice') if k in e} for e in entries]
 
 
 def references(entries,lang='zh'):
@@ -92,12 +97,18 @@ def references(entries,lang='zh'):
             for n,e in enumerate(entries,1) if e.get('image')]
 
 
-def save_card(names,traits,images,out):
+def save_card(names,traits,images,out,voices=None):
+    voices=voices or []
+    if len(voices)>len(names): raise ValueError('Provide at most one voice per character')
     if not 1<=len(names)<=MAX_COUNT or len(traits)>len(names) or len(images)>len(names):
         raise ValueError('Supply 1–3 names and an optional trait or image per name, in the same order')
     entries=[]
     for i,name in enumerate(names):
         e={'name':name,'traits':traits[i] if i<len(traits) else ''}
+        if i<len(voices) and voices[i]:
+            provider,sep,voice=voices[i].partition(':')
+            if not sep:raise ValueError('Use --voice PROVIDER:VOICE_ID')
+            e['voice']=dict(provider=provider,voice=voice)
         if i<len(images):
             file=Path(images[i])
             if not file.is_file() or file.stat().st_size>=MAX_IMAGE:raise ValueError('Invalid character image')

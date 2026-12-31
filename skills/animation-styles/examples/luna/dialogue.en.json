@@ -1,0 +1,176 @@
+{
+  "style": "B03",
+  "language": "en",
+  "ratio": "16:9",
+  "title": "A little passage",
+  "characters": [
+    {
+      "name": "Luna",
+      "traits": "White cat with one black patch on the tip of her left ear, brass goggles on her forehead and blue rain boots.",
+      "voice": {
+        "provider": "kokoro",
+        "model": "kokoro-multi-lang-v1_1",
+        "voice": "0",
+        "language": "en-US",
+        "speed": 1,
+        "pitch": 0,
+        "gain_db": 0
+      }
+    },
+    {
+      "name": "Dot",
+      "traits": "The first ladybug in line, with three black spots on the right wing.",
+      "voice": {
+        "provider": "kokoro",
+        "model": "kokoro-multi-lang-v1_1",
+        "voice": "2",
+        "language": "en-GB",
+        "speed": 1,
+        "pitch": 3,
+        "gain_db": 0
+      }
+    }
+  ],
+  "anchor": "One apricot paper boat with a vermilion star on its starboard side. The gutter runs left to right into a courtyard pond.",
+  "treatment": "Warm light from upper left. Rain beads along individual paper fibers.",
+  "shots": [
+    {
+      "seconds": 2.5,
+      "scene": "A folded boat is caught under a leaf. Luna stops on a step and listens to the water.",
+      "camera": "Frame Dot calling from a foreground stone on the right. Follow Luna as she hurries in from the left. Keep both faces readable.",
+      "beats": [
+        "0–0.5s a raindrop hits",
+        "0.5–2s blue boots stop and send a splash to the right",
+        "2–2.5s her left ear swivels toward the boat"
+      ],
+      "handoff": "Bow right, star facing us, right paw just off the step.",
+      "physics": "",
+      "dialogue": [
+        {
+          "speaker": "Dot",
+          "text": "Help, Luna!",
+          "start": 0.05,
+          "end": 1.4,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "small"],
+            [0.0417, "wide"],
+            [0.1667, "teeth"],
+            [0.2083, "closed"],
+            [0.2917, "teeth"],
+            [0.3333, "round"],
+            [0.5, "small"],
+            [0.5417, "teeth"],
+            [0.5833, "open"],
+            [0.7083, "small"],
+            [0.75, "closed"]
+          ]
+        },
+        {
+          "speaker": "Luna",
+          "text": "Hold on!",
+          "start": 1.43,
+          "end": 2.49,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "small"],
+            [0.0833, "round"],
+            [0.1667, "small"],
+            [0.2083, "teeth"],
+            [0.25, "open"],
+            [0.375, "round"],
+            [0.4583, "small"],
+            [0.5417, "closed"]
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 3,
+      "scene": "Luna hooks the leaf with her right paw. The current takes the little boat toward the pond.",
+      "camera": "Frame Luna’s face, paw and leaf together. Follow the boat as Dot jumps with joy in the foreground.",
+      "beats": [
+        "Claw touches stem",
+        "Leaf bends and the bow springs up",
+        "Boat exits right while the stem hangs from her paw"
+      ],
+      "handoff": "Stern clears the edge, leaving one ripple at lower left.",
+      "physics": "",
+      "dialogue": [
+        {
+          "speaker": "Luna",
+          "text": "I've got it!",
+          "start": 0.08,
+          "end": 1.54,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "small"],
+            [0.0417, "open"],
+            [0.125, "wide"],
+            [0.2083, "teeth"],
+            [0.25, "closed"],
+            [0.2917, "open"],
+            [0.4167, "teeth"],
+            [0.4583, "wide"],
+            [0.5833, "teeth"],
+            [0.6667, "closed"]
+          ]
+        },
+        {
+          "speaker": "Dot",
+          "text": "It moved!",
+          "start": 1.65,
+          "end": 2.99,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "small"],
+            [0.0417, "wide"],
+            [0.125, "teeth"],
+            [0.1667, "closed"],
+            [0.25, "round"],
+            [0.4167, "small"],
+            [0.5, "teeth"],
+            [0.625, "small"],
+            [0.7083, "closed"]
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 2.5,
+      "scene": "The boat follows the ripple into the pond. Three wet ladybugs board at the bank.",
+      "camera": "Hold Luna waving on the left. Dot and two companions board on the right, then the boat sails away.",
+      "beats": [
+        "Hull brushes a stone",
+        "Three ladybugs board one at a time",
+        "Gunwale dips and steadies as the boat sails right"
+      ],
+      "handoff": "Boat enters a patch of sunlight.",
+      "physics": "",
+      "dialogue": [
+        {
+          "speaker": "Luna",
+          "text": "Hop in. Let's go home!",
+          "start": 0.12,
+          "end": 2.47,
+          "kind": "onscreen",
+          "visemes": [
+            [0.0, "small"],
+            [0.0833, "open"],
+            [0.2083, "closed"],
+            [0.2917, "wide"],
+            [0.4167, "teeth"],
+            [0.5, "wide"],
+            [0.625, "teeth"],
+            [0.7083, "closed"],
+            [0.7917, "round"],
+            [0.9167, "small"],
+            [0.9583, "open"],
+            [1.0, "round"],
+            [1.125, "closed"]
+          ]
+        }
+      ]
+    }
+  ]
+}

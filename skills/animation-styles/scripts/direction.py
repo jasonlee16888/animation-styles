@@ -182,6 +182,10 @@ def film(data):
     lang=data.get('language','zh')
     for k in ('anchor','treatment','negative'):
         if not isinstance(data.get(k,''),str):raise ValueError(f'Invalid {k}')
+    from dubbing import voices, line_specs
+    if 'voices' in data or 'voice' in data:
+        raise ValueError('Set voice on each character, or narrator on the film')
+    voices(data)
     characters=cast_notes(data.get('characters'),lang)
     anchor=join(data.get('anchor',''),characters)
     rows=[]
@@ -190,7 +194,7 @@ def film(data):
             raise ValueError("Each shot needs a scene, seconds, and textual direction")
         if 'style' in item and one(item['style'])['id']!=s['id']:
             raise ValueError("One style is locked across every shot")
-        if any(k in item for k in ('ratio','anchor','treatment','palette','language','characters')):
+        if any(k in item for k in ('ratio','anchor','treatment','palette','language','characters','voice','voices','narrator')):
             raise ValueError("Specify global design, language and ratio at film level")
         previous=data['shots'][index-1].get('handoff') if index else None
         continuity=join(('衔接上镜末态，' if lang=='zh' else 'Continue from the previous end state. ')+previous
@@ -199,6 +203,22 @@ def film(data):
                          item.get('camera',''),anchor,data.get('treatment',''),
                          item.get('beats'),continuity,join(data.get('negative',''),item.get('negative','')),
                          item.get('physics'),item.get('framing')))
+        try:
+            lines=list(line_specs(item))
+        except ValueError as exc:
+            raise ValueError(f'Shot {index+1}. {exc}') from exc
+        if lines:
+            rows[-1]['dialogue']=lines
+            cues=[f"{r['speaker']} {r['start']:g}–{r['end']:g}s" for r in lines if r['kind']=='onscreen']
+            if not cues:
+                for key in ('prompt','compact'):
+                    rows[-1][key]=join(rows[-1][key],'画外声音，画内角色不做说话口型。' if lang=='zh'
+                                       else 'Voice-over only. No visible speech articulation.')
+            if cues:
+                instruction=('仅在以下时间让画面内的说话人自然开合嘴部。' if lang=='zh'
+                             else 'Move only visible speakers’ mouths during these intervals. ')
+                for key in ('prompt','compact'):
+                    rows[-1][key]=join(rows[-1][key],instruction+' / '.join(cues))
     return rows
 
 
@@ -242,6 +262,9 @@ Check the opening, action apex, both sides of every cut and final frame for iden
         offset+=r['duration']
         parts.append(join(f"#{j+1} · {stamp}",r['prompt'].replace(r['lock']+'\n',''),
                           motion_details(r['scene'],first['language'],True) if data['shots'][j].get('physics') is None else ''))
+    if any(r.get('dialogue') for r in rows):
+        parts.append('保留每个切点与角色身份。分镜中的台词另行配音。用 stage.speaking.get(角色名, 0.0) 读取 0 到 1 的嘴部开合幅度，仅在可见角色说话时绘制。'
+                     if zh else 'Preserve every cut and speaker identity. Dub separately. For a Python scene, read stage.speaking.get(name, 0.0) for mouth opening from 0 to 1. Animate visible speakers only.')
     if mode=='python':
         parts.append(f"""Return plain Python source only, without Markdown or commentary. A developer will review it before use.
 Write ONE self-contained custom scene module for this entire film. Use only math, random.Random with fixed seeds, and pure arithmetic. No imports other than math and random. No I/O, system access, networking or dynamic evaluation. No global mutable state. Do not run rendering in the module.

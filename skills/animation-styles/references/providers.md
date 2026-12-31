@@ -6,6 +6,8 @@ An adapter is a specific endpoint and capability set. Several belong to the same
 
 ## Video
 
+[Voice casting, full-film dubbing and local speech](voices.md) · [配音接口一览](speech-providers.md)
+
 Each route accepts a text prompt. **First** accepts an opening PNG/JPEG under 10 MiB or an HTTPS URL. **URL** and **Local** restrict the opening frame to that input type. **Refs** accepts up to three character pictures plus an optional style image. **Subject** takes one picture of one subject. Choose either an opening frame or references. A dash means this adapter sends text only.
 
 所有画风都能自定义角色。`--anchor` 写文字设定，`--character` 指定角色图片，`--reference` 指定画风图，`--first` 只用于真正的开场画面。参阅[角色卡与模型限制](characters.md)。图像参考不能保证跨镜完全一致。
@@ -45,7 +47,7 @@ Each route accepts a text prompt. **First** accepts an opening PNG/JPEG under 10
 
 - `happywan`, `happywan-prime`, `kling-omni`, `kling-4-omni`, `seedance` and `seedance-2.5` accept named character images and a separate drawing style guide. For ordinary Kling first-frame animation use `kling`. Model Studio's `kling-cn` and `kling-v4` first frames use HTTPS URLs. See [Kling image inputs](https://kling.ai/document-api/api/video/3-0-omni/image-to-video) and [Seedance image roles](https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh). Keep real human likeness restrictions and account requirements in mind.
 - `vidu-turbo` changes to [reference-to-video](https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video) for references. Use 3–16 s, up to 5,000 prompt characters and under 20 MB for the complete request. `gemini-omni` accepts local images. `veo` supports one local subject image for 8 s, with style defined by text. See [Veo subject guidance](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/use-reference-images-to-guide-video-generation).
-- All routes below describe this project's implemented subset. Some models may render audio even when the request asks for a silent clip. The client discards that audio before writing the video file.
+- All routes below describe this project's implemented subset. Some models may render audio even when the request asks for a silent clip. The client discards that audio by default. Preserve it only through the explicit native-audio workflow in [the voice guide](voices.md).
 
 ### Additional setup
 
@@ -53,7 +55,7 @@ Each route accepts a text prompt. **First** accepts an opening PNG/JPEG under 10
 - Vertex AI needs `GOOGLE_CLOUD_PROJECT` and a current OAuth access token with access to the Vertex project. This route uses `us-central1`. Gemini Omni is a different endpoint. Pika uses the direct developer API. The two routes starting with `fal-` and `replicate-` require the hosting service's credentials.
 - Run `python3 scripts/studio.py providers --json` for exact models, formats, duration arrays and enforced prompt limits. Only use credentials on your own machine. Never put them in a prompt, repository, JSON file, screenshot or public command history.
 - An opening frame can determine framing or aspect on some providers. Match it to the brief yourself. A reference may also affect content. For all shots prefer the film's own character and prop sheets. Uploaded material leaves your machine when you submit. Local previews redact media values.
-- Certain providers require signed HTTPS result URLs or issue them briefly. The downloader checks HTTPS destinations, including redirects, for public addresses. Save the task ID and use the provider console when a media URL has expired. The client strips generated audio before export.
+- Certain providers require signed HTTPS result URLs or issue them briefly. The downloader checks HTTPS destinations, including redirects, for public addresses. Save the task ID and use the provider console when a media URL has expired. Resume with the original sound setting.
 
 ### HappyWan and Kling
 

@@ -13,6 +13,8 @@ from style import STYLES
 from direction import DETAILS, lock
 from providers import ROUTES
 from writer import WRITERS
+from voices import ROUTES as SPEECH
+from voice_samples import speakers
 
 
 def make_gallery(prefix='', portable=False):
@@ -34,6 +36,12 @@ def make_gallery(prefix='', portable=False):
                  en=json.loads((ASSETS/(reel+'.en.json')).read_text(encoding='utf-8')))
     config = dict(
         trailer=trailer,
+        speech={k:r.public() for k,r in SPEECH.items()},
+        auditions=[dict(voice=v['voice'],provider=v['provider'],language=v['language'],text=t,
+                        src=media('.mp3','audio/mpeg','voices/'+v['voice'])) for v,t in speakers()],
+        dubbing={k:dict(movie=media('.mp4','video/mp4','films/voices-'+k),
+                    plan=json.loads((ASSETS.parent/'examples/luna'/f'dialogue.{k}.json').read_text(encoding='utf-8')))
+                 for k in ('zh','ja','en','story')},
         luna={k:dict(poster=media('.jpg','image/jpeg','films/luna-'+k),
                      movie=media('.mp4','video/mp4','films/luna-'+k)) for k in ('H01','B03','H08')},
         lunaPlan={lang:json.loads((ASSETS.parent/'examples/luna'/f'film.{lang}.json').read_text(encoding='utf-8'))
@@ -47,6 +55,8 @@ def make_gallery(prefix='', portable=False):
     )
     text = json.dumps(config, separators=(',',':'), ensure_ascii=False).replace('</', r'<\/')
     template = (ROOT/'tools/gallery.html').read_text(encoding='utf-8')
+    for ext in ('html','css','js'):
+        template=template.replace('/*VOICES.'+ext+'*/',(ROOT/'tools'/('voices.'+ext)).read_text(encoding='utf-8'))
     # Only the repository site ships docs/assets/tiles. Both offline editions are independent.
     before, rest = template.split('// BEGIN WEB\n')
     preview, after = rest.split('// END WEB\n')

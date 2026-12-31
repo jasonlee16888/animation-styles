@@ -8,6 +8,8 @@
 
 [**Abrir la galería**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Ver 100 estilos](../../docs/catalog.md) · [Galería sin conexión](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Instalar la habilidad](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Descargar en 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ Japonés · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Escuchar 108 voces](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [Narración en mandarín](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ Carta para ayer · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Sobre las nubes · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > Usa animation-styles para programar una animación de 8 segundos en papel recortado H01. Luna es una gata blanca con la punta de la oreja izquierda negra, gafas de latón en la frente y botas azules. Levanta una hoja y deja libre un barquito de papel. Tres mariquitas empapadas suben a bordo. Conserva la fibra del papel, las sombras y las marcas de Luna en todos los planos. Entrega un MP4 y el código fuente editable.
+
+## Asigna una voz a cada personaje · v1.2.0
+
+**[Escuchar 108 voces](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [Mandarín](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [Japonés](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Inglés](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [Narración en mandarín](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+Cambia de idioma en la misma escena de ocho segundos. **Edit this dub** permite editar el diálogo y la traducción de los subtítulos por separado. Solo mueve la boca el personaje que habla en pantalla. Los pensamientos y la narración se oyen en voz en off.
+
+La galería incluye 100 muestras en mandarín, 5 en japonés y 3 en inglés. Cada personaje conserva su voz al cambiar de estilo. Exporta el proyecto para usar síntesis local, grabaciones autorizadas o uno de los 23 conectores en la nube. Los servicios externos requieren credenciales y pueden tener un coste.
+
+[Guía de doblaje](../../skills/animation-styles/references/voices.md) · [API de voz](../../skills/animation-styles/references/speech-providers.md) · [Descargar las tres versiones](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## Compara estilos con la misma escena
 
@@ -80,6 +92,8 @@ Estos comandos se ejecutan en local. La generación en línea requiere credencia
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots

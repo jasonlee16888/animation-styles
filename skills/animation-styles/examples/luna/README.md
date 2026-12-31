@@ -43,3 +43,17 @@ python3 scripts/studio.py prepare --film examples/luna/film.zh.json --provider h
 这组示例由代码绘制。修改角色卡或分镜会改变创作指令和模型请求。要让本地画面跟着变，请让编程助手按新设定修改 `scene.py` 的角色几何、动作和场景。示例脚本专门实现了这三个画风，其他 97 种同样可用于新故事的代码创作和视频接口。
 
 [MIT for source](../../LICENSE) · [示例影片单独授权 · Media terms](../../ARTWORK.md)
+
+## Cast the same scene · 对白和旁白
+
+[中文对白](dialogue.zh.json) · [日本語音声と中国語字幕](dialogue.ja.json) · [English dialogue](dialogue.en.json) · [中文旁白](dialogue.story.json) · [制作与安装说明](../../references/voices.md)
+
+The dialogue version gives Dot a foreground perch, shows Luna answering and keeps her face visible during the farewell. Five lines over three shots use two voices. The Mandarin narrator tells the same story in three lines with no visible articulation. Each file uses B03. The rig also works with H01 and H08.
+
+```sh
+python scripts/studio.py dub --film examples/luna/dialogue.zh.json --render --out voice-edit
+python scripts/render.py B03 --scene examples/luna/scene.py --mouth voice-edit/mouth.json --width 1280 --fps 24 --cadence 24 --seconds 8 --out silent-picture.mp4
+python scripts/studio.py dub --film examples/luna/dialogue.zh.json --render --takes voice-edit/takes --video silent-picture.mp4 --burn --out complete
+```
+
+Keep the exact names used in the example rig or adapt `voice_pose` and the alias lists for a new cast. The six mouth poses in the three dialogue scripts are timed to the example recordings. After replacing a line, remove its `visemes` for automatic estimates or time new poses against the new audio.

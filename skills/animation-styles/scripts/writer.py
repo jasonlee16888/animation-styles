@@ -88,6 +88,25 @@ def check_draft(text,mode,original):
         raise ValueError("Writer changed the global style or ratio")
     if mode=='film':
         if data.get('language')!=original.get('language','zh'): raise ValueError("Writer changed the film language")
+        # A visual rewrite must not invent voices or move a line across an edit.
+        if 'characters' in original: data['characters']=original['characters']
+        elif isinstance(data.get('characters'),list):
+            for member in data['characters']:
+                if isinstance(member,dict): member.pop('voice',None)
+        for field in ('narrator','subtitles'):
+            if field in original: data[field]=original[field]
+            else: data.pop(field,None)
+        timed=any(s.get('dialogue') for s in original['shots'])
+        if timed and (not isinstance(data.get('shots'),list) or len(data['shots'])!=len(original['shots'])):
+            raise ValueError('Keep the original shot boundaries for dialogue')
+        for i,s in enumerate(data.get('shots',[])):
+            if not isinstance(s,dict): raise ValueError('Invalid shot in draft')
+            s.pop('dialogue',None)
+            if timed:
+                old=original['shots'][i]
+                if s.get('seconds')!=old['seconds']: raise ValueError('Writer moved a dialogue cut')
+                for field in ('dialogue','narration','caption'):
+                    if field in old:s[field]=old[field]
         film(data)
         for k in ('anchor','treatment','negative'):
             v=original.get(k,'')

@@ -8,6 +8,8 @@
 
 [**Galerie öffnen**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Alle 100 Stile](../../docs/catalog.md) · [Offline-Galerie](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Skill installieren](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [1080p herunterladen](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ Japanisch · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [108 Stimmen anhören](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [Erzählstimme auf Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ Post an gestern · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Über den Wolken · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > Programmiere mit animation-styles einen achtsekündigen Film im Papierschnittstil H01. Die weiße Katze Luna hat eine schwarze linke Ohrspitze, eine Messingbrille auf der Stirn und blaue Stiefel. Sie hebt ein Blatt an und befreit ein Papierboot. Drei nasse Marienkäfer steigen ein. Behalte Papierfasern, Schlagschatten und Lunas Kennzeichen in jeder Einstellung bei. Liefere eine MP4-Datei und den bearbeitbaren Quellcode.
+
+## Jeder Figur eine Stimme geben · v1.2.0
+
+**[108 Stimmen anhören](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [Japanisch](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Englisch](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [Erzählstimme auf Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+Wechsle in derselben achtsekündigen Szene die Sprache. Mit **Edit this dub** bearbeitest du den Dialog und die Übersetzung der Untertitel getrennt. Nur die sichtbare Figur, die gerade spricht, bewegt den Mund. Gedanken und Stimmen aus dem Off lösen keine Lippenbewegungen aus.
+
+Die Galerie enthält 100 Stimmproben auf Mandarin, 5 auf Japanisch und 3 auf Englisch. Beim Stilwechsel bleiben die Stimmen der Figuren erhalten. Exportiere das Projekt für lokale Sprachsynthese, eigene Aufnahmen oder einen der 23 Cloud-Adapter. Cloud-Dienste erfordern Zugangsdaten und können kostenpflichtig sein.
+
+[Anleitung zur Vertonung](../../skills/animation-styles/references/voices.md) · [Sprach-APIs](../../skills/animation-styles/references/speech-providers.md) · [Drei Fassungen herunterladen](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## Eine Szene in verschiedenen Stilen
 
@@ -80,6 +92,8 @@ Die folgenden Befehle laufen lokal. Eine Online-Generierung benötigt Zugangsdat
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots

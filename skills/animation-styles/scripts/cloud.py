@@ -233,8 +233,10 @@ def write_media(result,dest):
     return dest
 
 
-def generate(key,out,*,shot=None,first=None,reference=None,characters=None,task=None,timeout=1200):
+def generate(key,out,*,shot=None,first=None,reference=None,characters=None,task=None,timeout=1200,native_audio=False):
     from movie import new_path,ffmpeg,probe
+    from providers import NATIVE_AUDIO
+    if native_audio and key not in NATIVE_AUDIO: raise ValueError('Unsupported native audio route')
     path_out=new_path(out)
     if not 1<=timeout<=86400: raise ValueError('Use --timeout 1..86400')
     if task is not None and (shot or first or reference or characters): raise ValueError('Resume takes an ID only')
@@ -245,7 +247,7 @@ def generate(key,out,*,shot=None,first=None,reference=None,characters=None,task=
         target=Path(work)/'final.mp4'
         result=None
         if task is None:
-            url,body=build(key,shot,first=first,reference=reference,characters=characters,live=True)
+            url,body=build(key,shot,first=first,reference=reference,characters=characters,live=True,native_audio=native_audio)
             auth=headers(key,True)
             print("Submitting one external generation to",ROUTES[key].name,file=sys.stderr,flush=True)
             data=request(url,auth,body,timeout=min(timeout,600 if key=='gemini-omni' else 90),large=key=='gemini-omni')
@@ -254,14 +256,19 @@ def generate(key,out,*,shot=None,first=None,reference=None,characters=None,task=
             if not result: task=identity(key,data)
         if task is not None:
             check_id(key,task)
-            print(f"RESUME  --provider {key} --resume {task}",file=sys.stderr,flush=True)
+            print(f"RESUME  --provider {key} --resume {task}"+(" --native-audio" if native_audio else ""),file=sys.stderr,flush=True)
         if not result:
             if not task: raise Problem('Missing job ID. Check provider dashboard.')
             result=receive(key,task,time.monotonic()+timeout)
         write_media(result,raw)
-        # Some models generate native sound unconditionally. Deliver a silent clip for assembly.
+        # Even when a model always generates sound, keep it only on explicit request.
+        sound=['-an']
+        if native_audio:
+            if not any(s.get('codec_type')=='audio' for s in probe(raw)['streams']):
+                raise Problem('Provider result lacks native audio. Check the job before resubmitting.')
+            sound=['-map','0:a:0','-c:a','aac','-b:a','192k']
         subprocess.run(remux+['-protocol_whitelist','file,pipe','-i',str(raw),'-map','0:v:0','-map_metadata','-1',
-                             '-an','-sn','-c:v','copy','-movflags','+faststart',str(target)],check=True,stderr=subprocess.PIPE)
+                             *sound,'-sn','-c:v','copy','-movflags','+faststart',str(target)],check=True,stderr=subprocess.PIPE)
         if not any(s.get('codec_type')=='video' for s in probe(target)['streams']):
             raise Problem('No video stream in provider result')
         os.link(target,path_out)

@@ -1,0 +1,28 @@
+#voiceLab{width:min(900px,96vw)}#dubCinema{width:min(932px,96vw)}
+#voiceGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;padding:24px}
+#voiceGrid>*{min-width:0}#voiceTabs{display:flex;width:100%}#voiceTabs button{flex:1;padding:0 6px;font-size:13px}
+#voiceQuote{font:600 17px/1.5 var(--serif);margin:18px 0 12px}
+#sampleList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start;height:clamp(150px,35vh,332px);overflow-y:auto;padding:1px 6px 2px 1px;overscroll-behavior:contain;scrollbar-width:thin}
+#sampleList button{display:flex;align-items:center;text-align:left;gap:8px;padding:11px 10px;border:1px solid var(--line);background:var(--white);border-radius:9px;font-size:13px;font-weight:550;min-width:0}
+#sampleList .icon{flex-shrink:0;color:var(--red)}#sampleList button[aria-pressed=true],#sampleList button:hover{border-color:var(--red);color:var(--red);background:#bd3f280a}
+#sampleList small{color:var(--mute);display:block;font:11px/1.3 var(--mono);margin-top:2px}
+#previewVoice{display:block;width:100%;height:42px;margin:14px 0 6px}
+#voiceLab .note,#dubCinema .note{font-size:12px;line-height:1.65;overflow-wrap:anywhere;color:var(--mute);margin:0}
+.voiceEdit{display:grid;gap:9px;align-content:start}.voiceEdit label{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0}.voiceEdit input,.voiceEdit select{display:block;width:100%;min-width:0;max-width:100%;border:1px solid var(--line);background:var(--white);border-radius:7px;padding:7px 8px;font-size:14px;font-weight:450;height:36px}
+.voiceEdit [hidden],.dubline [hidden]{display:none!important}.voicePair,.voiceTriplet{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(90px,1fr);gap:8px}.voiceTriplet{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vError{color:var(--red);font-size:13px}#vError:empty{display:none}#vApply{margin-left:auto}
+#dubCinema video{display:block;width:100%;max-height:calc(94dvh - 210px);height:auto;background:#181229;aspect-ratio:16/9}
+.dubFoot{padding:14px 20px 8px;flex-wrap:wrap}#dubCinema #dubCredits{padding:0 20px 15px}
+.voiceActions{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.voiceActions button,.casting .pickVoice,#addLine,#lineSettings{color:var(--red);font-size:13px;font-weight:600;text-align:left;overflow-wrap:anywhere}
+#dialoguePanel{padding:10px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dubline{background:var(--white);display:grid;gap:6px;padding:10px;margin:8px 0;border-radius:9px;border:1px solid var(--line);min-width:0}
+.dubtiming{display:grid;gap:6px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 22px;align-items:end}
+.dubtiming input,.dubtiming label,.dubtiming select,#dialogueRows,#dialoguePanel,.dubline input{min-width:0;width:100%}.dubtiming button{margin:0 0 8px;color:var(--mute)}
+#voiceNav{color:var(--red)}#voiceNav .icon{width:19px}
+@media(max-width:710px){#voiceGrid{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}#sampleList{height:155px}#voiceQuote{font-size:15px;margin:10px 0}#watchDub{padding:0 8px;font-size:12px}#voiceLab .dnav .start{gap:3px}#voiceLab .index{display:none}#voiceLab .dnav{gap:3px}#voiceLab .dnav h2{font-size:16px}#previewVoice{margin:10px 0 4px;height:36px}.dubFoot{padding:10px 14px;gap:10px}.dubFoot>.start,.dubFoot>.switch{width:100%;justify-content:space-between}.dubFoot .switch button{flex:1}#dubCinema #dubCredits{padding:0 14px 12px}#sampleList button{padding:7px;gap:5px;font-size:12px}}
+@media(max-width:430px){.nav .start{gap:2px}.nav #repoLink{display:none}.nav .mini{padding:0 5px}.nav .brand{gap:5px;font-size:16px}.nav .brand .logo{width:27px}.nav .lang{padding:0 9px}.nav #voiceNav span{display:inline}.nav #voiceNav .icon{display:none}}
+@media(max-width:350px){.nav #voiceNav span{display:none}.nav #voiceNav .icon{display:block}.nav{gap:4px}#sampleList{grid-template-columns:1fr}#voiceTabs button{font-size:11px}}
+@media(max-width:720px){#reels #modeButtons button{white-space:normal;line-height:1.2;min-width:0;height:42px}#modeButtons{max-width:100%}}
+#sampleList:not([data-language=zh]){height:auto;min-height:110px}#voiceGrid .voiceEdit>.row{position:sticky;bottom:0;background:var(--paper);padding:6px 0;z-index:2}
+@media(max-width:580px){#dubButtons button{padding-inline:5px;font-size:12px}}

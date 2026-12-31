@@ -97,4 +97,4 @@ python3 scripts/studio.py assemble 01.mp4 02.mp4 --audio soundtrack.wav --srt ca
 python3 scripts/studio.py inspect film.mp4
 ```
 
-The assembler normalizes dimensions using padding without cropping. Use matched shot dimensions for full bleed. Short soundtracks are padded, overlong ones rejected. Without `--burn`, SRT becomes a selectable subtitle stream. Source clip audio is stripped. The mixed soundtrack must be supplied separately.
+The assembler normalizes dimensions using padding without cropping. Use matched shot dimensions for full bleed. Short soundtracks are padded, overlong ones rejected. Without `--burn`, SRT becomes a selectable subtitle stream. By default clip audio is stripped. Use `--keep-audio` to retain audio from every clip or [dub the assembled film](voices.md) with a fixed cast. `--burn` tests all caption characters using the installed fonts.

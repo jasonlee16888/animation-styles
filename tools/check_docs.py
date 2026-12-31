@@ -17,7 +17,7 @@ def main():
     links=0
     gallery_links=set()
     style_ids={f'{c}{n:02d}' for c in 'ABCDEFGHIJ' for n in range(1,11)}
-    film_ids={'film','luna-H01','luna-B03','luna-H08'}
+    film_ids={'film','luna-H01','luna-B03','luna-H08','voices','dub-zh','dub-ja','dub-en','dub-story'}
     queries={'','lang=en'}
     errors=[]
     for src in sorted(docs):

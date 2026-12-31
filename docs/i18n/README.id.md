@@ -8,6 +8,8 @@
 
 [**Buka galeri**](https://jasonlee16888.github.io/animation-styles/?lang=en) · [Lihat 100 gaya](../../docs/catalog.md) · [Galeri luring](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.html) · [Pasang skill](https://github.com/jasonlee16888/animation-styles/releases/latest/download/animation-styles.zip) · [Unduh 1080p](https://github.com/jasonlee16888/animation-styles/releases/latest/download/yesterdays-post-1080p.mp4)
 
+**[▶ Jepang · 8 s](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Dengarkan 108 suara](https://jasonlee16888.github.io/animation-styles/?lang=en#voices) · [Narasi Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)**
+
 </div>
 
 | [▶ Surat untuk Kemarin · 72 s](https://jasonlee16888.github.io/animation-styles/?lang=en#film) | [▶ Melintasi Awan · 9 s](https://raw.githubusercontent.com/jasonlee16888/animation-styles/main/docs/assets/cloud-bridge.mp4) |
@@ -27,6 +29,16 @@ npx skills add jasonlee16888/animation-styles --skill animation-styles
 ```
 
 > Gunakan animation-styles untuk membuat animasi 8 detik dengan kode dalam gaya potongan kertas H01. Luna adalah kucing putih dengan bercak hitam di ujung telinga kiri, kacamata kuningan di dahi, dan sepatu bot biru. Luna mengangkat daun agar perahu kertas bisa bergerak lagi. Tiga kumbang koksi yang basah naik ke perahu. Pertahankan serat kertas, bayangan, dan ciri khas Luna di setiap adegan. Berikan MP4 dan kode sumber yang bisa disunting.
+
+## Pilih suara untuk setiap karakter · v1.2.0
+
+**[Dengarkan 108 suara](https://jasonlee16888.github.io/animation-styles/?lang=en#voices)** · [Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-zh) · [Jepang](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-ja) · [Inggris](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-en) · [Narasi Mandarin](https://jasonlee16888.github.io/animation-styles/?lang=en#dub-story)
+
+Ganti bahasa pada adegan delapan detik yang sama. Gunakan **Edit this dub** untuk mengedit dialog dan terjemahan takarir secara terpisah. Hanya karakter yang sedang berbicara di layar yang menggerakkan mulut. Suara hati, suara dari luar layar, dan narasi tidak menggerakkan bibir.
+
+Galeri berisi 100 contoh suara Mandarin, 5 Jepang, dan 3 Inggris. Setiap karakter mempertahankan pilihan suaranya saat gaya gambar berubah. Ekspor proyek untuk memakai sintesis lokal, rekaman berizin, atau salah satu dari 23 konektor cloud. Layanan cloud memerlukan kredensial dan bisa dikenai biaya.
+
+[Panduan sulih suara](../../skills/animation-styles/references/voices.md) · [API suara](../../skills/animation-styles/references/speech-providers.md) · [Unduh perbandingan tiga bahasa](https://github.com/jasonlee16888/animation-styles/releases/latest/download/luna-voices.mp4)
 
 ## Bandingkan satu adegan dalam berbagai gaya
 
@@ -80,6 +92,8 @@ Perintah berikut berjalan secara lokal. Pembuatan video daring memerlukan kreden
 git clone https://github.com/jasonlee16888/animation-styles.git
 cd animation-styles/skills/animation-styles
 python3 scripts/studio.py doctor
+python3 scripts/studio.py voices
+python3 scripts/studio.py dub --film examples/luna/dialogue.ja.json --line 1
 python3 scripts/style.py show B03
 python3 scripts/studio.py brief --film examples/luna/film.en.json --engine Remotion --width 1920 --fps 24
 python3 scripts/studio.py prepare --film examples/luna/film.en.json --provider kling-omni --out luna-shots
